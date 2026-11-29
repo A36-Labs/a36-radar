@@ -1,7 +1,8 @@
 {
-  "last_post_at": 1795900004.0900354,
+  "last_post_at": 1795917679.2011712,
   "last_urgent_at": 1795544049.9012647,
   "recent_categories": [
+    "Markets, IPOs & M&A",
     "Web3 & Digital Assets",
     "Fintech & Payments",
     "Open Source & DevTools",
@@ -18,10 +19,10 @@
     "Markets, IPOs & M&A",
     "AI & Agents",
     "Startups & Funding",
-    "Startups & Funding",
-    "Frontier Tech"
+    "Startups & Funding"
   ],
   "recent_sources": [
+    "Forbes",
     "CoinDesk",
     "bloomingbit",
     "Bioengineer.org",
@@ -38,10 +39,10 @@
     "JNS",
     "TechCrunch AI",
     "Dealroom",
-    "YourStory.com",
-    "Robotics & Automation News"
+    "YourStory.com"
   ],
   "recent_titles": [
+    "As Anthropic Raises $81 Billion In IPO, Rev. Al Sharpton Wants To Ensure AI Economic Inclusion",
     "Latvia's central bank pushes back on bitcoin reserve plans, takes cautious line on tokenization",
     "BNB Chain, Woori Bank and BPN to Launch Pilot for Cross-Border Stablecoin Payments",
     "German Leaders Link Public Sector Open Source Adoption to National Security",
@@ -160,8 +161,7 @@
     "AI coding startup Cognition is weighing a new funding round at a $70 billion to $80 billion valuation",
     "Cloud security startup Upwind raises $400 million, valued at $3.8 billion",
     "Ahead of its public launch in November, Anthropic unveils its future vision for artificial intelligence",
-    "Manufacturing accelerator Re:Build raises $2.1 billion — TechCrunch",
-    "Robotics Lab Physical Intelligence in Talks for a $20 Billion Valuation"
+    "Manufacturing accelerator Re:Build raises $2.1 billion — TechCrunch"
   ],
   "seen": {
     "00484015a20eb75f53aee901a1562258d71da3e550c2ab9078a4d69fa87fbc93": 1793050847.7677867,
@@ -185,7 +185,6 @@
     "1b6575f934bdc19130e90ecddd9ccf6122b74970276ac0d162aef0d3bd3670b3": 1793458282.1225288,
     "1b8330ddbfde10788f46752345fd83c60efb6060cf12eae3fe15e9ef3143eed2": 1794522360.2778854,
     "1cb4678b927f98bc0cdc7769dfd53ca39f606c16569968053830dadf34fb2e60": 1794593688.0243146,
-    "1e1b09a117c04ed3ee19693cc510c1f44b1189acd02ec9a3d6c67152d7db125e": 1792016084.7165427,
     "1e74b1615fb604fe8f83bc2b6ab73ffdc633f7c27ae3244aaf110a146a944946": 1792217796.4742599,
     "207a51b492b88eeebcf6622dc78a157a488a4a50c962bbe0df34810e97c49156": 1792930004.9996612,
     "20ec12bf5d82abd6008cf8de836d1ab7769ed7c1845c55b794bf3bbff591212b": 1795142469.5191538,
@@ -293,6 +292,7 @@
     "98346e1a627246a63b1c8e6c31dce82df5b67e0d59b9bbd4452f50b98ea8bc71": 1793561651.27666,
     "986dc6e0ef5764582c555fba74b465a37bcc3e8a3837b4a991eaddafca3f30fc": 1792701999.920217,
     "9a8427db0c38eabbe3748a04575ae585c8a46d9fab9f08cb428986feed4f21fa": 1793230822.0322297,
+    "a11f20a8ba752af4aa6b53b77fb3d4a855e7c5cd6f4cf93297b411fdf9f378f0": 1795917679.2011712,
     "a140fe2d50951e95a3d46d92bc1bb02846398a41861a4ca2784c0a3be07b0939": 1793574108.4757452,
     "a3996b07de93a7768f7e2c2abf47c7941e23556fe3a2aabe49efa5da1ecac6ee": 1792076259.7834842,
     "a3ebd45c551ccac3c8082372d06c04191b8948925790d88870f20905791aee90": 1792720919.3015091,
@@ -312,7 +312,6 @@
     "b6aaae61709446a82cd0867f75e7fb0945be040bd6de11754a3f288f811dc260": 1793197633.8157816,
     "b6b3144f3ce8c06a9c3f78aed995250a95086b258f7f316575c3dd99fe5b3909": 1792201752.1225312,
     "b6cfeee8ed312bd9cf0ed3bb651d141d94a181b0813a8a5d5bc73b6174e200fe": 1793012360.6838863,
-    "ba2542e73d9f336bd7ddb1a17094d4a3f6f1452f398a63e280366ca810b41c6d": 1792024576.893949,
     "ba7c3e4d7ab3a3ca21ef7934f3c4ee38624158b26d9206771752d4ca901751b2": 1793745286.304965,
     "bb2791b26cd8cde9ca8b4610a28acd50b4f964c4e2dd556bf66e3b80c5dd9878": 1795275270.701308,
     "bc576f826ef0ac9e7eb4bbcdc55ce2c3d54b1a3baa01a04c5db7ba65586fc76f": 1794178183.9795177,
