@@ -1,7 +1,8 @@
 {
-  "last_post_at": 1795947174.1873317,
+  "last_post_at": 1795977940.9698536,
   "last_urgent_at": 1795544049.9012647,
   "recent_categories": [
+    "Cybersecurity & Cloud",
     "Startups & Funding",
     "Markets, IPOs & M&A",
     "Web3 & Digital Assets",
@@ -18,10 +19,10 @@
     "Policy & Regulation",
     "Markets, IPOs & M&A",
     "Markets, IPOs & M&A",
-    "AI & Agents",
-    "Startups & Funding"
+    "AI & Agents"
   ],
   "recent_sources": [
+    "BleepingComputer",
     "Ventureburn",
     "Forbes",
     "CoinDesk",
@@ -38,10 +39,10 @@
     "McGuireWoods",
     "TechCrunch AI",
     "JNS",
-    "TechCrunch AI",
-    "Dealroom"
+    "TechCrunch AI"
   ],
   "recent_titles": [
+    "New Balance Japan suffers breach exposing 3.7 million customer records",
     "GAP Raises $398M Through FIBRA GAP to Fund Airport Expansion",
     "As Anthropic Raises $81 Billion In IPO, Rev. Al Sharpton Wants To Ensure AI Economic Inclusion",
     "Latvia's central bank pushes back on bitcoin reserve plans, takes cautious line on tokenization",
@@ -160,8 +161,7 @@
     "New York enacts ban on ‘unsafe’ chatbot behavior with kids as states push AI regulation boundaries",
     "Upwind raises $400M after walking away from Datadog acquisition offer",
     "AI coding startup Cognition is weighing a new funding round at a $70 billion to $80 billion valuation",
-    "Cloud security startup Upwind raises $400 million, valued at $3.8 billion",
-    "Ahead of its public launch in November, Anthropic unveils its future vision for artificial intelligence"
+    "Cloud security startup Upwind raises $400 million, valued at $3.8 billion"
   ],
   "seen": {
     "00484015a20eb75f53aee901a1562258d71da3e550c2ab9078a4d69fa87fbc93": 1793050847.7677867,
@@ -293,7 +293,6 @@
     "9a8427db0c38eabbe3748a04575ae585c8a46d9fab9f08cb428986feed4f21fa": 1793230822.0322297,
     "a11f20a8ba752af4aa6b53b77fb3d4a855e7c5cd6f4cf93297b411fdf9f378f0": 1795917679.2011712,
     "a140fe2d50951e95a3d46d92bc1bb02846398a41861a4ca2784c0a3be07b0939": 1793574108.4757452,
-    "a3996b07de93a7768f7e2c2abf47c7941e23556fe3a2aabe49efa5da1ecac6ee": 1792076259.7834842,
     "a3ebd45c551ccac3c8082372d06c04191b8948925790d88870f20905791aee90": 1792720919.3015091,
     "a4e145970df7415baa1e3280bfb40ad766972b414d3ae5f9e0c0a199aaf8b078": 1794033094.4670005,
     "a61066cdea1534edc22f30461bb6775aab975894e38f28004be868ceeff52752": 1795574204.9317727,
@@ -302,6 +301,7 @@
     "a9ec5a8727c08bb049fa3838bd0761958eb1e5d5e2ee6c949f2ed16f1d7ecdc2": 1793139903.3406265,
     "ac7f4e88525ef989d4b6b08df9e8b43eb141586ef18d75005c5a33c3c20394a2": 1794393917.488697,
     "ae8e4c8854f876a88bf412ebfb90b7a8532fa7e8b1697399a986ab05f195a084": 1795295188.1442556,
+    "aeb5ae71b6a7bad231cd64b82e3e65ea9cf4bb89fc53eaec943b0063081fd737": 1795977940.9698536,
     "b16cd5b31916a112ee6601994dc2c041e53af167e4ea2b4ac8b08b338b4542cf": 1793485528.2249863,
     "b24b586029c91811cf31f24d0a58ae0839854414cb82fe0de0aa54b6276c9ae9": 1793760052.3757792,
     "b383e4dd2d0fdc332f7884ad91c54c7ecb8f992d0752b14d259c5138e0aea47a": 1792651205.5287669,
