@@ -1,7 +1,8 @@
 {
-  "last_post_at": 1795917679.2011712,
+  "last_post_at": 1795947174.1873317,
   "last_urgent_at": 1795544049.9012647,
   "recent_categories": [
+    "Startups & Funding",
     "Markets, IPOs & M&A",
     "Web3 & Digital Assets",
     "Fintech & Payments",
@@ -18,10 +19,10 @@
     "Markets, IPOs & M&A",
     "Markets, IPOs & M&A",
     "AI & Agents",
-    "Startups & Funding",
     "Startups & Funding"
   ],
   "recent_sources": [
+    "Ventureburn",
     "Forbes",
     "CoinDesk",
     "bloomingbit",
@@ -38,10 +39,10 @@
     "TechCrunch AI",
     "JNS",
     "TechCrunch AI",
-    "Dealroom",
-    "YourStory.com"
+    "Dealroom"
   ],
   "recent_titles": [
+    "GAP Raises $398M Through FIBRA GAP to Fund Airport Expansion",
     "As Anthropic Raises $81 Billion In IPO, Rev. Al Sharpton Wants To Ensure AI Economic Inclusion",
     "Latvia's central bank pushes back on bitcoin reserve plans, takes cautious line on tokenization",
     "BNB Chain, Woori Bank and BPN to Launch Pilot for Cross-Border Stablecoin Payments",
@@ -160,8 +161,7 @@
     "Upwind raises $400M after walking away from Datadog acquisition offer",
     "AI coding startup Cognition is weighing a new funding round at a $70 billion to $80 billion valuation",
     "Cloud security startup Upwind raises $400 million, valued at $3.8 billion",
-    "Ahead of its public launch in November, Anthropic unveils its future vision for artificial intelligence",
-    "Manufacturing accelerator Re:Build raises $2.1 billion — TechCrunch"
+    "Ahead of its public launch in November, Anthropic unveils its future vision for artificial intelligence"
   ],
   "seen": {
     "00484015a20eb75f53aee901a1562258d71da3e550c2ab9078a4d69fa87fbc93": 1793050847.7677867,
@@ -220,10 +220,8 @@
     "42a04e80bbae3a84110a7d3d664ca45e46827c0cde907a391a9c0c2e61e4fe01": 1794937854.6620944,
     "433589b787ad14f8ba771a38349cd6907df0a305396076b376c72da663c92ed6": 1794075349.6068943,
     "45245adb93bfaf0bfa1da4296b719cd8e04dfbe196afc9f6fd87485386555113": 1792787843.980366,
-    "4596eb216649dba51f01f61d7cdbd03175206c9efd2267c01b44da1970da7e96": 1792041026.388876,
     "46433255a5367ef8b4c502c435e29212db4dff38d81922265eb69025a26b7924": 1792143698.4854188,
     "4688aa2495dfec631935c6f194c515fdb6f729581d90ca7150345d090b0398ff": 1794538381.0162427,
-    "468e699b47d8ae08acdbda0f6a94ff0a4270bbbad5edb219ee4de6fdeb00c719": 1792058699.4834464,
     "47273f782007afe04e19d65c976c40e4b16a2fc2234d1cb501a5dd8f467b9ac0": 1792257543.200251,
     "47cff51dbeacf154db47b2078e0e2c9594922149e49cdb108fa41eaf440829ec": 1794729379.9367487,
     "4800f0a769adc19efa4664297fbda72e45ccc304d42ae10c8affdfe066ec9090": 1795220503.971402,
@@ -274,6 +272,7 @@
     "7fd990c0b6603d12f49820d4b2197cc4b2ed46adb4b9d3a4d5309c16efe8da64": 1792265511.633425,
     "804f130984ddc5c47c2f999173ea3ccfb0c85a458d064853654dfc39bff3d4bd": 1792286957.4591024,
     "8270f38a3aad494138371ca5011cdd77a62104ff31e92ec42a3a666b605ad8b9": 1792712440.0177536,
+    "866f2bb8bb02ab9ec4bcd8a31edf913b224c6594696c07547571d1599dae6dd6": 1795947174.1873317,
     "8903004e01d1dab222a18476144e126d13d166a93914dd3160639f52abcb9c97": 1792430756.022372,
     "893481eb4bc490b54b7567f30f696f2ace3bd4214c8abaa33974b08adc55ed57": 1793613282.336286,
     "897131f409d7d56e0a5e84bbdc24dca2ddc39ce89dad28758a7c03daa29ec45c": 1793672842.0827549,
