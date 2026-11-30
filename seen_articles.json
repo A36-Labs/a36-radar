@@ -1,7 +1,8 @@
 {
-  "last_post_at": 1795977940.9698536,
-  "last_urgent_at": 1795544049.9012647,
+  "last_post_at": 1796000050.280047,
+  "last_urgent_at": 1796000050.280047,
   "recent_categories": [
+    "Markets, IPOs & M&A",
     "Cybersecurity & Cloud",
     "Startups & Funding",
     "Markets, IPOs & M&A",
@@ -18,10 +19,10 @@
     "Web3 & Digital Assets",
     "Policy & Regulation",
     "Markets, IPOs & M&A",
-    "Markets, IPOs & M&A",
-    "AI & Agents"
+    "Markets, IPOs & M&A"
   ],
   "recent_sources": [
+    "Proactive financial news",
     "BleepingComputer",
     "Ventureburn",
     "Forbes",
@@ -38,10 +39,10 @@
     "Decrypt",
     "McGuireWoods",
     "TechCrunch AI",
-    "JNS",
-    "TechCrunch AI"
+    "JNS"
   ],
   "recent_titles": [
+    "Megaport targets US$18 billion cloud security market with Aryaka acquisition",
     "New Balance Japan suffers breach exposing 3.7 million customer records",
     "GAP Raises $398M Through FIBRA GAP to Fund Airport Expansion",
     "As Anthropic Raises $81 Billion In IPO, Rev. Al Sharpton Wants To Ensure AI Economic Inclusion",
@@ -160,8 +161,7 @@
     "China-Linked Hackers Exploited VMware ESX Zero-Day to Reduce Audit Trail Visibility",
     "New York enacts ban on ‘unsafe’ chatbot behavior with kids as states push AI regulation boundaries",
     "Upwind raises $400M after walking away from Datadog acquisition offer",
-    "AI coding startup Cognition is weighing a new funding round at a $70 billion to $80 billion valuation",
-    "Cloud security startup Upwind raises $400 million, valued at $3.8 billion"
+    "AI coding startup Cognition is weighing a new funding round at a $70 billion to $80 billion valuation"
   ],
   "seen": {
     "00484015a20eb75f53aee901a1562258d71da3e550c2ab9078a4d69fa87fbc93": 1793050847.7677867,
@@ -256,7 +256,6 @@
     "6f0ff45298dab80990beb270aa232e0ec8a57d9daae96d7a1f4b3e5b0fd81803": 1792672305.4816089,
     "6f98170faf57c005b0a9db199ba723581711d2e144314988781d5580aa751820": 1793650646.8856652,
     "71b86eddc90cd1888ab6e52b7584743d59f2710301d45a38de0c70b6bbcf409c": 1792891997.331911,
-    "749f5d7918c2d22b344d0ffce14cee4f8b3d6461e759ccde8d4937ba9a43f67b": 1792110572.9384494,
     "769a2806f74afff99776c1ba727aef161d71966af67f1111d05e462baa560228": 1792910834.3145518,
     "779ac66419d089d60b2614fc36cf9bd7c320a9118c37a8a0c2c6fee410271a55": 1795753170.4975512,
     "78f18069a4e318d3cb44eff70380769ea9428784dc29222b2b00559de5bc27f0": 1792613674.9690444,
@@ -267,11 +266,11 @@
     "7cd6d189841ef59dfbd9099ddb91bd11d2f82429e16709000faed00d6449ad16": 1795606967.476446,
     "7e178112431626b6ffd14bc5924255d79f593469ae68e4105a1d27f46856a50b": 1795020239.9798598,
     "7e32f740e3b97f0eb899658cf7c144dcf4473093c34b00ed6416d45bf0012365": 1794011251.659204,
-    "7f678ce2eaaf83ff716c37f695863adca867d904b6e66577dc91fe10244b1391": 1792102300.788147,
     "7fcbcff578cbfc24cdc340fcae7c8b10149861aadf6b0e4bd782be67146ecf23": 1795335123.57533,
     "7fd990c0b6603d12f49820d4b2197cc4b2ed46adb4b9d3a4d5309c16efe8da64": 1792265511.633425,
     "804f130984ddc5c47c2f999173ea3ccfb0c85a458d064853654dfc39bff3d4bd": 1792286957.4591024,
     "8270f38a3aad494138371ca5011cdd77a62104ff31e92ec42a3a666b605ad8b9": 1792712440.0177536,
+    "83a372cc8f457310fbd9deea270c8bc1c589112cbd08b0e0701ac4994da11f13": 1796000050.280047,
     "866f2bb8bb02ab9ec4bcd8a31edf913b224c6594696c07547571d1599dae6dd6": 1795947174.1873317,
     "8903004e01d1dab222a18476144e126d13d166a93914dd3160639f52abcb9c97": 1792430756.022372,
     "893481eb4bc490b54b7567f30f696f2ace3bd4214c8abaa33974b08adc55ed57": 1793613282.336286,
@@ -322,7 +321,6 @@
     "c08bcde74712f464c334779dd04e831249baabd9cfbd5370e6617f57a25468b7": 1793948410.9601357,
     "c127fb81370228c2c8a7e032eb80579987c1ec05d4accce125213d065eb8d896": 1792535781.706405,
     "c816793452603f9e3436a722af5e0a5d1e35ffb70b8bf9ba48d800b26e5213d9": 1795200530.3842638,
-    "ca169d9b8c61c3062b1cfa2222025f199c9f5ff7ef5ae1f29c2cf3d9eada5dd6": 1792091043.4185154,
     "cb1533fede4e6f45993c716df3b65ef78e8e885302a96f773351fe936882ed0e": 1794306633.6580493,
     "cb8bea62f179f67ed5d50a656f0b965fddd6e4aea13c9a88da6993b7c4b0bfb8": 1792509647.0929923,
     "cd0aed9c49eae32215df2fa5b2cab75b622e1860e17de51101930aa82de45e3e": 1792246222.0068867,
