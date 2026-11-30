@@ -1,7 +1,8 @@
 {
-  "last_post_at": 1796000050.280047,
+  "last_post_at": 1796031952.1657012,
   "last_urgent_at": 1796000050.280047,
   "recent_categories": [
+    "Startups & Funding",
     "Markets, IPOs & M&A",
     "Cybersecurity & Cloud",
     "Startups & Funding",
@@ -18,10 +19,10 @@
     "Startups & Funding",
     "Web3 & Digital Assets",
     "Policy & Regulation",
-    "Markets, IPOs & M&A",
     "Markets, IPOs & M&A"
   ],
   "recent_sources": [
+    "NEWS.am TECH",
     "Proactive financial news",
     "BleepingComputer",
     "Ventureburn",
@@ -38,10 +39,10 @@
     "Yahoo",
     "Decrypt",
     "McGuireWoods",
-    "TechCrunch AI",
-    "JNS"
+    "TechCrunch AI"
   ],
   "recent_titles": [
+    "Indian startup Astrobase raises $75 million to develop reusable rockets",
     "Megaport targets US$18 billion cloud security market with Aryaka acquisition",
     "New Balance Japan suffers breach exposing 3.7 million customer records",
     "GAP Raises $398M Through FIBRA GAP to Fund Airport Expansion",
@@ -160,8 +161,7 @@
     "Pinewood.AI goes private as Ridgeview Partners closes $725 million acquisition",
     "China-Linked Hackers Exploited VMware ESX Zero-Day to Reduce Audit Trail Visibility",
     "New York enacts ban on ‘unsafe’ chatbot behavior with kids as states push AI regulation boundaries",
-    "Upwind raises $400M after walking away from Datadog acquisition offer",
-    "AI coding startup Cognition is weighing a new funding round at a $70 billion to $80 billion valuation"
+    "Upwind raises $400M after walking away from Datadog acquisition offer"
   ],
   "seen": {
     "00484015a20eb75f53aee901a1562258d71da3e550c2ab9078a4d69fa87fbc93": 1793050847.7677867,
@@ -185,6 +185,7 @@
     "1b6575f934bdc19130e90ecddd9ccf6122b74970276ac0d162aef0d3bd3670b3": 1793458282.1225288,
     "1b8330ddbfde10788f46752345fd83c60efb6060cf12eae3fe15e9ef3143eed2": 1794522360.2778854,
     "1cb4678b927f98bc0cdc7769dfd53ca39f606c16569968053830dadf34fb2e60": 1794593688.0243146,
+    "1d00758a43f620b27802e066c0e07f3c2d84e3a3167bfe69942d1eb8a8eef556": 1796031952.1657012,
     "1e74b1615fb604fe8f83bc2b6ab73ffdc633f7c27ae3244aaf110a146a944946": 1792217796.4742599,
     "207a51b492b88eeebcf6622dc78a157a488a4a50c962bbe0df34810e97c49156": 1792930004.9996612,
     "20ec12bf5d82abd6008cf8de836d1ab7769ed7c1845c55b794bf3bbff591212b": 1795142469.5191538,
@@ -220,7 +221,6 @@
     "42a04e80bbae3a84110a7d3d664ca45e46827c0cde907a391a9c0c2e61e4fe01": 1794937854.6620944,
     "433589b787ad14f8ba771a38349cd6907df0a305396076b376c72da663c92ed6": 1794075349.6068943,
     "45245adb93bfaf0bfa1da4296b719cd8e04dfbe196afc9f6fd87485386555113": 1792787843.980366,
-    "46433255a5367ef8b4c502c435e29212db4dff38d81922265eb69025a26b7924": 1792143698.4854188,
     "4688aa2495dfec631935c6f194c515fdb6f729581d90ca7150345d090b0398ff": 1794538381.0162427,
     "47273f782007afe04e19d65c976c40e4b16a2fc2234d1cb501a5dd8f467b9ac0": 1792257543.200251,
     "47cff51dbeacf154db47b2078e0e2c9594922149e49cdb108fa41eaf440829ec": 1794729379.9367487,
@@ -356,7 +356,6 @@
     "faabdeb4b4e763fb8c2a4db5ce376664130ecca013cdb756c897127bb648e5a7": 1792582783.7837272,
     "fb6e04f88a26c54e4b6839cdc577b2c93574cbbd8a281a8c01484034af809963": 1792185780.3649104,
     "fc91fdf5729628696c644b0521e4ac6cff2ae8c76064ee076c4a7d22c65c4bb1": 1793388707.715155,
-    "fce61908dedfcf7b14065505bbc6f0946e92b94c337a1f22c438ad73688183e7": 1792126592.6519156,
     "fda633a48690b5d14b213794640f209d3790b3f211d1c8d68551b59436cf0dde": 1794675575.2127373,
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d": 1794100790.5946603,
     "fe44a950d2426be348169e7d02deaff221e6c6924398561b48703cb6c2e169e7": 1793291230.7865224
