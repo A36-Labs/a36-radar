@@ -1,7 +1,8 @@
 {
-  "last_post_at": 1796299192.7415597,
-  "last_urgent_at": 1796299192.7415597,
+  "last_post_at": 1796370569.503744,
+  "last_urgent_at": 1796370569.503744,
   "recent_categories": [
+    "Cybersecurity & Cloud",
     "Cybersecurity & Cloud",
     "AI & Agents",
     "Markets, IPOs & M&A",
@@ -18,10 +19,10 @@
     "Frontier Tech",
     "Markets, IPOs & M&A",
     "Startups & Funding",
-    "Cybersecurity & Cloud",
-    "VC & Accelerators"
+    "Cybersecurity & Cloud"
   ],
   "recent_sources": [
+    "The Hacker News",
     "BleepingComputer",
     "GlobeNewswire",
     "GovCon Wire",
@@ -38,10 +39,10 @@
     "TradingView",
     "Scripps News",
     "Wowtale",
-    "Bloomberg.com",
-    "매일경제"
+    "Bloomberg.com"
   ],
   "recent_titles": [
+    "U.K. to Ban Hospitals, Schools, and Critical Infrastructure From Paying Ransomware Gangs",
     "UK announces ransomware payment ban for public sector orgs",
     "Lightchain AI Targets Early 2027 for Mainnet Launch of AI Agents With Onchain .lcai Names",
     "IT, AI Central to FDA’s More Than $2 Billion in FY27 Technology Acquisitions",
@@ -160,8 +161,7 @@
     "Manufacturing accelerator Re:Build raises $2.1B to scale hard tech",
     "Bleu Robotics Raises €5M in Funding to Speed Humanoid Robot Deployment in Factories",
     "Kalshi raises $1 billion at $40 billion valuation as it expands beyond prediction markets",
-    "AI’s 3-week blitz digs up 14,000 security flaws in open-source software",
-    "Coinbase Swings to $719 Million Q3 Profit on Crypto Gains"
+    "AI’s 3-week blitz digs up 14,000 security flaws in open-source software"
   ],
   "seen": {
     "00484015a20eb75f53aee901a1562258d71da3e550c2ab9078a4d69fa87fbc93": 1793050847.7677867,
@@ -209,7 +209,6 @@
     "373b1080daa5e098329381fc6e17fcc15ca1715c2ccff3e68ade0ef4943a2dcc": 1792633663.7461088,
     "3787fde16f821d3c467c6b7104f84214dccefca6df944e90b4f4549dca2485b1": 1793727909.03469,
     "378c661511818b8879d7d6d38eaa9df888dc0dfa01db0a761c0fb20fd52cf0fb": 1794353571.42743,
-    "379db88f208995fa49b3c857a26d7f0b9d5434737937f4405bac68e21e5ac613": 1792457077.826608,
     "38152a214d33a9d4a263bd5aa1d5d5285dd41f4c0990f0232b8a3adeb87db7da": 1795788109.4382613,
     "3acbbeec9e865413d8ab01fab5c8fd130683785d9af495e9bf5fc83d4e7b0ca1": 1793436586.8508682,
     "3aff6d85c6cf055804f155b1454496a707c90da8d0cd88f4153a44a46fa98d8b": 1794757000.325957,
@@ -262,7 +261,6 @@
     "8270f38a3aad494138371ca5011cdd77a62104ff31e92ec42a3a666b605ad8b9": 1792712440.0177536,
     "83a372cc8f457310fbd9deea270c8bc1c589112cbd08b0e0701ac4994da11f13": 1796000050.280047,
     "866f2bb8bb02ab9ec4bcd8a31edf913b224c6594696c07547571d1599dae6dd6": 1795947174.1873317,
-    "8903004e01d1dab222a18476144e126d13d166a93914dd3160639f52abcb9c97": 1792430756.022372,
     "893481eb4bc490b54b7567f30f696f2ace3bd4214c8abaa33974b08adc55ed57": 1793613282.336286,
     "897131f409d7d56e0a5e84bbdc24dca2ddc39ce89dad28758a7c03daa29ec45c": 1793672842.0827549,
     "899ff0e1471511de193c539da0200b08fd6cec402a987ef531b1f5eea6ccc667": 1793905434.536143,
@@ -293,7 +291,6 @@
     "b16cd5b31916a112ee6601994dc2c041e53af167e4ea2b4ac8b08b338b4542cf": 1793485528.2249863,
     "b24b586029c91811cf31f24d0a58ae0839854414cb82fe0de0aa54b6276c9ae9": 1793760052.3757792,
     "b383e4dd2d0fdc332f7884ad91c54c7ecb8f992d0752b14d259c5138e0aea47a": 1792651205.5287669,
-    "b53c3a938e5cd75af31f97bca7715aade1240156efe5246f5d6c65de4796596e": 1792446220.4691248,
     "b6aaae61709446a82cd0867f75e7fb0945be040bd6de11754a3f288f811dc260": 1793197633.8157816,
     "b6cfeee8ed312bd9cf0ed3bb651d141d94a181b0813a8a5d5bc73b6174e200fe": 1793012360.6838863,
     "ba7c3e4d7ab3a3ca21ef7934f3c4ee38624158b26d9206771752d4ca901751b2": 1793745286.304965,
@@ -318,7 +315,6 @@
     "d5bca27c4bb817cd784506604835ccfd8b756cf5df3a879576f6eca4cb23d260": 1794774793.711382,
     "d608f3ba2cf1193cac132b25dfadf35c4304ddbffc90d122e14d8cbd4c759b6d": 1793878709.0041256,
     "d9820c7847e89d6894615054ae6d6e325e83bcd4a1981e06344030c213d039f3": 1794960623.9675758,
-    "db1ca17d1bf137054634e29287afff44bcfd79f0d370638b5638a1363094af6d": 1792473963.3665793,
     "db970abe59f32935ff57b681a844dbfad6f92fdd7a846066bb1d7ff74a7a12c6": 1794788399.0900428,
     "dc13f6ece9d9247f9b489b4f99ecefc801bbc58a2fde640319e93451bd067b7b": 1794500747.0360098,
     "e1d54b3724ab31c09cf3fd03e2ddaefd1f1f81b22c24f59fe0bee463fcf93fe8": 1792798178.8257933,
@@ -327,6 +323,7 @@
     "e5863821a17c104e3c08c23d18e320da9534cd6133707aa7920ccdc544cb8438": 1795401334.6417677,
     "e5e753e53547db85c5ae0e1d95f2a15a1da876ac4cc9dd9ddb77330c68c29b83": 1795061731.5887141,
     "e60b732787c9097b3e81016c6406fe57a39f2b93d8e5e428869276f94888110f": 1793699950.6905324,
+    "e8cf330e61cebfd15f99f0c5c1356bed838d54a4cbd74db75cfcbdc268400488": 1796370569.503744,
     "e960c849702c80bfe0fc163f78c61117b283ae7acbc3ead6194fa0741d82893f": 1792562262.0020888,
     "e987ad63e7b18f5ba929ccbdd4a1432d7874df8d55e747230b241c6886a3ceed": 1794705379.5069556,
     "ede8a90f17f3bbf0e38515ce36caa91b6ecf7a359868916645932a78544fc867": 1794627494.02203,
