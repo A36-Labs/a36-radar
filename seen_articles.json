@@ -1,7 +1,8 @@
 {
-  "last_post_at": 1796370569.503744,
-  "last_urgent_at": 1796370569.503744,
+  "last_post_at": 1796401684.1030183,
+  "last_urgent_at": 1796401684.1030183,
   "recent_categories": [
+    "Startups & Funding",
     "Cybersecurity & Cloud",
     "Cybersecurity & Cloud",
     "AI & Agents",
@@ -18,10 +19,10 @@
     "Policy & Regulation",
     "Frontier Tech",
     "Markets, IPOs & M&A",
-    "Startups & Funding",
-    "Cybersecurity & Cloud"
+    "Startups & Funding"
   ],
   "recent_sources": [
+    "Bloomberg.com",
     "The Hacker News",
     "BleepingComputer",
     "GlobeNewswire",
@@ -38,10 +39,10 @@
     "Reuters",
     "TradingView",
     "Scripps News",
-    "Wowtale",
-    "Bloomberg.com"
+    "Wowtale"
   ],
   "recent_titles": [
+    "Ukraine’s Ex Defense Chief Plans to Raise $1 Billion for Startup",
     "U.K. to Ban Hospitals, Schools, and Critical Infrastructure From Paying Ransomware Gangs",
     "UK announces ransomware payment ban for public sector orgs",
     "Lightchain AI Targets Early 2027 for Mainnet Launch of AI Agents With Onchain .lcai Names",
@@ -160,8 +161,7 @@
     "SoftBank-backed OPay raises $304 million in US IPO",
     "Manufacturing accelerator Re:Build raises $2.1B to scale hard tech",
     "Bleu Robotics Raises €5M in Funding to Speed Humanoid Robot Deployment in Factories",
-    "Kalshi raises $1 billion at $40 billion valuation as it expands beyond prediction markets",
-    "AI’s 3-week blitz digs up 14,000 security flaws in open-source software"
+    "Kalshi raises $1 billion at $40 billion valuation as it expands beyond prediction markets"
   ],
   "seen": {
     "00484015a20eb75f53aee901a1562258d71da3e550c2ab9078a4d69fa87fbc93": 1793050847.7677867,
@@ -171,6 +171,7 @@
     "058802929387c80483a37f42f32fbc04d64c1f6e4abd3f895d1426b6b1d35a20": 1794217435.546218,
     "0a0f1d2b456a5be9b0514d34af504117204aaf3b52fb754f8b82beb0d6d352cb": 1794058175.9314573,
     "0a5f0c6cd1e5efdfb2f41ee3256a0a158d61988d8682225b0db4b8fbf7b53b07": 1793081537.4299018,
+    "0c680edda536b43a919d98bf1fb62ee3b8c93f87b9e46b3f7723687e5e396685": 1796401684.1030183,
     "0d479f9ff9a1e6a6c053e9a5bf80d317ebe2f9b8be19343243d224f3c09a2a20": 1794653964.743016,
     "0f09467ea39ce52aba44494a147ee17a8e57c05888d050fe4e1da369c9764f3f": 1795384731.7243233,
     "105f402ce2b2f649ecbe4b497ae2155b9776a6ca33dae705625edf9d2e2756f6": 1795501844.8854241,
@@ -251,7 +252,6 @@
     "769a2806f74afff99776c1ba727aef161d71966af67f1111d05e462baa560228": 1792910834.3145518,
     "779ac66419d089d60b2614fc36cf9bd7c320a9118c37a8a0c2c6fee410271a55": 1795753170.4975512,
     "78f18069a4e318d3cb44eff70380769ea9428784dc29222b2b00559de5bc27f0": 1792613674.9690444,
-    "791003e7255721150ff172513f7addd4545ed922d67df218fa9bf0f2ef08aa90": 1792491785.7440207,
     "79feb33d963499c4562a067fbdca1d08d57b5375bef475a5a6947b24d16369db": 1795544049.9012647,
     "7ca26d08c4a4539986b7cd64a776c446772a20b058d995e4ca827ee2f87bc744": 1794420531.4425526,
     "7cd6d189841ef59dfbd9099ddb91bd11d2f82429e16709000faed00d6449ad16": 1795606967.476446,
@@ -304,7 +304,6 @@
     "c127fb81370228c2c8a7e032eb80579987c1ec05d4accce125213d065eb8d896": 1792535781.706405,
     "c816793452603f9e3436a722af5e0a5d1e35ffb70b8bf9ba48d800b26e5213d9": 1795200530.3842638,
     "cb1533fede4e6f45993c716df3b65ef78e8e885302a96f773351fe936882ed0e": 1794306633.6580493,
-    "cb8bea62f179f67ed5d50a656f0b965fddd6e4aea13c9a88da6993b7c4b0bfb8": 1792509647.0929923,
     "cdc50fbbf874fb9de03b1743dac11c46f6e93acc634f77e0247f0b5c2983792f": 1795900004.0900354,
     "d059fed9e375af814b4043fa83c02213884f8a265e2a202b6065bfac11fdf879": 1793104012.5258741,
     "d1143723fa5c96488ea7bc4775fb3b782db4da6831246741ced9dd696f9d6d7e": 1792843495.23797,
