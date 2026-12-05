@@ -1,7 +1,8 @@
 {
-  "last_post_at": 1796445720.177608,
+  "last_post_at": 1796478743.253414,
   "last_urgent_at": 1796426970.3917687,
   "recent_categories": [
+    "Markets, IPOs & M&A",
     "Open Source & DevTools",
     "Startups & Funding",
     "Startups & Funding",
@@ -18,10 +19,10 @@
     "Web3 & Digital Assets",
     "Fintech & Payments",
     "Open Source & DevTools",
-    "Policy & Regulation",
-    "Frontier Tech"
+    "Policy & Regulation"
   ],
   "recent_sources": [
+    "Crypto Briefing",
     "TechGig",
     "Wowtale",
     "Bloomberg.com",
@@ -38,10 +39,10 @@
     "CoinDesk",
     "bloomingbit",
     "Bioengineer.org",
-    "Reuters",
-    "TradingView"
+    "Reuters"
   ],
   "recent_titles": [
+    "Dangote Petroleum Refinery raises $2.05 billion in Africa’s largest IPO",
     "HeroDevs relaunches $20 million Open Source Sustainability Fund for maintainers",
     "Missile Startup Covenant Raises $500 Million at $4 Billion Valuation",
     "Ukraine’s Ex Defense Chief Plans to Raise $1 Billion for Startup",
@@ -160,8 +161,7 @@
     "Infisical Raises $40M Series B at $600M Valuation [2026]",
     "OpenAI funding target cut by $10 billion as AI slumps, report says",
     "Stablecoin Regulation: Ripple’s OCC Approval Impact",
-    "SoftBank-backed OPay raises $304 million in US IPO",
-    "Manufacturing accelerator Re:Build raises $2.1B to scale hard tech"
+    "SoftBank-backed OPay raises $304 million in US IPO"
   ],
   "seen": {
     "00484015a20eb75f53aee901a1562258d71da3e550c2ab9078a4d69fa87fbc93": 1793050847.7677867,
@@ -312,6 +312,7 @@
     "d3b1511ab44ff500555edcf155c61b88e7108ab426f286b6df1a22d88a5f9c4d": 1794365914.9129372,
     "d5bca27c4bb817cd784506604835ccfd8b756cf5df3a879576f6eca4cb23d260": 1794774793.711382,
     "d608f3ba2cf1193cac132b25dfadf35c4304ddbffc90d122e14d8cbd4c759b6d": 1793878709.0041256,
+    "d87adc1f93b07b39770c9c26993aae857b0d3defdc2104243bd4072f825f6f62": 1796478743.253414,
     "d9820c7847e89d6894615054ae6d6e325e83bcd4a1981e06344030c213d039f3": 1794960623.9675758,
     "db970abe59f32935ff57b681a844dbfad6f92fdd7a846066bb1d7ff74a7a12c6": 1794788399.0900428,
     "dc13f6ece9d9247f9b489b4f99ecefc801bbc58a2fde640319e93451bd067b7b": 1794500747.0360098,
@@ -322,7 +323,6 @@
     "e5e753e53547db85c5ae0e1d95f2a15a1da876ac4cc9dd9ddb77330c68c29b83": 1795061731.5887141,
     "e60b732787c9097b3e81016c6406fe57a39f2b93d8e5e428869276f94888110f": 1793699950.6905324,
     "e8cf330e61cebfd15f99f0c5c1356bed838d54a4cbd74db75cfcbdc268400488": 1796370569.503744,
-    "e960c849702c80bfe0fc163f78c61117b283ae7acbc3ead6194fa0741d82893f": 1792562262.0020888,
     "e987ad63e7b18f5ba929ccbdd4a1432d7874df8d55e747230b241c6886a3ceed": 1794705379.5069556,
     "ede8a90f17f3bbf0e38515ce36caa91b6ecf7a359868916645932a78544fc867": 1794627494.02203,
     "ef3a4ab8df2fdd35eab275d94b6947fe46661b14b8910e779f5d4cdf8dcb74bf": 1793172782.241517,
@@ -331,7 +331,6 @@
     "f5eb3aedecaa8913ac7d04bdb3177f0d1114bd1de8bc08fcce76c529640caa1e": 1794444662.5858984,
     "f72632a453e14dc8ccdf82f5662523f7d3f2344d7a70b51952c6ab9dcbe25d7b": 1795432489.468079,
     "fa45712d9d3eebe16f61b224edfb603e75bdd5da4b203b3b1a75bfed77adc9e5": 1795662822.124207,
-    "faabdeb4b4e763fb8c2a4db5ce376664130ecca013cdb756c897127bb648e5a7": 1792582783.7837272,
     "fc91fdf5729628696c644b0521e4ac6cff2ae8c76064ee076c4a7d22c65c4bb1": 1793388707.715155,
     "fda633a48690b5d14b213794640f209d3790b3f211d1c8d68551b59436cf0dde": 1794675575.2127373,
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d": 1794100790.5946603,
