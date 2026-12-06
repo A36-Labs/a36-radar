@@ -1,7 +1,8 @@
 {
-  "last_post_at": 1796507466.1213555,
+  "last_post_at": 1796525542.9199398,
   "last_urgent_at": 1796426970.3917687,
   "recent_categories": [
+    "Policy & Regulation",
     "Web3 & Digital Assets",
     "Markets, IPOs & M&A",
     "Open Source & DevTools",
@@ -18,10 +19,10 @@
     "Startups & Funding",
     "Markets, IPOs & M&A",
     "Web3 & Digital Assets",
-    "Fintech & Payments",
-    "Open Source & DevTools"
+    "Fintech & Payments"
   ],
   "recent_sources": [
+    "The Hindu",
     "Coinpaper",
     "Crypto Briefing",
     "TechGig",
@@ -38,10 +39,10 @@
     "Ventureburn",
     "Forbes",
     "CoinDesk",
-    "bloomingbit",
-    "Bioengineer.org"
+    "bloomingbit"
   ],
   "recent_titles": [
+    "Experts call for standalone AI law, caution against over-regulation",
     "Bitcoin Records $4 Billion in Daily Realized Losses, Surpassing the 2022 Crash",
     "Dangote Petroleum Refinery raises $2.05 billion in Africa’s largest IPO",
     "HeroDevs relaunches $20 million Open Source Sustainability Fund for maintainers",
@@ -160,8 +161,7 @@
     "New Android SMS of Death exploit can remotely crash unpatched phones",
     "Crypto firm Binance covers 90% of losses after $6.3bn hack",
     "Infisical Raises $40M Series B at $600M Valuation [2026]",
-    "OpenAI funding target cut by $10 billion as AI slumps, report says",
-    "Stablecoin Regulation: Ripple’s OCC Approval Impact"
+    "OpenAI funding target cut by $10 billion as AI slumps, report says"
   ],
   "seen": {
     "00484015a20eb75f53aee901a1562258d71da3e550c2ab9078a4d69fa87fbc93": 1793050847.7677867,
@@ -181,6 +181,7 @@
     "1444471a83348c34aa1cb41b191f49f005814f1e7e50f06c15f962bfebdb9acd": 1793786279.237595,
     "14e672de6042975d56ace5d0d564ebba6ff3f0c585763f53b05591231990d717": 1794190032.5867636,
     "157d2483248e278331bf0b76198960af6ca2234ab00256dce54b5a73816f9116": 1796125361.125403,
+    "1975a49c063d9d10b56ba0d97f0467847dad5a3cef739cf7d864e5662eebbe46": 1796525542.9199398,
     "1a30f9456fdeac6a405cb40e98c7bf672cc5d9055d224e74f82895747da4bce1": 1793401824.860062,
     "1b0deeb9931be8effb737603685f65cbaadd27a7a8ecc911699a72aef96543fe": 1793850149.8167017,
     "1b6575f934bdc19130e90ecddd9ccf6122b74970276ac0d162aef0d3bd3670b3": 1793458282.1225288,
@@ -206,7 +207,6 @@
     "3520b8ec407d32d007bd8488c7ee3ab8e546a6578a7c75cf1deae2b8c7b506b8": 1792876118.2056336,
     "357bc294af89a7c8eb99a71c7f229432caed7daf3e5c2a2d43be03fb387e0a56": 1794088870.4329169,
     "35d2eadb2ac912bc1ad6cbd275607bc5209cbaa0d6c0d317c4471743024d6cc2": 1794469855.0916612,
-    "373b1080daa5e098329381fc6e17fcc15ca1715c2ccff3e68ade0ef4943a2dcc": 1792633663.7461088,
     "3787fde16f821d3c467c6b7104f84214dccefca6df944e90b4f4549dca2485b1": 1793727909.03469,
     "378c661511818b8879d7d6d38eaa9df888dc0dfa01db0a761c0fb20fd52cf0fb": 1794353571.42743,
     "38152a214d33a9d4a263bd5aa1d5d5285dd41f4c0990f0232b8a3adeb87db7da": 1795788109.4382613,
@@ -240,7 +240,6 @@
     "66b1712b5c98c86c95957a7f7a70bb90754867821f99c11ecc28088033493245": 1793242594.0476427,
     "692b39412797ce134cb031ee6ef2650c024aadefe17fdccc5ac4407163fb7fe8": 1794903946.75314,
     "6b6da74156a9c05c7dcae21ad727ee55dd52d28c70a61758ba54107df2653ae3": 1793998203.886525,
-    "6b957367631364704afe2dd67c486803e6d67b28989ec1fcc05f86095711d810": 1792625232.7979548,
     "6c2c1f60622abaad33c0f7ba576425ac37a674026da5da431db16cfbaccf3384": 1792944590.1993873,
     "6c6cd38e4116be20f49d9dfc7aaf23010d35befc12b507c3de89e5edd07b617a": 1792776789.9036853,
     "6cdd76bbdd1ee94a30ee6fd88ec09f72ea3d0e461fab39cb27338df15a44022b": 1793124796.497333,
