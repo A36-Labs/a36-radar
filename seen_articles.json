@@ -1,7 +1,8 @@
 {
-  "last_post_at": 1796525542.9199398,
+  "last_post_at": 1796557396.4631526,
   "last_urgent_at": 1796426970.3917687,
   "recent_categories": [
+    "Fintech & Payments",
     "Policy & Regulation",
     "Web3 & Digital Assets",
     "Markets, IPOs & M&A",
@@ -18,10 +19,10 @@
     "Cybersecurity & Cloud",
     "Startups & Funding",
     "Markets, IPOs & M&A",
-    "Web3 & Digital Assets",
-    "Fintech & Payments"
+    "Web3 & Digital Assets"
   ],
   "recent_sources": [
+    "Crowdfund Insider",
     "The Hindu",
     "Coinpaper",
     "Crypto Briefing",
@@ -38,10 +39,10 @@
     "BleepingComputer",
     "Ventureburn",
     "Forbes",
-    "CoinDesk",
-    "bloomingbit"
+    "CoinDesk"
   ],
   "recent_titles": [
+    "OpenPayd, Triple-A Partnership Links Stablecoin Cross-Border Payments to UK Faster Payments and European SEPA Rails",
     "Experts call for standalone AI law, caution against over-regulation",
     "Bitcoin Records $4 Billion in Daily Realized Losses, Surpassing the 2022 Crash",
     "Dangote Petroleum Refinery raises $2.05 billion in Africa’s largest IPO",
@@ -160,8 +161,7 @@
     "Redis Labs looks to grow database with $100M funding",
     "New Android SMS of Death exploit can remotely crash unpatched phones",
     "Crypto firm Binance covers 90% of losses after $6.3bn hack",
-    "Infisical Raises $40M Series B at $600M Valuation [2026]",
-    "OpenAI funding target cut by $10 billion as AI slumps, report says"
+    "Infisical Raises $40M Series B at $600M Valuation [2026]"
   ],
   "seen": {
     "00484015a20eb75f53aee901a1562258d71da3e550c2ab9078a4d69fa87fbc93": 1793050847.7677867,
@@ -172,6 +172,7 @@
     "0a0f1d2b456a5be9b0514d34af504117204aaf3b52fb754f8b82beb0d6d352cb": 1794058175.9314573,
     "0a5f0c6cd1e5efdfb2f41ee3256a0a158d61988d8682225b0db4b8fbf7b53b07": 1793081537.4299018,
     "0c680edda536b43a919d98bf1fb62ee3b8c93f87b9e46b3f7723687e5e396685": 1796401684.1030183,
+    "0cae5940713cd011ab0d90c65f46271597274257ea5c2aedf8bdca842e499cec": 1796557396.4631526,
     "0d479f9ff9a1e6a6c053e9a5bf80d317ebe2f9b8be19343243d224f3c09a2a20": 1794653964.743016,
     "0f09467ea39ce52aba44494a147ee17a8e57c05888d050fe4e1da369c9764f3f": 1795384731.7243233,
     "105f402ce2b2f649ecbe4b497ae2155b9776a6ca33dae705625edf9d2e2756f6": 1795501844.8854241,
@@ -288,7 +289,6 @@
     "aeb5ae71b6a7bad231cd64b82e3e65ea9cf4bb89fc53eaec943b0063081fd737": 1795977940.9698536,
     "b16cd5b31916a112ee6601994dc2c041e53af167e4ea2b4ac8b08b338b4542cf": 1793485528.2249863,
     "b24b586029c91811cf31f24d0a58ae0839854414cb82fe0de0aa54b6276c9ae9": 1793760052.3757792,
-    "b383e4dd2d0fdc332f7884ad91c54c7ecb8f992d0752b14d259c5138e0aea47a": 1792651205.5287669,
     "b4fe62c9fd2e78f01c41a63d3dbde8784130cdae0a64efa150df71c03b5af68e": 1796507466.1213555,
     "b6aaae61709446a82cd0867f75e7fb0945be040bd6de11754a3f288f811dc260": 1793197633.8157816,
     "b6cfeee8ed312bd9cf0ed3bb651d141d94a181b0813a8a5d5bc73b6174e200fe": 1793012360.6838863,
