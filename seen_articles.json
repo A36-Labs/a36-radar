@@ -1,7 +1,8 @@
 {
-  "last_post_at": 1796639351.7565563,
-  "last_urgent_at": 1796639351.7565563,
+  "last_post_at": 1796687995.3487601,
+  "last_urgent_at": 1796687995.3487601,
   "recent_categories": [
+    "Startups & Funding",
     "Cybersecurity & Cloud",
     "AI & Agents",
     "Startups & Funding",
@@ -18,10 +19,10 @@
     "Markets, IPOs & M&A",
     "Policy & Regulation",
     "Startups & Funding",
-    "Markets, IPOs & M&A",
-    "Cybersecurity & Cloud"
+    "Markets, IPOs & M&A"
   ],
   "recent_sources": [
+    "Crypto Briefing",
     "Cybernews",
     "Howl.Link",
     "Instagram",
@@ -38,10 +39,10 @@
     "GovCon Wire",
     "The Tech Buzz",
     "NEWS.am TECH",
-    "Proactive financial news",
-    "BleepingComputer"
+    "Proactive financial news"
   ],
   "recent_titles": [
+    "AI employee startup Viktor raises $100M at a $2B valuation",
     "Microsoft Exchange hit by zero-day critical vulnerability",
     "Automated PCB Pipelines Hit High Gear: How kicad-ci Bridges AI Agents, GitHub Actions, and Hardware Releases + Video",
     "Between November 30 and December 05, 2026, as many as 18 Indian startups from diverse sectors raised over $222 million in funding from investors. These sectors include Spacetech, Proptech, Traveltech, D2C, Fintech, AI, Cleantech, Enterprise AI, Gaming,",
@@ -160,8 +161,7 @@
     "HD Hyundai Robotics Expands Physical AI Partnership With Palantir",
     "Israeli startups raised at least $872 million in October, led by cybersecurity and AI",
     "CPI | Meta Faces UK Antitrust Investigation Over Publisher Content and AI Terms",
-    "Inside the make-or-break AI mega-project behind Nscale’s $50b IPO",
-    "Redis Labs looks to grow database with $100M funding"
+    "Inside the make-or-break AI mega-project behind Nscale’s $50b IPO"
   ],
   "seen": {
     "00484015a20eb75f53aee901a1562258d71da3e550c2ab9078a4d69fa87fbc93": 1793050847.7677867,
@@ -217,7 +217,6 @@
     "3eb583be53fac35f3e8f038802b42790b105b32d855305664193eea4747748ad": 1793309010.6811535,
     "42a04e80bbae3a84110a7d3d664ca45e46827c0cde907a391a9c0c2e61e4fe01": 1794937854.6620944,
     "433589b787ad14f8ba771a38349cd6907df0a305396076b376c72da663c92ed6": 1794075349.6068943,
-    "45245adb93bfaf0bfa1da4296b719cd8e04dfbe196afc9f6fd87485386555113": 1792787843.980366,
     "4663e9e33171eee7ef68a5aef96a94ed39c1c7262742f46e29f2045a93e34710": 1796203841.317695,
     "4688aa2495dfec631935c6f194c515fdb6f729581d90ca7150345d090b0398ff": 1794538381.0162427,
     "47cff51dbeacf154db47b2078e0e2c9594922149e49cdb108fa41eaf440829ec": 1794729379.9367487,
@@ -242,7 +241,6 @@
     "692b39412797ce134cb031ee6ef2650c024aadefe17fdccc5ac4407163fb7fe8": 1794903946.75314,
     "6b6da74156a9c05c7dcae21ad727ee55dd52d28c70a61758ba54107df2653ae3": 1793998203.886525,
     "6c2c1f60622abaad33c0f7ba576425ac37a674026da5da431db16cfbaccf3384": 1792944590.1993873,
-    "6c6cd38e4116be20f49d9dfc7aaf23010d35befc12b507c3de89e5edd07b617a": 1792776789.9036853,
     "6cdd76bbdd1ee94a30ee6fd88ec09f72ea3d0e461fab39cb27338df15a44022b": 1793124796.497333,
     "6dd83e65fbe0605bd397599123e18b642cb539e3ea1ad97549e69868c1d42892": 1793520287.555888,
     "6f98170faf57c005b0a9db199ba723581711d2e144314988781d5580aa751820": 1793650646.8856652,
@@ -268,7 +266,6 @@
     "8cd7f972a31a93a249041b1250f486015bcc626b78c622a3802221bdd13917d5": 1794278880.9929214,
     "8d65195699376029b97b28d63257f6570eb3e9391d35429b873f9a2bebe99881": 1793545301.1824877,
     "92f99353874983e3b9233bcacf2685030b39b8b4967240c5746eb909280b6c8c": 1793062474.5348248,
-    "941c00ca718c9118e86fa4eaf8ec82168687c5ac289b786fd1f170a50bf0f1fc": 1792759822.3872793,
     "94cd1eebf82b8e61db327eec0b56a829c8b5bf0822a3c8ae8d9c9ea370659895": 1793035062.3406851,
     "97d57efa4e02e865e8719c0b080c07b6b1df75cea4675b421237b52ab40b0b34": 1796445720.177608,
     "980bd436986d4c3c7d339e476d6324cbc96efb255fbf9b9afd139a374d1943db": 1793267366.3250353,
@@ -311,7 +308,6 @@
     "d9820c7847e89d6894615054ae6d6e325e83bcd4a1981e06344030c213d039f3": 1794960623.9675758,
     "db970abe59f32935ff57b681a844dbfad6f92fdd7a846066bb1d7ff74a7a12c6": 1794788399.0900428,
     "dc13f6ece9d9247f9b489b4f99ecefc801bbc58a2fde640319e93451bd067b7b": 1794500747.0360098,
-    "e1d54b3724ab31c09cf3fd03e2ddaefd1f1f81b22c24f59fe0bee463fcf93fe8": 1792798178.8257933,
     "e2ddab94a23589de0ac0c0247f01f14da78e7e866b1cc31755efcf489cac7bbe": 1792825989.936368,
     "e3cfd446acd3e457603685684be9c4ef77cc553ee1ff7b66f085363f27c166be": 1796299192.7415597,
     "e5863821a17c104e3c08c23d18e320da9534cd6133707aa7920ccdc544cb8438": 1795401334.6417677,
@@ -325,6 +321,7 @@
     "f1862cb74ad7c93c16b6d3eb3f0a5db1de4bfef630285e5ed6bbc25e887f5849": 1795819143.3866396,
     "f5eb3aedecaa8913ac7d04bdb3177f0d1114bd1de8bc08fcce76c529640caa1e": 1794444662.5858984,
     "f72632a453e14dc8ccdf82f5662523f7d3f2344d7a70b51952c6ab9dcbe25d7b": 1795432489.468079,
+    "f7d83708d7c0d5631cc6767f4b3eab51f3754176eaaf57de5014ed6f810e9ea1": 1796687995.3487601,
     "fa45712d9d3eebe16f61b224edfb603e75bdd5da4b203b3b1a75bfed77adc9e5": 1795662822.124207,
     "fc91fdf5729628696c644b0521e4ac6cff2ae8c76064ee076c4a7d22c65c4bb1": 1793388707.715155,
     "fda633a48690b5d14b213794640f209d3790b3f211d1c8d68551b59436cf0dde": 1794675575.2127373,
