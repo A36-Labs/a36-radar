@@ -1,7 +1,8 @@
 {
-  "last_post_at": 1796606892.4726138,
-  "last_urgent_at": 1796426970.3917687,
+  "last_post_at": 1796639351.7565563,
+  "last_urgent_at": 1796639351.7565563,
   "recent_categories": [
+    "Cybersecurity & Cloud",
     "AI & Agents",
     "Startups & Funding",
     "Fintech & Payments",
@@ -18,10 +19,10 @@
     "Policy & Regulation",
     "Startups & Funding",
     "Markets, IPOs & M&A",
-    "Cybersecurity & Cloud",
-    "Startups & Funding"
+    "Cybersecurity & Cloud"
   ],
   "recent_sources": [
+    "Cybernews",
     "Howl.Link",
     "Instagram",
     "Crowdfund Insider",
@@ -38,10 +39,10 @@
     "The Tech Buzz",
     "NEWS.am TECH",
     "Proactive financial news",
-    "BleepingComputer",
-    "Ventureburn"
+    "BleepingComputer"
   ],
   "recent_titles": [
+    "Microsoft Exchange hit by zero-day critical vulnerability",
     "Automated PCB Pipelines Hit High Gear: How kicad-ci Bridges AI Agents, GitHub Actions, and Hardware Releases + Video",
     "Between November 30 and December 05, 2026, as many as 18 Indian startups from diverse sectors raised over $222 million in funding from investors. These sectors include Spacetech, Proptech, Traveltech, D2C, Fintech, AI, Cleantech, Enterprise AI, Gaming,",
     "OpenPayd, Triple-A Partnership Links Stablecoin Cross-Border Payments to UK Faster Payments and European SEPA Rails",
@@ -160,8 +161,7 @@
     "Israeli startups raised at least $872 million in October, led by cybersecurity and AI",
     "CPI | Meta Faces UK Antitrust Investigation Over Publisher Content and AI Terms",
     "Inside the make-or-break AI mega-project behind Nscale’s $50b IPO",
-    "Redis Labs looks to grow database with $100M funding",
-    "New Android SMS of Death exploit can remotely crash unpatched phones"
+    "Redis Labs looks to grow database with $100M funding"
   ],
   "seen": {
     "00484015a20eb75f53aee901a1562258d71da3e550c2ab9078a4d69fa87fbc93": 1793050847.7677867,
@@ -197,7 +197,6 @@
     "255f12aec88fa01bb6e5ef33f8c0f07468ee5192ee516df65c4444b2311db58c": 1795872017.3767755,
     "28c0644890f86701d1a884f2b880ac083d83de543b5f2408133e763d839440ea": 1794811924.8174958,
     "28c7fc0c347a4143fc17258a28a3ab63a218ad990a1729ece5dff35b997b64a2": 1792866534.7918925,
-    "293559f2386ad9b6df5daea2ff1dbb85cdafc720b9826f3ec5ccaa7b288e8010": 1792740176.2554495,
     "29fe63831b297fa1a8952728a9b0a2e41916783c5667911fbee5373a4680d8c0": 1793151521.8189838,
     "2a9cd20d0f3e5f393b8253914d32209bf4759056f837bcc1a776b38ce8ec75a7": 1794691410.2229948,
     "2e07ffc610ce2c555e9f27c2ea57a8e49e56e481d66a2b58485b52ea8cbf2adc": 1794334301.8177402,
@@ -262,6 +261,7 @@
     "893481eb4bc490b54b7567f30f696f2ace3bd4214c8abaa33974b08adc55ed57": 1793613282.336286,
     "897131f409d7d56e0a5e84bbdc24dca2ddc39ce89dad28758a7c03daa29ec45c": 1793672842.0827549,
     "899ff0e1471511de193c539da0200b08fd6cec402a987ef531b1f5eea6ccc667": 1793905434.536143,
+    "89ed79008ced3d4f82c2e1dd0971025691a93e4a1e8f5a1c4ff06805cda6b08d": 1796639351.7565563,
     "8a6fc47b6a0d2eb5c732fcd3ae29331cee7af061380f543997a9d5a80dc87cd8": 1794875458.9383368,
     "8b9f743756fcd5ababf59682ea6d2b546999aa9b323c95bc5210a825475d8d4a": 1795043405.177483,
     "8c0876bca33c1cbfd08dbecab9d3b0ce694be96b8cf4799e4b3232682f9b3aad": 1795171003.5076215,
@@ -276,7 +276,6 @@
     "9a8427db0c38eabbe3748a04575ae585c8a46d9fab9f08cb428986feed4f21fa": 1793230822.0322297,
     "a11f20a8ba752af4aa6b53b77fb3d4a855e7c5cd6f4cf93297b411fdf9f378f0": 1795917679.2011712,
     "a140fe2d50951e95a3d46d92bc1bb02846398a41861a4ca2784c0a3be07b0939": 1793574108.4757452,
-    "a3ebd45c551ccac3c8082372d06c04191b8948925790d88870f20905791aee90": 1792720919.3015091,
     "a4e145970df7415baa1e3280bfb40ad766972b414d3ae5f9e0c0a199aaf8b078": 1794033094.4670005,
     "a61066cdea1534edc22f30461bb6775aab975894e38f28004be868ceeff52752": 1795574204.9317727,
     "a6c48ae206a22ee68a8da763a8044c18f68ea9033cb9e12ae7ebcc4a4ef816d9": 1793344700.5681689,
