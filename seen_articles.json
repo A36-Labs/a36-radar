@@ -1,7 +1,8 @@
 {
-  "last_post_at": 1796687995.3487601,
+  "last_post_at": 1796726962.3776112,
   "last_urgent_at": 1796687995.3487601,
   "recent_categories": [
+    "VC & Accelerators",
     "Startups & Funding",
     "Cybersecurity & Cloud",
     "AI & Agents",
@@ -18,10 +19,10 @@
     "AI & Agents",
     "Markets, IPOs & M&A",
     "Policy & Regulation",
-    "Startups & Funding",
-    "Markets, IPOs & M&A"
+    "Startups & Funding"
   ],
   "recent_sources": [
+    "ITWeb",
     "Crypto Briefing",
     "Cybernews",
     "Howl.Link",
@@ -38,10 +39,10 @@
     "GlobeNewswire",
     "GovCon Wire",
     "The Tech Buzz",
-    "NEWS.am TECH",
-    "Proactive financial news"
+    "NEWS.am TECH"
   ],
   "recent_titles": [
+    "Six cohorts in, Visa Accelerator start-ups have combined portfolio value of $1.5bn",
     "AI employee startup Viktor raises $100M at a $2B valuation",
     "Microsoft Exchange hit by zero-day critical vulnerability",
     "Automated PCB Pipelines Hit High Gear: How kicad-ci Bridges AI Agents, GitHub Actions, and Hardware Releases + Video",
@@ -160,8 +161,7 @@
     "UK launches strategic sites accelerator to unlock investment projects",
     "HD Hyundai Robotics Expands Physical AI Partnership With Palantir",
     "Israeli startups raised at least $872 million in October, led by cybersecurity and AI",
-    "CPI | Meta Faces UK Antitrust Investigation Over Publisher Content and AI Terms",
-    "Inside the make-or-break AI mega-project behind Nscale’s $50b IPO"
+    "CPI | Meta Faces UK Antitrust Investigation Over Publisher Content and AI Terms"
   ],
   "seen": {
     "00484015a20eb75f53aee901a1562258d71da3e550c2ab9078a4d69fa87fbc93": 1793050847.7677867,
@@ -233,7 +233,6 @@
     "557e419a89a9306e1b9fbda114768c446ab2c5a88014d7d5c2761a32f49dc760": 1795095064.4450512,
     "580313dd9361042dcca4e9a410fa5939fc1a4cf7935959d46b068c4972a8cbf0": 1792955268.3864894,
     "586de11ade1da6ecf961cb4729cc74a44eab108e27d533845fc4fc354b40327a": 1795731324.2004461,
-    "5c7800e5a7deae479dd939e4bd7fee17e1fe406bf176fa5a62e967012093365f": 1792806951.9100459,
     "62413c010d1f8948d5d7e99873a91fe8fa24b8be22b7fd093be66ef6985a4fe9": 1794567034.4804716,
     "630c80963971f5d506148bcb39fa04fa9c1fbda0774b3ba33c33c4bb9ee1cf1d": 1795309999.321691,
     "65ca8ec8b756446b77fad57f98b3dd19367c7393d2fa4ffb1109d2aee56549b9": 1793370069.610423,
@@ -271,6 +270,7 @@
     "980bd436986d4c3c7d339e476d6324cbc96efb255fbf9b9afd139a374d1943db": 1793267366.3250353,
     "98346e1a627246a63b1c8e6c31dce82df5b67e0d59b9bbd4452f50b98ea8bc71": 1793561651.27666,
     "9a8427db0c38eabbe3748a04575ae585c8a46d9fab9f08cb428986feed4f21fa": 1793230822.0322297,
+    "9c5756ecf5ca70c7d2f0e8d3341c6768f5bdec35af29b335630a2a6577ce176d": 1796726962.3776112,
     "a11f20a8ba752af4aa6b53b77fb3d4a855e7c5cd6f4cf93297b411fdf9f378f0": 1795917679.2011712,
     "a140fe2d50951e95a3d46d92bc1bb02846398a41861a4ca2784c0a3be07b0939": 1793574108.4757452,
     "a4e145970df7415baa1e3280bfb40ad766972b414d3ae5f9e0c0a199aaf8b078": 1794033094.4670005,
@@ -308,7 +308,6 @@
     "d9820c7847e89d6894615054ae6d6e325e83bcd4a1981e06344030c213d039f3": 1794960623.9675758,
     "db970abe59f32935ff57b681a844dbfad6f92fdd7a846066bb1d7ff74a7a12c6": 1794788399.0900428,
     "dc13f6ece9d9247f9b489b4f99ecefc801bbc58a2fde640319e93451bd067b7b": 1794500747.0360098,
-    "e2ddab94a23589de0ac0c0247f01f14da78e7e866b1cc31755efcf489cac7bbe": 1792825989.936368,
     "e3cfd446acd3e457603685684be9c4ef77cc553ee1ff7b66f085363f27c166be": 1796299192.7415597,
     "e5863821a17c104e3c08c23d18e320da9534cd6133707aa7920ccdc544cb8438": 1795401334.6417677,
     "e5e753e53547db85c5ae0e1d95f2a15a1da876ac4cc9dd9ddb77330c68c29b83": 1795061731.5887141,
