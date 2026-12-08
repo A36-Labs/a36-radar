@@ -1,7 +1,8 @@
 {
-  "last_post_at": 1796726962.3776112,
+  "last_post_at": 1796767610.9988155,
   "last_urgent_at": 1796687995.3487601,
   "recent_categories": [
+    "Markets, IPOs & M&A",
     "VC & Accelerators",
     "Startups & Funding",
     "Cybersecurity & Cloud",
@@ -18,10 +19,10 @@
     "Cybersecurity & Cloud",
     "AI & Agents",
     "Markets, IPOs & M&A",
-    "Policy & Regulation",
-    "Startups & Funding"
+    "Policy & Regulation"
   ],
   "recent_sources": [
+    "Reuters",
     "ITWeb",
     "Crypto Briefing",
     "Cybernews",
@@ -38,10 +39,10 @@
     "BleepingComputer",
     "GlobeNewswire",
     "GovCon Wire",
-    "The Tech Buzz",
-    "NEWS.am TECH"
+    "The Tech Buzz"
   ],
   "recent_titles": [
+    "Australia's Canva unveils 'anti-slop' AI model, eyes return to growth and IPO",
     "Six cohorts in, Visa Accelerator start-ups have combined portfolio value of $1.5bn",
     "AI employee startup Viktor raises $100M at a $2B valuation",
     "Microsoft Exchange hit by zero-day critical vulnerability",
@@ -160,8 +161,7 @@
     "Ivanti patches two more Connect Secure zero-days chained in attacks",
     "UK launches strategic sites accelerator to unlock investment projects",
     "HD Hyundai Robotics Expands Physical AI Partnership With Palantir",
-    "Israeli startups raised at least $872 million in October, led by cybersecurity and AI",
-    "CPI | Meta Faces UK Antitrust Investigation Over Publisher Content and AI Terms"
+    "Israeli startups raised at least $872 million in October, led by cybersecurity and AI"
   ],
   "seen": {
     "00484015a20eb75f53aee901a1562258d71da3e550c2ab9078a4d69fa87fbc93": 1793050847.7677867,
@@ -177,11 +177,11 @@
     "0f09467ea39ce52aba44494a147ee17a8e57c05888d050fe4e1da369c9764f3f": 1795384731.7243233,
     "105f402ce2b2f649ecbe4b497ae2155b9776a6ca33dae705625edf9d2e2756f6": 1795501844.8854241,
     "107d5dd04d7c82bda22c7e16ccf0f62ae474436dace71e49f44ea9b2bae70b1c": 1793586205.861521,
-    "10bc90874909aa7324ba76ff13af761ff5abf8ee981efa2f1a1d23f406af42b5": 1792857117.925707,
     "1144c5615666ba46f8afb21f5052d9e7ee93a6aac13395ca5536b25a338179f1": 1794987780.089219,
     "1444471a83348c34aa1cb41b191f49f005814f1e7e50f06c15f962bfebdb9acd": 1793786279.237595,
     "14e672de6042975d56ace5d0d564ebba6ff3f0c585763f53b05591231990d717": 1794190032.5867636,
     "157d2483248e278331bf0b76198960af6ca2234ab00256dce54b5a73816f9116": 1796125361.125403,
+    "178b90f87581263960c0d74878b0fb75e7c0b3090733170e5627dcbe581f39d5": 1796767610.9988155,
     "1975a49c063d9d10b56ba0d97f0467847dad5a3cef739cf7d864e5662eebbe46": 1796525542.9199398,
     "1a30f9456fdeac6a405cb40e98c7bf672cc5d9055d224e74f82895747da4bce1": 1793401824.860062,
     "1b0deeb9931be8effb737603685f65cbaadd27a7a8ecc911699a72aef96543fe": 1793850149.8167017,
@@ -196,7 +196,6 @@
     "22809a7680f3032a04376986a84d032bfc4296c89e8f23f64cfa114320b3e675": 1793217001.8224165,
     "255f12aec88fa01bb6e5ef33f8c0f07468ee5192ee516df65c4444b2311db58c": 1795872017.3767755,
     "28c0644890f86701d1a884f2b880ac083d83de543b5f2408133e763d839440ea": 1794811924.8174958,
-    "28c7fc0c347a4143fc17258a28a3ab63a218ad990a1729ece5dff35b997b64a2": 1792866534.7918925,
     "29fe63831b297fa1a8952728a9b0a2e41916783c5667911fbee5373a4680d8c0": 1793151521.8189838,
     "2a9cd20d0f3e5f393b8253914d32209bf4759056f837bcc1a776b38ce8ec75a7": 1794691410.2229948,
     "2e07ffc610ce2c555e9f27c2ea57a8e49e56e481d66a2b58485b52ea8cbf2adc": 1794334301.8177402,
@@ -205,7 +204,6 @@
     "30cb9db4881edd6ffa24949298895531146db8e1b2519d4fae1dd2ce11c11210": 1795246207.5382621,
     "33e758b5d9ac80e071857dccd9447f7cf1cba196906d1d1567ba126420f1080d": 1794123164.3969402,
     "33f8c85b431f66a401c49dbe500a91ce7fdbdac25a3e70645435a5281bf04cc9": 1793815021.087131,
-    "3520b8ec407d32d007bd8488c7ee3ab8e546a6578a7c75cf1deae2b8c7b506b8": 1792876118.2056336,
     "357bc294af89a7c8eb99a71c7f229432caed7daf3e5c2a2d43be03fb387e0a56": 1794088870.4329169,
     "35d2eadb2ac912bc1ad6cbd275607bc5209cbaa0d6c0d317c4471743024d6cc2": 1794469855.0916612,
     "3787fde16f821d3c467c6b7104f84214dccefca6df944e90b4f4549dca2485b1": 1793727909.03469,
@@ -297,7 +295,6 @@
     "cb1533fede4e6f45993c716df3b65ef78e8e885302a96f773351fe936882ed0e": 1794306633.6580493,
     "cdc50fbbf874fb9de03b1743dac11c46f6e93acc634f77e0247f0b5c2983792f": 1795900004.0900354,
     "d059fed9e375af814b4043fa83c02213884f8a265e2a202b6065bfac11fdf879": 1793104012.5258741,
-    "d1143723fa5c96488ea7bc4775fb3b782db4da6831246741ced9dd696f9d6d7e": 1792843495.23797,
     "d15457ba8694b10b8226336c5d75880ff03e9a9b69607b534bceac555ef1dc02": 1796079446.189468,
     "d239b133d3b1e0075e02e529ebfd883f7082d53a4541700cc0b19a23a0c239b0": 1794613335.6965163,
     "d328667e5f11c99cc1fb9c350ff233667630df2cdcf0fb8475f58a6d71ad03f2": 1793472925.8483772,
