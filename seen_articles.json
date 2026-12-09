@@ -1,7 +1,8 @@
 {
-  "last_post_at": 1796767610.9988155,
+  "last_post_at": 1796798531.9190104,
   "last_urgent_at": 1796687995.3487601,
   "recent_categories": [
+    "Frontier Tech",
     "Markets, IPOs & M&A",
     "VC & Accelerators",
     "Startups & Funding",
@@ -18,10 +19,10 @@
     "Cybersecurity & Cloud",
     "Cybersecurity & Cloud",
     "AI & Agents",
-    "Markets, IPOs & M&A",
-    "Policy & Regulation"
+    "Markets, IPOs & M&A"
   ],
   "recent_sources": [
+    "FF News",
     "Reuters",
     "ITWeb",
     "Crypto Briefing",
@@ -38,10 +39,10 @@
     "The Hacker News",
     "BleepingComputer",
     "GlobeNewswire",
-    "GovCon Wire",
-    "The Tech Buzz"
+    "GovCon Wire"
   ],
   "recent_titles": [
+    "Wells Fargo Report: Robotics and Physical AI Secure $18.6 Billion in Global Venture Funding",
     "Australia's Canva unveils 'anti-slop' AI model, eyes return to growth and IPO",
     "Six cohorts in, Visa Accelerator start-ups have combined portfolio value of $1.5bn",
     "AI employee startup Viktor raises $100M at a $2B valuation",
@@ -160,8 +161,7 @@
     "Anthropic posts $17B quarterly revenue but losses continue in fresh IPO filing",
     "Ivanti patches two more Connect Secure zero-days chained in attacks",
     "UK launches strategic sites accelerator to unlock investment projects",
-    "HD Hyundai Robotics Expands Physical AI Partnership With Palantir",
-    "Israeli startups raised at least $872 million in October, led by cybersecurity and AI"
+    "HD Hyundai Robotics Expands Physical AI Partnership With Palantir"
   ],
   "seen": {
     "00484015a20eb75f53aee901a1562258d71da3e550c2ab9078a4d69fa87fbc93": 1793050847.7677867,
@@ -227,10 +227,10 @@
     "50de2e5d7b9a6d24b6edcb9948c7a8a8c2c6aa03c57818140931fbfd4eb85feb": 1795473884.0890334,
     "51125a17309b39eec3240b8930d8569563c69ea97644d881eca128c5d322cb60": 1794255134.0916662,
     "527bb007597d97e37660d6e197317d8672d4aae9bf4e7222f3c38527a1555c2e": 1795364794.8011332,
-    "53bc6328fc8da0827776af126662846a96721fbb4c2fe73f9d5dd6dca744d778": 1792884240.1905084,
     "557e419a89a9306e1b9fbda114768c446ab2c5a88014d7d5c2761a32f49dc760": 1795095064.4450512,
     "580313dd9361042dcca4e9a410fa5939fc1a4cf7935959d46b068c4972a8cbf0": 1792955268.3864894,
     "586de11ade1da6ecf961cb4729cc74a44eab108e27d533845fc4fc354b40327a": 1795731324.2004461,
+    "5c4853bf857192cb033251e969b9c471befc56c889095b3bb882e011c3616197": 1796798531.9190104,
     "62413c010d1f8948d5d7e99873a91fe8fa24b8be22b7fd093be66ef6985a4fe9": 1794567034.4804716,
     "630c80963971f5d506148bcb39fa04fa9c1fbda0774b3ba33c33c4bb9ee1cf1d": 1795309999.321691,
     "65ca8ec8b756446b77fad57f98b3dd19367c7393d2fa4ffb1109d2aee56549b9": 1793370069.610423,
@@ -241,7 +241,6 @@
     "6cdd76bbdd1ee94a30ee6fd88ec09f72ea3d0e461fab39cb27338df15a44022b": 1793124796.497333,
     "6dd83e65fbe0605bd397599123e18b642cb539e3ea1ad97549e69868c1d42892": 1793520287.555888,
     "6f98170faf57c005b0a9db199ba723581711d2e144314988781d5580aa751820": 1793650646.8856652,
-    "71b86eddc90cd1888ab6e52b7584743d59f2710301d45a38de0c70b6bbcf409c": 1792891997.331911,
     "74b3ccc8fe72670460e32b358cf291ae478b325ebf64a197e90a621279b95327": 1796426970.3917687,
     "769a2806f74afff99776c1ba727aef161d71966af67f1111d05e462baa560228": 1792910834.3145518,
     "779ac66419d089d60b2614fc36cf9bd7c320a9118c37a8a0c2c6fee410271a55": 1795753170.4975512,
