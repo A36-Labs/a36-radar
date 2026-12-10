@@ -1,7 +1,8 @@
 {
-  "last_post_at": 1796852944.5122724,
-  "last_urgent_at": 1796687995.3487601,
+  "last_post_at": 1796896823.819686,
+  "last_urgent_at": 1796896823.819686,
   "recent_categories": [
+    "Cybersecurity & Cloud",
     "Startups & Funding",
     "Frontier Tech",
     "Markets, IPOs & M&A",
@@ -18,10 +19,10 @@
     "Startups & Funding",
     "Startups & Funding",
     "Cybersecurity & Cloud",
-    "Cybersecurity & Cloud",
-    "AI & Agents"
+    "Cybersecurity & Cloud"
   ],
   "recent_sources": [
+    "BleepingComputer",
     "TechCrunch Startups",
     "FF News",
     "Reuters",
@@ -38,10 +39,10 @@
     "Wowtale",
     "Bloomberg.com",
     "The Hacker News",
-    "BleepingComputer",
-    "GlobeNewswire"
+    "BleepingComputer"
   ],
   "recent_titles": [
+    "Cisco warns of new Secure Email Gateway zero-day exploited in attacks",
     "AI search startup Exa raises $500M at $7B valuation, a 3x bump in 7 months",
     "Wells Fargo Report: Robotics and Physical AI Secure $18.6 Billion in Global Venture Funding",
     "Australia's Canva unveils 'anti-slop' AI model, eyes return to growth and IPO",
@@ -160,8 +161,7 @@
     "AI startup Trajectory raises $45 million in Sequoia-led Series A at $300 million valuation",
     "Exclusive: Salesforce Acquires Startup Cresta for $2.7 Billion",
     "Anthropic posts $17B quarterly revenue but losses continue in fresh IPO filing",
-    "Ivanti patches two more Connect Secure zero-days chained in attacks",
-    "UK launches strategic sites accelerator to unlock investment projects"
+    "Ivanti patches two more Connect Secure zero-days chained in attacks"
   ],
   "seen": {
     "00484015a20eb75f53aee901a1562258d71da3e550c2ab9078a4d69fa87fbc93": 1793050847.7677867,
@@ -222,7 +222,6 @@
     "4b2adfa4da5cd2d23de9ffa890c08a18f7cad97e45667a42a89d211aea4a55b8": 1793496352.190372,
     "4c6281725ed0ba0cda7673e8ec345ecb2e301bddf0ca739a67914dc25a776d6d": 1795839600.7400699,
     "4d2976d1f24b89a9f65d46dc6a0d3cd9d1cca5734b02b47297d4bb0ca3d565ec": 1795639364.0805013,
-    "4f3ac79b26aecda486b449c00f135891dd2bdc73fd20ecf651c6917adbc2503c": 1792965248.3070855,
     "50de2e5d7b9a6d24b6edcb9948c7a8a8c2c6aa03c57818140931fbfd4eb85feb": 1795473884.0890334,
     "51125a17309b39eec3240b8930d8569563c69ea97644d881eca128c5d322cb60": 1794255134.0916662,
     "527bb007597d97e37660d6e197317d8672d4aae9bf4e7222f3c38527a1555c2e": 1795364794.8011332,
@@ -283,8 +282,6 @@
     "ba7c3e4d7ab3a3ca21ef7934f3c4ee38624158b26d9206771752d4ca901751b2": 1793745286.304965,
     "bb2791b26cd8cde9ca8b4610a28acd50b4f964c4e2dd556bf66e3b80c5dd9878": 1795275270.701308,
     "bc576f826ef0ac9e7eb4bbcdc55ce2c3d54b1a3baa01a04c5db7ba65586fc76f": 1794178183.9795177,
-    "bd628be1f6ba05442357a3215a5f0b85bf29a7df4c072078a338e807d63f1dea": 1792990774.9603872,
-    "bfaa1d722dec46a1e35157a18f7525b75ee6845711cd2bae045c96fa3a2a1c70": 1792973549.422616,
     "c0546abf8e3cc1946e522ecf5051137c50531311493bc97f6d63a1b538f405cd": 1794847191.6596754,
     "c08bcde74712f464c334779dd04e831249baabd9cfbd5370e6617f57a25468b7": 1793948410.9601357,
     "c816793452603f9e3436a722af5e0a5d1e35ffb70b8bf9ba48d800b26e5213d9": 1795200530.3842638,
@@ -301,6 +298,7 @@
     "d9820c7847e89d6894615054ae6d6e325e83bcd4a1981e06344030c213d039f3": 1794960623.9675758,
     "db970abe59f32935ff57b681a844dbfad6f92fdd7a846066bb1d7ff74a7a12c6": 1794788399.0900428,
     "dc13f6ece9d9247f9b489b4f99ecefc801bbc58a2fde640319e93451bd067b7b": 1794500747.0360098,
+    "e016f4900fba7cbaae4131cbafb3bf530fe8b5ca333fa4dbe671d19f4e023a81": 1796896823.819686,
     "e3cfd446acd3e457603685684be9c4ef77cc553ee1ff7b66f085363f27c166be": 1796299192.7415597,
     "e5863821a17c104e3c08c23d18e320da9534cd6133707aa7920ccdc544cb8438": 1795401334.6417677,
     "e5e753e53547db85c5ae0e1d95f2a15a1da876ac4cc9dd9ddb77330c68c29b83": 1795061731.5887141,
