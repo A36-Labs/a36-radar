@@ -1,7 +1,8 @@
 {
-  "last_post_at": 1796959159.9322698,
-  "last_urgent_at": 1796896823.819686,
+  "last_post_at": 1797018791.014217,
+  "last_urgent_at": 1797018791.014217,
   "recent_categories": [
+    "Cybersecurity & Cloud",
     "Policy & Regulation",
     "Cybersecurity & Cloud",
     "Startups & Funding",
@@ -18,10 +19,10 @@
     "Markets, IPOs & M&A",
     "Open Source & DevTools",
     "Startups & Funding",
-    "Startups & Funding",
-    "Cybersecurity & Cloud"
+    "Startups & Funding"
   ],
   "recent_sources": [
+    "The Register",
     "Blue Virginia",
     "BleepingComputer",
     "TechCrunch Startups",
@@ -38,10 +39,10 @@
     "Crypto Briefing",
     "TechGig",
     "Wowtale",
-    "Bloomberg.com",
-    "The Hacker News"
+    "Bloomberg.com"
   ],
   "recent_titles": [
+    "Another critical Microsoft IIS zero-day under attack as crims keep hammering NemesIIS",
     "Video: Gov. Abigail Spanberger Announces What She Touts as \"nation-leading package of A.I. regulation and safety proposals\"",
     "Cisco warns of new Secure Email Gateway zero-day exploited in attacks",
     "AI search startup Exa raises $500M at $7B valuation, a 3x bump in 7 months",
@@ -160,8 +161,7 @@
     "AI inference startup Fal doubles its valuation to $16B as demand surges",
     "UK Says AI-Powered Ransomware Attack on Critical Infrastructure 'Highly Likely' by 2028",
     "AI startup Trajectory raises $45 million in Sequoia-led Series A at $300 million valuation",
-    "Exclusive: Salesforce Acquires Startup Cresta for $2.7 Billion",
-    "Anthropic posts $17B quarterly revenue but losses continue in fresh IPO filing"
+    "Exclusive: Salesforce Acquires Startup Cresta for $2.7 Billion"
   ],
   "seen": {
     "00bdd6c14a1af52e3b0f100ac905401bf19a0f363ce1f353d1a34192cfbbb778": 1795697577.7947404,
@@ -169,7 +169,6 @@
     "043237a7d0bcd47f460b47196891896893ecdf5b1b590cb74e969d176375d384": 1793977059.4911058,
     "058802929387c80483a37f42f32fbc04d64c1f6e4abd3f895d1426b6b1d35a20": 1794217435.546218,
     "0a0f1d2b456a5be9b0514d34af504117204aaf3b52fb754f8b82beb0d6d352cb": 1794058175.9314573,
-    "0a5f0c6cd1e5efdfb2f41ee3256a0a158d61988d8682225b0db4b8fbf7b53b07": 1793081537.4299018,
     "0c680edda536b43a919d98bf1fb62ee3b8c93f87b9e46b3f7723687e5e396685": 1796401684.1030183,
     "0cae5940713cd011ab0d90c65f46271597274257ea5c2aedf8bdca842e499cec": 1796557396.4631526,
     "0d479f9ff9a1e6a6c053e9a5bf80d317ebe2f9b8be19343243d224f3c09a2a20": 1794653964.743016,
@@ -233,7 +232,6 @@
     "66b1712b5c98c86c95957a7f7a70bb90754867821f99c11ecc28088033493245": 1793242594.0476427,
     "692b39412797ce134cb031ee6ef2650c024aadefe17fdccc5ac4407163fb7fe8": 1794903946.75314,
     "6b6da74156a9c05c7dcae21ad727ee55dd52d28c70a61758ba54107df2653ae3": 1793998203.886525,
-    "6cdd76bbdd1ee94a30ee6fd88ec09f72ea3d0e461fab39cb27338df15a44022b": 1793124796.497333,
     "6dd83e65fbe0605bd397599123e18b642cb539e3ea1ad97549e69868c1d42892": 1793520287.555888,
     "6f98170faf57c005b0a9db199ba723581711d2e144314988781d5580aa751820": 1793650646.8856652,
     "74b3ccc8fe72670460e32b358cf291ae478b325ebf64a197e90a621279b95327": 1796426970.3917687,
@@ -264,6 +262,7 @@
     "a11f20a8ba752af4aa6b53b77fb3d4a855e7c5cd6f4cf93297b411fdf9f378f0": 1795917679.2011712,
     "a140fe2d50951e95a3d46d92bc1bb02846398a41861a4ca2784c0a3be07b0939": 1793574108.4757452,
     "a4e145970df7415baa1e3280bfb40ad766972b414d3ae5f9e0c0a199aaf8b078": 1794033094.4670005,
+    "a534f6a0bda98896730d44f1ff202262044b43c183d9daa0479a5b3f2409a897": 1797018791.014217,
     "a61066cdea1534edc22f30461bb6775aab975894e38f28004be868ceeff52752": 1795574204.9317727,
     "a6c48ae206a22ee68a8da763a8044c18f68ea9033cb9e12ae7ebcc4a4ef816d9": 1793344700.5681689,
     "a9ec5a8727c08bb049fa3838bd0761958eb1e5d5e2ee6c949f2ed16f1d7ecdc2": 1793139903.3406265,
@@ -284,7 +283,6 @@
     "c816793452603f9e3436a722af5e0a5d1e35ffb70b8bf9ba48d800b26e5213d9": 1795200530.3842638,
     "cb1533fede4e6f45993c716df3b65ef78e8e885302a96f773351fe936882ed0e": 1794306633.6580493,
     "cdc50fbbf874fb9de03b1743dac11c46f6e93acc634f77e0247f0b5c2983792f": 1795900004.0900354,
-    "d059fed9e375af814b4043fa83c02213884f8a265e2a202b6065bfac11fdf879": 1793104012.5258741,
     "d15457ba8694b10b8226336c5d75880ff03e9a9b69607b534bceac555ef1dc02": 1796079446.189468,
     "d239b133d3b1e0075e02e529ebfd883f7082d53a4541700cc0b19a23a0c239b0": 1794613335.6965163,
     "d328667e5f11c99cc1fb9c350ff233667630df2cdcf0fb8475f58a6d71ad03f2": 1793472925.8483772,
