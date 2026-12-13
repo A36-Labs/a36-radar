@@ -1,7 +1,8 @@
 {
-  "last_post_at": 1797128117.3473864,
+  "last_post_at": 1797178405.5704749,
   "last_urgent_at": 1797018791.014217,
   "recent_categories": [
+    "Startups & Funding",
     "Web3 & Digital Assets",
     "Markets, IPOs & M&A",
     "Cybersecurity & Cloud",
@@ -18,10 +19,10 @@
     "Fintech & Payments",
     "Policy & Regulation",
     "Web3 & Digital Assets",
-    "Markets, IPOs & M&A",
-    "Open Source & DevTools"
+    "Markets, IPOs & M&A"
   ],
   "recent_sources": [
+    "Wowtale",
     "Bitcoin News",
     "The Defiant",
     "The Register",
@@ -38,10 +39,10 @@
     "Crowdfund Insider",
     "The Hindu",
     "Coinpaper",
-    "Crypto Briefing",
-    "TechGig"
+    "Crypto Briefing"
   ],
   "recent_titles": [
+    "Ground Autonomy Startup Overland AI Raises $360M Series B at $1.5B Valuation",
     "$30B in Bitcoin Fled Quantum-Exposed Addresses in a Week, Chainalysis Reveals",
     "DeepSeek Weighs $250 Billion IPO Valuation: Reuters",
     "Another critical Microsoft IIS zero-day under attack as crims keep hammering NemesIIS",
@@ -160,8 +161,7 @@
     "Revolut’s Valuation Hits $115 Billion With New Funding",
     "China Robot Funding Slows to $1.6 Billion as Shakeout Fears Grow",
     "China’s Crypto Ban Pushed $104 Billion in Stablecoin Payments Outside Regulated Firms",
-    "AI inference startup Fal doubles its valuation to $16B as demand surges",
-    "UK Says AI-Powered Ransomware Attack on Critical Infrastructure 'Highly Likely' by 2028"
+    "AI inference startup Fal doubles its valuation to $16B as demand surges"
   ],
   "seen": {
     "007d97abd2bde63c34ae55388dae942cbcc94b874a1a78d00709888a473b154e": 1797128117.3473864,
@@ -228,7 +228,7 @@
     "62413c010d1f8948d5d7e99873a91fe8fa24b8be22b7fd093be66ef6985a4fe9": 1794567034.4804716,
     "630c80963971f5d506148bcb39fa04fa9c1fbda0774b3ba33c33c4bb9ee1cf1d": 1795309999.321691,
     "65ca8ec8b756446b77fad57f98b3dd19367c7393d2fa4ffb1109d2aee56549b9": 1793370069.610423,
-    "66b1712b5c98c86c95957a7f7a70bb90754867821f99c11ecc28088033493245": 1793242594.0476427,
+    "691b59ebe9fad5bf2bb4068f7d9b2f98c8e2b565b13f11da0bf9abda25c11cc5": 1797178405.5704749,
     "692b39412797ce134cb031ee6ef2650c024aadefe17fdccc5ac4407163fb7fe8": 1794903946.75314,
     "6b6da74156a9c05c7dcae21ad727ee55dd52d28c70a61758ba54107df2653ae3": 1793998203.886525,
     "6dd83e65fbe0605bd397599123e18b642cb539e3ea1ad97549e69868c1d42892": 1793520287.555888,
@@ -253,7 +253,6 @@
     "8cd7f972a31a93a249041b1250f486015bcc626b78c622a3802221bdd13917d5": 1794278880.9929214,
     "8d65195699376029b97b28d63257f6570eb3e9391d35429b873f9a2bebe99881": 1793545301.1824877,
     "97d57efa4e02e865e8719c0b080c07b6b1df75cea4675b421237b52ab40b0b34": 1796445720.177608,
-    "980bd436986d4c3c7d339e476d6324cbc96efb255fbf9b9afd139a374d1943db": 1793267366.3250353,
     "98346e1a627246a63b1c8e6c31dce82df5b67e0d59b9bbd4452f50b98ea8bc71": 1793561651.27666,
     "99e2cfa04e35751e2bb6380dc1baeca55df9057ce95f8b033bd6d6f0238afb38": 1796959159.9322698,
     "9c5756ecf5ca70c7d2f0e8d3341c6768f5bdec35af29b335630a2a6577ce176d": 1796726962.3776112,
