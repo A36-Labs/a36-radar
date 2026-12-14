@@ -1,7 +1,8 @@
 {
-  "last_post_at": 1797178405.5704749,
+  "last_post_at": 1797229978.2551131,
   "last_urgent_at": 1797018791.014217,
   "recent_categories": [
+    "Fintech & Payments",
     "Startups & Funding",
     "Web3 & Digital Assets",
     "Markets, IPOs & M&A",
@@ -18,10 +19,10 @@
     "Startups & Funding",
     "Fintech & Payments",
     "Policy & Regulation",
-    "Web3 & Digital Assets",
-    "Markets, IPOs & M&A"
+    "Web3 & Digital Assets"
   ],
   "recent_sources": [
+    "Africa Business Communities",
     "Wowtale",
     "Bitcoin News",
     "The Defiant",
@@ -38,10 +39,10 @@
     "Instagram",
     "Crowdfund Insider",
     "The Hindu",
-    "Coinpaper",
-    "Crypto Briefing"
+    "Coinpaper"
   ],
   "recent_titles": [
+    "[South Africa] Capitec and Mama Money remittance partnership cuts cross-border fees to 5.42%",
     "Ground Autonomy Startup Overland AI Raises $360M Series B at $1.5B Valuation",
     "$30B in Bitcoin Fled Quantum-Exposed Addresses in a Week, Chainalysis Reveals",
     "DeepSeek Weighs $250 Billion IPO Valuation: Reuters",
@@ -160,8 +161,7 @@
     "Tokenization and stablecoins may weather Democrats' sweep as broader crypto rules face uncertainty",
     "Revolut’s Valuation Hits $115 Billion With New Funding",
     "China Robot Funding Slows to $1.6 Billion as Shakeout Fears Grow",
-    "China’s Crypto Ban Pushed $104 Billion in Stablecoin Payments Outside Regulated Firms",
-    "AI inference startup Fal doubles its valuation to $16B as demand surges"
+    "China’s Crypto Ban Pushed $104 Billion in Stablecoin Payments Outside Regulated Firms"
   ],
   "seen": {
     "007d97abd2bde63c34ae55388dae942cbcc94b874a1a78d00709888a473b154e": 1797128117.3473864,
@@ -198,6 +198,7 @@
     "2fc7d8d0784d7aa7ab397aa06991fd7da6e279d986f75bf5e0d11d36b38f3135": 1794164658.425728,
     "2feb0a861ac89a98b8567ade3aca76f7ec9b7939657e5abab67bddb34675baad": 1796606892.4726138,
     "30cb9db4881edd6ffa24949298895531146db8e1b2519d4fae1dd2ce11c11210": 1795246207.5382621,
+    "3116d821102bfda9bd6825b3debb2deffccd7e5e827578ab57c6aa5251a17105": 1797229978.2551131,
     "33e758b5d9ac80e071857dccd9447f7cf1cba196906d1d1567ba126420f1080d": 1794123164.3969402,
     "33f8c85b431f66a401c49dbe500a91ce7fdbdac25a3e70645435a5281bf04cc9": 1793815021.087131,
     "357bc294af89a7c8eb99a71c7f229432caed7daf3e5c2a2d43be03fb387e0a56": 1794088870.4329169,
@@ -207,8 +208,6 @@
     "38152a214d33a9d4a263bd5aa1d5d5285dd41f4c0990f0232b8a3adeb87db7da": 1795788109.4382613,
     "3acbbeec9e865413d8ab01fab5c8fd130683785d9af495e9bf5fc83d4e7b0ca1": 1793436586.8508682,
     "3aff6d85c6cf055804f155b1454496a707c90da8d0cd88f4153a44a46fa98d8b": 1794757000.325957,
-    "3d378af6a437cfcd74dbf8a21e57f922aac23eb028a927c338be3218dd9d9b7b": 1793323166.0973525,
-    "3eb583be53fac35f3e8f038802b42790b105b32d855305664193eea4747748ad": 1793309010.6811535,
     "42a04e80bbae3a84110a7d3d664ca45e46827c0cde907a391a9c0c2e61e4fe01": 1794937854.6620944,
     "433589b787ad14f8ba771a38349cd6907df0a305396076b376c72da663c92ed6": 1794075349.6068943,
     "4663e9e33171eee7ef68a5aef96a94ed39c1c7262742f46e29f2045a93e34710": 1796203841.317695,
@@ -305,7 +304,6 @@
     "fa45712d9d3eebe16f61b224edfb603e75bdd5da4b203b3b1a75bfed77adc9e5": 1795662822.124207,
     "fc91fdf5729628696c644b0521e4ac6cff2ae8c76064ee076c4a7d22c65c4bb1": 1793388707.715155,
     "fda633a48690b5d14b213794640f209d3790b3f211d1c8d68551b59436cf0dde": 1794675575.2127373,
-    "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d": 1794100790.5946603,
-    "fe44a950d2426be348169e7d02deaff221e6c6924398561b48703cb6c2e169e7": 1793291230.7865224
+    "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d": 1794100790.5946603
   }
 }
