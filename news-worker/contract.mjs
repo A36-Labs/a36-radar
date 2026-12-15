@@ -1,0 +1,207 @@
+// Wire protocol 1. Only flat, fixed ASCII object keys are legal. Values retain
+// their exact Unicode code points. Never use locale collation or URL rewriting.
+export const MAX_BYTES = 524288;
+export const encoder = new TextEncoder();
+const categories = new Set([
+  "AI & Agents", "Startups & Funding", "VC & Accelerators", "Open Source & DevTools",
+  "Web3 & Digital Assets", "Cybersecurity & Cloud", "Frontier Tech", "Fintech & Payments",
+  "Markets, IPOs & M&A", "Policy & Regulation", "Builder Ecosystem",
+]);
+const updates = new Set([null, "correction", "corrected", "update", "updated", "developing", "extends", "extension"]);
+const envelope = ["protocol", "complete", "generated_at", "count", "records", "sha256"].sort();
+const fields = [
+  "id", "version", "headline", "summary", "category", "source", "url", "published",
+  "discovered", "expires_at", "company", "amount", "currency", "stage", "investors",
+  "related", "importance", "verification", "independently_verified", "update",
+  "correction", "approved", "publication_eligible", "stale",
+].sort();
+
+function check(valid) {
+  if (!valid) throw new Error("Invalid contract");
+}
+
+function exactFields(value, names) {
+  // Keys are fixed ASCII and never integer indices. JSON.parse preserves their
+  // insertion order, so require canonical order once before native stringify.
+  check(value && typeof value === "object" && !Array.isArray(value));
+  const keys = Object.keys(value);
+  check(keys.length === names.length);
+  for (let i = 0; i < keys.length; i++) check(keys[i] === names[i]);
+}
+
+function integer(value, min = 1, max = Number.MAX_SAFE_INTEGER) {
+  check(Number.isSafeInteger(value) && value >= min && value <= max);
+}
+
+const hexPairs = Array.from({length:256}, (_, n) => n.toString(16).padStart(2, "0"));
+
+export function hex(bytes) {
+  let result = "";
+  for (const n of new Uint8Array(bytes)) result += hexPairs[n];
+  return result;
+}
+
+export async function hash(bytes) {
+  return hex(await crypto.subtle.digest("SHA-256", bytes));
+}
+
+export function canonical(value) {
+  return JSON.stringify(value, (_, v) => {
+    if (!v || typeof v !== "object" || Array.isArray(v)) return v;
+    return Object.fromEntries(Object.keys(v).sort().map(k => [k, v[k]]));
+  });
+}
+
+function compare(a, b) {
+  // Python sorts strings by Unicode scalar, JS by UTF-16 code unit.
+  const x = Array.from(a), y = Array.from(b);
+  for (let i = 0; i < Math.min(x.length, y.length); i++) {
+    const d = x[i].codePointAt(0) - y[i].codePointAt(0);
+    if (d) return d;
+  }
+  return x.length - y.length;
+}
+
+function fits(s, max) {
+  // UTF-16 length is an upper bound on the number of Unicode code points.
+  return typeof s === "string" && (s.length <= max ||
+    (s.length <= 2 * max && Array.from(s).length <= max));
+}
+
+function printable(s) {
+  check(!/[\p{C}\p{Z}]/u.test(s.replaceAll(" ", "")));
+}
+
+function text(s, max, packages = false, empty = false) {
+  check(fits(s, max) && (empty || s.trim().length));
+  printable(s);
+  const scoped = /(?<!\S)@[a-z][a-z0-9-]{0,31}\/[a-z][a-z0-9-]{0,63}(?=[.,!?]?(?:\s|$))/g;
+  if (s.includes("@")) check(packages && !s.replace(scoped, "").includes("@"));
+  // Python re.I includes dotted/dotless I. Its word boundaries use Unicode.
+  const folded = s.replace(/[İı]/g, "i");
+  check(!/https?:\/\/|(?:bot)?\p{Nd}{6,}:[\p{L}\p{N}_-]{25,}|(?<![\p{L}\p{N}_])bearer\s+\S+|(?<![\p{L}\p{N}_])(?:api[_-]?key|token|chat_id|message_thread_id|password)\s*[:=]/iu.test(folded));
+}
+
+// Validate the original authority and path before any WHATWG normalization.
+function address(value, feed = false) {
+  check(fits(value, 1500)
+    && !/[\s\x00-\x1f\x7f\\<>"\u202e]/u.test(value));
+  const match = /^https:\/\/((?:[a-z0-9-]+\.)+[a-z]{2,63})(\/[^?#]*)?$/i.exec(value);
+  check(match && value.startsWith("https://"));
+  const host = match[1].toLowerCase();
+  check(!/\.(local|internal|localhost|home\.arpa)$/.test(host));
+  const rawPath = match[2] || "";
+  const path = rawPath.includes("%") ? decodeURIComponent(rawPath) : rawPath;
+  printable(path);
+  check(!/[\\?#%@\s]|(?:^|\/)\.{1,2}(?:\/|$)/u.test(path));
+  if (path.includes("=")) check(!/(?<![\p{L}\p{N}_])(?:token|auth|key)=/iu.test(path));
+  const trimmed = path.replace(/\/+$/, "");
+  check(feed || trimmed);
+  return [host, trimmed];
+}
+
+const within = (host, domain) => host === domain || host.endsWith("." + domain);
+
+export function publisherPolicy(sources) {
+  check(Array.isArray(sources) && sources.length > 0 && sources.length <= 128);
+  const feeds = new Set(), names = new Set(), publishers = new Map();
+  for (const s of sources) {
+    text(s.name, 100);
+    const [host, path] = address(s.url, true);
+    const domain = Object.hasOwn(s, "domain") ? s.domain : host.replace(/^www\./, "");
+    check(typeof domain === "string" && domain.includes(".") && within(host, domain));
+    check(!names.has(s.name) && !feeds.has(host + path));
+    check(["journalism", "primary"].includes(s.trust) && categories.has(s.hint));
+    integer(s.priority, 1, 10);
+    integer(s.minutes, 5, 60);
+    check((!Object.hasOwn(s, "enabled") || typeof s.enabled === "boolean")
+      && typeof s.verified === "boolean" && typeof s.publication_approved === "boolean"
+      && (!s.publication_approved || s.verified));
+    if (s.enabled !== false && s.publication_approved) publishers.set(s.name, domain);
+    names.add(s.name);
+    feeds.add(host + path);
+  }
+  const domains = [...publishers.values()];
+  return (url, publisher) => {
+    const [host, path] = address(url);
+    check(!feeds.has(host + path));
+    if (publisher === undefined) check(domains.some(d => within(host, d)));
+    else check(publishers.has(publisher) && within(host, publishers.get(publisher)));
+  };
+}
+
+function funding(r) {
+  if (r.company !== null) text(r.company, 220);
+  if (r.stage !== null) {
+    text(r.stage, 32);
+    check(/^(?:series [a-z]\p{Nd}?|(?:pre-)?seed(?: round)?)$/iu.test(r.stage.replace(/[İı]/g, "i")));
+  }
+  if (r.investors !== null) {
+    check(Array.isArray(r.investors) && r.investors.length >= 1 && r.investors.length <= 8
+      && new Set(r.investors).size === r.investors.length);
+    for (const name of r.investors) text(name, 160);
+  }
+  if (r.amount === null) return check(r.currency === null);
+  text(r.amount, 64);
+  const money = /^(US\$|USD|EUR|GBP|[$€£]) ?(?:\p{Nd}{1,3}(?:,\p{Nd}{3})+|\p{Nd}+)(?:\.\p{Nd}+)?(?: ?(?:million|billion|thousand|[MBKmbk]))?$/u.exec(r.amount);
+  check(money && r.currency === ({"US$":"USD", "€":"EUR", "£":"GBP", "$":null,
+    USD:"USD", EUR:"EUR", GBP:"GBP"})[money[1]]);
+}
+
+function validateRow(r, generated, link) {
+  exactFields(r, fields);
+  check(r.version === 2 && typeof r.id === "string" && /^[0-9a-f]{64}$/.test(r.id));
+  integer(r.published);
+  integer(r.expires_at);
+  integer(r.discovered, 1, generated);
+  integer(r.importance, 0, 100);
+  const age = generated - r.published;
+  check(r.expires_at === r.published + 50400 && age >= -300 && age <= 50400
+    && r.importance + 20 - Math.floor(Math.max(0, age) / 2520) >= 34);
+  check(r.approved === true && r.publication_eligible === true && r.stale === false
+    && r.independently_verified === false && categories.has(r.category)
+    && ["single-source", "multiple reports, independence unknown"].includes(r.verification)
+    && updates.has(r.update) && r.correction === ["correction", "corrected"].includes(r.update));
+  text(r.headline, 220, true);
+  text(r.summary, 320, true, true);
+  text(r.source, 100);
+  link(r.url, r.source);
+  check(Array.isArray(r.related) && r.related.length <= 6);
+  for (const [index, url] of r.related.entries()) {
+    link(url);
+    if (index) check(compare(r.related[index-1], url) < 0);
+  }
+  funding(r);
+  const json = JSON.stringify(r);
+  const bytes = encoder.encode(json);
+  check(bytes.length <= 8192);
+  return {json, bytes};
+}
+
+export async function decode(bytes, now, link) {
+  check(bytes.length > 0 && bytes.length <= MAX_BYTES);
+  const raw = new TextDecoder("utf-8", {fatal:true, ignoreBOM:true}).decode(bytes);
+  const s = JSON.parse(raw);
+  exactFields(s, envelope);
+  check(s.protocol === 1 && s.complete === true && typeof s.sha256 === "string"
+    && /^[a-f0-9]{64}$/.test(s.sha256));
+  integer(s.generated_at, Math.max(1, now - 2699), now);
+  integer(s.count, 0, 256);
+  check(Array.isArray(s.records) && s.records.length === s.count);
+  const rows = [];
+  let last = "";
+  for (const r of s.records) {
+    rows.push(validateRow(r, s.generated_at, link));
+    check(r.id > last);
+    last = r.id;
+  }
+  // Exact round-trip equality rejects duplicate keys, noncanonical numbers,
+  // alternate escapes, whitespace and any precision loss during JSON.parse.
+  // Only validated integers and canonical objects enter this fixed v1 frame.
+  const recordsJSON = "[" + rows.map(row => row.json).join(",") + "]";
+  const prefix = `{"complete":true,"count":${s.count},"generated_at":${s.generated_at},` +
+    `"protocol":1,"records":${recordsJSON}`;
+  check(raw === prefix + `,"sha256":"${s.sha256}"}`);
+  check(await hash(encoder.encode(prefix + "}")) === s.sha256);
+  return {snapshot:s, rows, recordsJSON};
+}

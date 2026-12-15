@@ -28,7 +28,7 @@
 
 **A36 Radar** is an open-source news automation system built by [A36 Labs](https://a36labs.com).
 
-Radar ranks recent public RSS and Atom entries and prepares concise Telegram updates. Phase 19.8 is offline-tested only. Feed availability, terms, service access and workflow action versions still need production review.
+Radar ranks recent public RSS and Atom entries and prepares concise Telegram updates. Phase 20.1 adds an offline shared-news reference implementation. Feed availability, terms, service access and workflow action versions still need production review.
 
 No AI API, external server, or Cloudflare deployment is required. The system runs entirely through GitHub Actions.
 
@@ -122,7 +122,11 @@ Ordinary records expire after seven days from discovery. A reserved, ambiguous o
 
 Archive capacity is 500 stories. It never evicts unresolved rows. At capacity an operator warning appears and overflow stays in the active store, whose 1,200-row limit can eventually stop intake. Review state and destination history, resolve outstanding outcomes and retain an authorized recovery copy before manually retiring reconciled archive rows. Keep the seen fingerprints. Never restore archived entries to the send queue.
 
-### Milo read contract
+### Shared news and the Milo read contract
+
+See [the Phase 20.1 synchronization contract](SHARED_NEWS.md) for the standalone snapshot builder, SQLite migration, read-time eligibility rules and future authenticated Worker requirements. The scheduled pipeline does not invoke synchronization. There is no hosted database or endpoint.
+
+The existing local discovery export remains available.
 
 ```python
 from time import time
