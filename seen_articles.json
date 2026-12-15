@@ -1,7 +1,8 @@
 {
-  "last_post_at": 1797229978.2551131,
+  "last_post_at": 1797302136.9095452,
   "last_urgent_at": 1797018791.014217,
   "recent_categories": [
+    "Policy & Regulation",
     "Fintech & Payments",
     "Startups & Funding",
     "Web3 & Digital Assets",
@@ -18,10 +19,10 @@
     "AI & Agents",
     "Startups & Funding",
     "Fintech & Payments",
-    "Policy & Regulation",
-    "Web3 & Digital Assets"
+    "Policy & Regulation"
   ],
   "recent_sources": [
+    "SEC Press Releases",
     "Africa Business Communities",
     "Wowtale",
     "Bitcoin News",
@@ -38,10 +39,10 @@
     "Howl.Link",
     "Instagram",
     "Crowdfund Insider",
-    "The Hindu",
-    "Coinpaper"
+    "The Hindu"
   ],
   "recent_titles": [
+    "SEC Approves 2027 PCAOB Budget and Accounting Support Fee",
     "[South Africa] Capitec and Mama Money remittance partnership cuts cross-border fees to 5.42%",
     "Ground Autonomy Startup Overland AI Raises $360M Series B at $1.5B Valuation",
     "$30B in Bitcoin Fled Quantum-Exposed Addresses in a Week, Chainalysis Reveals",
@@ -160,8 +161,7 @@
     "Revolut Confirms US$115 Billion Valuation Amid Global Banking Expansion",
     "Tokenization and stablecoins may weather Democrats' sweep as broader crypto rules face uncertainty",
     "Revolut’s Valuation Hits $115 Billion With New Funding",
-    "China Robot Funding Slows to $1.6 Billion as Shakeout Fears Grow",
-    "China’s Crypto Ban Pushed $104 Billion in Stablecoin Payments Outside Regulated Firms"
+    "China Robot Funding Slows to $1.6 Billion as Shakeout Fears Grow"
   ],
   "seen": {
     "007d97abd2bde63c34ae55388dae942cbcc94b874a1a78d00709888a473b154e": 1797128117.3473864,
@@ -182,7 +182,6 @@
     "157d2483248e278331bf0b76198960af6ca2234ab00256dce54b5a73816f9116": 1796125361.125403,
     "178b90f87581263960c0d74878b0fb75e7c0b3090733170e5627dcbe581f39d5": 1796767610.9988155,
     "1975a49c063d9d10b56ba0d97f0467847dad5a3cef739cf7d864e5662eebbe46": 1796525542.9199398,
-    "1a30f9456fdeac6a405cb40e98c7bf672cc5d9055d224e74f82895747da4bce1": 1793401824.860062,
     "1b0deeb9931be8effb737603685f65cbaadd27a7a8ecc911699a72aef96543fe": 1793850149.8167017,
     "1b6575f934bdc19130e90ecddd9ccf6122b74970276ac0d162aef0d3bd3670b3": 1793458282.1225288,
     "1b8330ddbfde10788f46752345fd83c60efb6060cf12eae3fe15e9ef3143eed2": 1794522360.2778854,
@@ -192,6 +191,7 @@
     "21949b592c27f6218311c70299619e19854730a71064779cc22bcfcf34f25867": 1793835304.9453182,
     "220cbc15441ca2a6e7aa104e99a6505cd8fabc7e3d3be4dba2c054941e90971f": 1793923737.955749,
     "255f12aec88fa01bb6e5ef33f8c0f07468ee5192ee516df65c4444b2311db58c": 1795872017.3767755,
+    "25d765c60ca9fc043e0afb70228688ba39d921176497e88b7418e6dae865be40": 1797302136.9095452,
     "28c0644890f86701d1a884f2b880ac083d83de543b5f2408133e763d839440ea": 1794811924.8174958,
     "2a9cd20d0f3e5f393b8253914d32209bf4759056f837bcc1a776b38ce8ec75a7": 1794691410.2229948,
     "2e07ffc610ce2c555e9f27c2ea57a8e49e56e481d66a2b58485b52ea8cbf2adc": 1794334301.8177402,
@@ -226,7 +226,6 @@
     "5c4853bf857192cb033251e969b9c471befc56c889095b3bb882e011c3616197": 1796798531.9190104,
     "62413c010d1f8948d5d7e99873a91fe8fa24b8be22b7fd093be66ef6985a4fe9": 1794567034.4804716,
     "630c80963971f5d506148bcb39fa04fa9c1fbda0774b3ba33c33c4bb9ee1cf1d": 1795309999.321691,
-    "65ca8ec8b756446b77fad57f98b3dd19367c7393d2fa4ffb1109d2aee56549b9": 1793370069.610423,
     "691b59ebe9fad5bf2bb4068f7d9b2f98c8e2b565b13f11da0bf9abda25c11cc5": 1797178405.5704749,
     "692b39412797ce134cb031ee6ef2650c024aadefe17fdccc5ac4407163fb7fe8": 1794903946.75314,
     "6b6da74156a9c05c7dcae21ad727ee55dd52d28c70a61758ba54107df2653ae3": 1793998203.886525,
@@ -260,7 +259,6 @@
     "a4e145970df7415baa1e3280bfb40ad766972b414d3ae5f9e0c0a199aaf8b078": 1794033094.4670005,
     "a534f6a0bda98896730d44f1ff202262044b43c183d9daa0479a5b3f2409a897": 1797018791.014217,
     "a61066cdea1534edc22f30461bb6775aab975894e38f28004be868ceeff52752": 1795574204.9317727,
-    "a6c48ae206a22ee68a8da763a8044c18f68ea9033cb9e12ae7ebcc4a4ef816d9": 1793344700.5681689,
     "aa66b2cfcc0a435a5c11aa4dc38a41f477fd60ef549145f1e7bf78da5acdbceb": 1796585468.3688834,
     "aaecec5065063cf38245bceb931ad13bcf42c35aac91a78f6109760b9973da4e": 1796852944.5122724,
     "ac7f4e88525ef989d4b6b08df9e8b43eb141586ef18d75005c5a33c3c20394a2": 1794393917.488697,
@@ -296,13 +294,11 @@
     "e8cf330e61cebfd15f99f0c5c1356bed838d54a4cbd74db75cfcbdc268400488": 1796370569.503744,
     "e987ad63e7b18f5ba929ccbdd4a1432d7874df8d55e747230b241c6886a3ceed": 1794705379.5069556,
     "ede8a90f17f3bbf0e38515ce36caa91b6ecf7a359868916645932a78544fc867": 1794627494.02203,
-    "efffcdcf80fe72f08d08bf3907ded26c07e9e0d3ac8e1965786080a027216b7c": 1793413851.9807076,
     "f1862cb74ad7c93c16b6d3eb3f0a5db1de4bfef630285e5ed6bbc25e887f5849": 1795819143.3866396,
     "f5eb3aedecaa8913ac7d04bdb3177f0d1114bd1de8bc08fcce76c529640caa1e": 1794444662.5858984,
     "f72632a453e14dc8ccdf82f5662523f7d3f2344d7a70b51952c6ab9dcbe25d7b": 1795432489.468079,
     "f7d83708d7c0d5631cc6767f4b3eab51f3754176eaaf57de5014ed6f810e9ea1": 1796687995.3487601,
     "fa45712d9d3eebe16f61b224edfb603e75bdd5da4b203b3b1a75bfed77adc9e5": 1795662822.124207,
-    "fc91fdf5729628696c644b0521e4ac6cff2ae8c76064ee076c4a7d22c65c4bb1": 1793388707.715155,
     "fda633a48690b5d14b213794640f209d3790b3f211d1c8d68551b59436cf0dde": 1794675575.2127373,
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d": 1794100790.5946603
   }
