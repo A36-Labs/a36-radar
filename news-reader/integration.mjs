@@ -37,6 +37,11 @@ source = dict(name="Public Journal", url="https://journal.example/rss", verified
 now = int(time.time()) - 10
 item = evaluate("Acme raises US$150 million in Series A", "The round was led by Alpha Ventures.",
                 "https://journal.example/article", now, source, now)
+collection = {item["id"]:item}
+for i in range(1,4):
+    fresh = evaluate(f"Orbit{i} raises US$20 million in Series B", "Led by Delta Ventures.",
+                     f"https://journal.example/orbit/{i}", now+i, source, now+i)
+    collection[fresh["id"]] = fresh
 key = bytes(range(32))
 def signed(stories, generation):
     wire = build_snapshot({"version":2,"stories":stories}, [source], generated_at=generation)
@@ -44,9 +49,9 @@ def signed(stories, generation):
     req["body"] = wire.decode()
     return req
 print(json.dumps(dict(sql=sql, source=source, key=key.hex(),
-                      first=signed({item["id"]:item},now), empty=signed({},now+1))))
+                      first=signed({item["id"]:item},now), expanded=signed(collection,now+4), empty=signed({},now+5))))
 `]);
-const {sql,source,key,first,empty} = JSON.parse(stdout);
+const {sql,source,key,first,expanded,empty} = JSON.parse(stdout);
 const messages = [], outbound = [];
 function modules(root, names) {
   return {modulesRoot:resolve(root), modules:names.map(name=>({
@@ -63,17 +68,17 @@ const mf = new Miniflare(convertV4MiniflareOptions({
       d1Databases, bindings:{INGEST_ENABLED:"true", INGEST_AUDIENCE:"local",
         INGEST_KEYS:JSON.stringify([["test",key]]), PUBLISHERS:[source]}},
     {name:"a36-news-reader", ...modules(".",["news-reader/worker.mjs","news-worker/contract.mjs"]),
-      d1Databases, bindings:{NEWS_READ_ENABLED:"true",PUBLISHERS:[source]}},
+      d1Databases, bindings:{NEWS_READ_ENABLED:"true", ASK_RADAR_ENABLED:"true",PUBLISHERS:[source]}},
     {name:"milo", ...modules(milo,["worker.js","knowledge.js","topics.js","news.js"]),
       compatibilityDate:miloConfig.compatibility_date, compatibilityFlags:miloConfig.compatibility_flags, kvNamespaces:["MILO_KV"],
-      bindings:{NEWS_READ_ENABLED:"true", TELEGRAM_BOT_TOKEN:"stub", TELEGRAM_WEBHOOK_SECRET:"offline",
+      bindings:{NEWS_READ_ENABLED:"true", ASK_RADAR_ENABLED:"true", NEWS_BRIEFINGS_ENABLED:"true", TOPIC_GENERAL_ID:"3", TELEGRAM_BOT_TOKEN:"stub", TELEGRAM_WEBHOOK_SECRET:"offline",
         COMMUNITY_CHAT_ID:"-10", TOPIC_RADAR_ID:"17", BOT_USERNAME:"testbot"},
       serviceBindings:{NEWS_READER:"a36-news-reader"},
       outboundService:async req=>{
         outbound.push(req.url);
         if (req.url !== "https://api.telegram.org/botstub/sendMessage") return new Response(null,{status:403});
         messages.push(await req.json());
-        return Response.json({ok:true,result:{}});
+        return Response.json({ok:true,result:{message_id:messages.length,chat:{id:-10}}});
       }},
   ],
 }));
@@ -84,18 +89,23 @@ try {
   const ingest = await mf.getWorker("ingest");
   const reader = await mf.getWorker("a36-news-reader");
   const bot = await mf.getWorker("milo");
+  const kv = await mf.getKVNamespace("MILO_KV","milo");
+  for (const k of ["daily_enabled","holidays_enabled"]) await kv.put("config:"+k,"false");
   const read = () => reader.fetch("https://a36-news-reader/v1/news/recent");
   assert.equal((await read()).status,503);
-  for (const [index,req] of [first,empty].entries()) {
+  async function commit(req) {
     const {path,...init} = req;
     const result = await ingest.fetch("https://ingest.example"+path,init);
     assert.equal((await result.json()).result,"committed");
     const data = await (await read()).json();
-    assert.equal(data.stories.length,1-index);
     assert.equal(data.generated_at,JSON.parse(req.body).generated_at);
+    return data;
+  }
+  async function command(text) {
+    const index = messages.length;
     const response = await bot.fetch("https://milo.example/webhook",{
       method:"POST",headers:{"content-type":"application/json","X-Telegram-Bot-Api-Secret-Token":"offline"},
-      body:JSON.stringify({update_id:index+1,message:{message_id:10+index, text:"/news",
+      body:JSON.stringify({update_id:index+1,message:{message_id:10+index, text,
         chat:{type:"supergroup",id:-10},message_thread_id:17,from:{id:20+index}}}),
     });
     assert.equal(response.status,200);
@@ -105,10 +115,47 @@ try {
     const message = messages[index];
     assert.equal(message.message_thread_id,17);
     assert.equal(message.link_preview_options.is_disabled,true);
-    assert.match(message.text,index ? /No recent stories/ : /Acme raises.*[\s\S]*Public Journal[\s\S]*journal\.example\/article/);
-    console.log("PASS ingestion, private reader, bound /news and mocked Telegram, stories",1-index);
+    return message.text;
   }
-  assert.equal(outbound.length,2);
+  {
+    const data = await commit(first);
+    assert.equal(data.stories.length,1);
+    const slot = Math.floor(Date.now()/10800000);
+    const scheduledTime = slot * 10800000 + (Date.now()%10800000 >= 1800000 ? 1800000 : 0);
+    const event = {scheduledTime,cron:"30 * * * *"};
+    assert.equal((await bot.scheduled(event)).outcome,"ok");
+    for(let i=0;i<100 && !messages.length;i++) await delay(25);
+    assert.equal(messages.length,1);
+    const message = messages.shift();
+    assert.equal(message.message_thread_id,3);
+    assert.equal(String(message.chat_id),"-10");
+    assert.equal(message.link_preview_options.is_disabled,true);
+    assert.match(message.text,/Selected news/);
+    assert.ok(message.text.includes(data.stories[0].url));
+    const key = "news:briefing:v1:"+slot;
+    const hold = JSON.parse(await kv.get(key));
+    assert.deepEqual(hold.items,[[data.stories[0].id,data.stories[0].changed_at]]);
+    assert.equal(await kv.get(key+":outcome"),hold.attempt+":confirmed");
+    await bot.scheduled(event);
+    assert.equal(outbound.length,1);
+    console.log("PASS scheduled General, confirmed KV receipt, repeated event suppressed");
+  }
+  assert.match(await command("/news"),/Acme raises.*[\s\S]*Public Journal[\s\S]*journal\.example\/article/);
+  const recent = await commit(expanded);
+  assert.equal(recent.stories.length,3);
+  assert.ok(recent.stories.every(r=>r.url.includes("/orbit/")));
+  const latest = await command("/news");
+  assert.doesNotMatch(latest,/Acme/);
+  assert.match(latest,/Orbit/);
+  const answer = await command("/askradar@testbot ACME funding");
+  assert.match(answer,/Acme raises.*[\s\S]*Public Journal[\s\S]*journal\.example\/article/);
+  assert.doesNotMatch(answer,/Orbit/);
+  assert.match(await command("/askradar missing"),/No matching recent stories/);
+  console.log("PASS three newer stories, bound Ask Radar retrieves fourth, fresh miss");
+  assert.equal((await commit(empty)).stories.length,0);
+  assert.match(await command("/news"),/No recent stories/);
+  assert.equal(outbound.length,6);
+  console.log("PASS ingestion, private reader, populated and empty /news with mocked Telegram");
 } finally {
   await mf.dispose();
 }

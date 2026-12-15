@@ -6,4 +6,5 @@ preview_urls = false
 
 [vars]
 NEWS_READ_ENABLED = "false"
+ASK_RADAR_ENABLED = "false"
 # No routes, database binding or publisher configuration.

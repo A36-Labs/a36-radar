@@ -8,7 +8,7 @@ URL. Keep logs free of bodies and publisher settings.
 A future reviewed configuration would give the reader the complete trusted
 `PUBLISHERS` array, primary `NEWS_DB` binding used by ingestion and the string
 `NEWS_READ_ENABLED="true"`. It needs no signing key. The application issues
-only a fixed prepared SELECT. **A D1 binding can still write.** SELECT-only
+one fixed prepared SELECT per request. **A D1 binding can still write.** SELECT-only
 behavior is an application restriction. Review changes to this service as
 privileged database code. Milo receives only the service binding.
 
@@ -45,13 +45,52 @@ LIMIT 3 bounds the output. Registry validation handles up to 128 entries.
 No reader writes or history. Actual D1 row accounting and metered Worker CPU
 remain unmeasured.
 
+## Private keyword search
+
+Search requires `NEWS_READ_ENABLED="true"` and `ASK_RADAR_ENABLED="true"`
+independently on both Workers. Both capabilities remain disabled by default.
+Milo uses the same private binding for `POST /v1/news/search`. No parameters,
+redirects, compressed requests or public routes are supported.
+
+Send exactly `Content-Type: application/json` and compact UTF-8 JSON such as
+`{"terms":["ai","funding"]}`. The body must match JavaScript JSON.stringify
+output without extra whitespace, duplicate keys, BOM or alternate escapes.
+The streaming limit is 512 bytes. Require one to three distinct NFC terms of
+1–32 Unicode code points each. Each starts with a Unicode letter, followed
+only by letters, combining marks or decimal digits. Fold ASCII A–Z to a–z
+before sending. Invalid bodies return 400 and unsupported media returns 415.
+Do not log bodies or bound values.
+
+One fixed prepared SELECT binds three slots, using SQL NULL for missing
+terms. The search joins the current eligible collection before limiting it.
+Each term must occur as a literal substring of a headline, summary, category
+or publisher name. Terms can match different fields. URLs are excluded.
+SQLite instr has no wildcard syntax. ASCII case is ignored. Other characters
+match exactly, including case and accents. Stored text is not normalized,
+so decomposed publisher text may miss a composed query. Short substrings
+can match inside longer words. There is no tokenization, stemming, synonym
+expansion, historical archive or external search.
+
+Rank by the number of distinct query terms in the headline, then publication
+time descending, then canonical ID ascending. At most three results use the
+existing public response schema and freshness checks. An empty array means
+no eligible matches in a fresh generation. A selected publisher or domain
+failure rejects the entire result. Do not cache queries or results.
+
+One search can scan the current snapshot of up to 256 stories and sort
+matching rows. No search index, schema change or database writes are needed.
+A hundred searches add a hundred statements and up to 25,600 candidate
+story evaluations, excluding metadata, internal scans and provider accounting.
+
 ## Offline tests
 
 Run from the Radar root with the existing tools. The integration test uses
 synthetic Python snapshots, three local Workers, disposable D1 and KV, and
 intercepts all outbound requests. No production configuration is loaded.
 The test reads Milo's checked-in compatibility date and flags while using
-only synthetic resource bindings. Milo explicitly enables
+only synthetic resource bindings. It verifies the General briefing receipt,
+duplicate suppression, an older match outside the three newest stories,
+a fresh search miss and populated and empty /news replies. Milo explicitly enables
 `fetch_redirect_error` to preserve authenticated transport redirect rejection.
 
 ```sh

@@ -18,7 +18,8 @@ function fixture(t) {
     prepare(sql) {
       queries.push(sql);
       assert.match(sql.trim(),/^SELECT /);
-      return {all:()=>local.prepare(sql).execute()};
+      const stmt=local.prepare(sql);
+      return {bind(...args) { stmt.bind(...args); return this; }, all:()=>stmt.execute()};
     },
   }};
   function insert(index, published=now, update=null, url="https://journal.example/article") {
@@ -133,4 +134,120 @@ test("database failure, invalid generation and inconsistent rows are unavailable
     env.NEWS_DB={prepare:()=>({all:()=>({success:true,results})})};
     assert.equal((await get(503)).error,"sync_unavailable");
   }
+});
+
+function searchFixture(t) {
+  const f=fixture(t);
+  f.env.ASK_RADAR_ENABLED="true";
+  async function post(body,status=200,options={}) {
+    const request=new Request("https://a36-news-reader/v1/news/search"+(options.suffix||""),{
+      method:options.method||"POST",headers:{"content-type":"application/json",...options.headers},
+      body,duplex:"half",
+    });
+    const res=await reader.fetch(request,f.env);
+    assert.equal(res.status,status);
+    assert.equal(res.headers.get("cache-control"),"no-store");
+    return res.json();
+  }
+  return {...f,post,search:(terms,status)=>post(JSON.stringify({terms}),status)};
+}
+
+test("search requires separate opt-in, fixed method, path and media type",async t=>{
+  const {env,post,search,queries}=searchFixture(t);
+  for (const value of [undefined,false,true,"false"]) {
+    env.ASK_RADAR_ENABLED=value;
+    await search(["ai"],404);
+  }
+  env.ASK_RADAR_ENABLED="true";
+  env.NEWS_READ_ENABLED="false";
+  await search(["ai"],404);
+  env.NEWS_READ_ENABLED="true";
+  await post(undefined,405,{method:"GET"});
+  await post("{}",404,{suffix:"?q=ai"});
+  await post("{}",415,{headers:{"content-type":"text/plain"}});
+  await post("{}",415,{headers:{"content-encoding":"gzip"}});
+  assert.equal(queries.length,0);
+});
+
+test("malformed JSON, extra fields, SQL, wildcards and excessive input fail before D1",async t=>{
+  const {post,search,queries}=searchFixture(t);
+  for (const terms of [[],[""],[7],null,"query",["x","y","z","q"],["ai","ai"],["a".repeat(33)],
+    ["AI"],["a b"],["%"],["a_b"],["*"],["' OR 1=1 --"],["a;delete"],["https://example.com"],
+    ["foo@bar"],["123456"],["cafe\u0301"]]) await search(terms,400);
+  for (const body of ["{","null",'{"terms":["ai"],"sql":"q"}','{"terms":[],"terms":["ai"]}',
+    new Uint8Array([255]), " ".repeat(513)]) await post(body,400);
+  await post("{}",400,{headers:{"content-length":"513"}});
+  let pulls=0;
+  await post(new ReadableStream({pull(c){pulls++;c.enqueue(new Uint8Array(256));}}),400);
+  assert.ok(pulls<=4);
+  assert.equal(queries.length,0);
+});
+
+test("one bound read finds the oldest eligible story in a full snapshot",async t=>{
+  const {db,insert,commit,queries,get,search}=searchFixture(t);
+  for (let i=1;i<=256;i++) insert(i,now-i);
+  db.prepare("UPDATE news_story SET headline=? WHERE published=?").run("Quantum Computing",now-256);
+  commit();
+  db.exec("PRAGMA query_only=ON");
+  const recent=await get();
+  assert.deepEqual(recent.stories.map(r=>Number(r.id)),[1,2,3]);
+  const data=await search(["quantum","agents","journal"]);
+  assert.equal(data.generated_at,now);
+  assert.deepEqual(data.stories.map(r=>Number(r.id)),[256]);
+  assert.deepEqual(Object.keys(data.stories[0]),Object.keys(recent.stories[0]));
+  assert.equal(queries.length,2);
+  assert.ok(!queries[1].includes("quantum"));
+  assert.deepEqual((await search(["quantum","missing"])).stories,[]);
+  assert.deepEqual((await search(["example"])).stories,[]); // URL excluded
+});
+
+test("search ranks headline terms, then time and ID, preserving corrections",async t=>{
+  const {db,insert,commit,search}=searchFixture(t);
+  for (let i=1;i<=5;i++) insert(i,now-(i===5?60:i===4?10:0),i===5?"corrected":null);
+  const update=db.prepare("UPDATE news_story SET headline=?,summary=? WHERE id=?");
+  for (let i=1;i<=5;i++) update.run(i===5?"AI ROBOTS":i===1?"Launch":"Robots",
+    "ai robots",String(i).padStart(64,"0"));
+  commit();
+  const data=await search(["ai","robots"]);
+  assert.deepEqual(data.stories.map(r=>Number(r.id)),[5,2,3]);
+  assert.equal(data.stories[0].correction,true);
+  assert.deepEqual(await search(["robots","ai"]),data);
+});
+
+test("ASCII case folds and non-ASCII text matches literally",async t=>{
+  const {db,insert,commit,search}=searchFixture(t);
+  insert(1);
+  db.exec("UPDATE news_story SET summary='Café 東京 Web3'");
+  commit();
+  assert.equal((await search(["café","東京","web3"])).stories.length,1);
+  assert.equal((await search(["cafÉ"])).stories.length,0);
+});
+
+test("search distinguishes a fresh miss from missing or stale sync and checks expiry",async t=>{
+  const {insert,commit,advance,search}=searchFixture(t);
+  assert.equal((await search(["headline"],503)).error,"sync_unavailable");
+  insert(1,now-50400);
+  commit();
+  assert.equal((await search(["headline"])).stories.length,1);
+  advance(1);
+  assert.deepEqual(await search(["headline"]),{version:1,generated_at:now,stories:[]});
+  advance(2699);
+  await search(["absent"],503);
+});
+
+test("search rejects revoked, mismatched and unavailable publisher policy or D1",async t=>{
+  const {insert,commit,env,db,search}=searchFixture(t);
+  insert(1);
+  commit();
+  await search(["headline"]);
+  env.PUBLISHERS[0].publication_approved=false;
+  assert.equal((await search(["headline"],503)).error,"reader_unavailable");
+  env.PUBLISHERS=[source];
+  db.exec("UPDATE news_story SET url='https://other.example/news'");
+  await search(["headline"],503);
+  env.PUBLISHERS=[];
+  await search(["missing"],503);
+  env.PUBLISHERS=[source];
+  env.NEWS_DB=null;
+  await search(["headline"],503);
 });
