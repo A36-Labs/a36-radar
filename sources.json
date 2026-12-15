@@ -1,0 +1,219 @@
+[
+  {
+    "name": "TechCrunch Startups",
+    "url": "https://techcrunch.com/category/startups/feed/",
+    "hint": "Startups & Funding",
+    "priority": 8,
+    "trust": "journalism",
+    "minutes": 15,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "TechCrunch AI",
+    "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+    "hint": "AI & Agents",
+    "priority": 8,
+    "trust": "journalism",
+    "minutes": 15,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "Crunchbase News",
+    "url": "https://news.crunchbase.com/feed/",
+    "hint": "Startups & Funding",
+    "priority": 9,
+    "trust": "journalism",
+    "minutes": 15,
+    "publication_approved": false,
+    "verified": false,
+    "domain": "crunchbase.com"
+  },
+  {
+    "name": "VentureBeat AI",
+    "url": "https://venturebeat.com/category/ai/feed/",
+    "hint": "AI & Agents",
+    "priority": 7,
+    "trust": "journalism",
+    "minutes": 15,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "Y Combinator",
+    "url": "https://www.ycombinator.com/blog/rss",
+    "hint": "VC & Accelerators",
+    "priority": 8,
+    "trust": "primary",
+    "minutes": 15,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "MIT Technology Review",
+    "url": "https://www.technologyreview.com/feed/",
+    "hint": "Frontier Tech",
+    "priority": 9,
+    "trust": "journalism",
+    "minutes": 15,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "Ars Technica",
+    "url": "https://feeds.arstechnica.com/arstechnica/index",
+    "hint": "Frontier Tech",
+    "priority": 8,
+    "trust": "journalism",
+    "minutes": 15,
+    "publication_approved": false,
+    "verified": false,
+    "enabled": false
+  },
+  {
+    "name": "GitHub Blog",
+    "url": "https://github.blog/feed/",
+    "hint": "Open Source & DevTools",
+    "priority": 9,
+    "trust": "primary",
+    "minutes": 15,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "Stack Overflow Blog",
+    "url": "https://stackoverflow.blog/feed/",
+    "hint": "Open Source & DevTools",
+    "priority": 7,
+    "trust": "primary",
+    "minutes": 15,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "BleepingComputer",
+    "url": "https://www.bleepingcomputer.com/feed/",
+    "hint": "Cybersecurity & Cloud",
+    "priority": 8,
+    "trust": "journalism",
+    "minutes": 15,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "The Hacker News",
+    "url": "https://feeds.feedburner.com/TheHackersNews",
+    "hint": "Cybersecurity & Cloud",
+    "priority": 7,
+    "trust": "journalism",
+    "minutes": 15,
+    "publication_approved": false,
+    "verified": false,
+    "enabled": false
+  },
+  {
+    "name": "CoinDesk",
+    "url": "https://www.coindesk.com/arc/outboundfeeds/rss/",
+    "hint": "Web3 & Digital Assets",
+    "priority": 8,
+    "trust": "journalism",
+    "minutes": 15,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "Decrypt",
+    "url": "https://decrypt.co/feed",
+    "hint": "Web3 & Digital Assets",
+    "priority": 6,
+    "trust": "journalism",
+    "minutes": 15,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "Cointelegraph",
+    "url": "https://cointelegraph.com/rss",
+    "hint": "Web3 & Digital Assets",
+    "priority": 4,
+    "trust": "journalism",
+    "minutes": 15,
+    "publication_approved": false,
+    "verified": false,
+    "enabled": false
+  },
+  {
+    "name": "SEC Press Releases",
+    "url": "https://www.sec.gov/news/pressreleases.rss",
+    "hint": "Policy & Regulation",
+    "priority": 8,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "OpenAI",
+    "url": "https://openai.com/news/rss.xml",
+    "hint": "AI & Agents",
+    "priority": 9,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "MIT News",
+    "url": "https://news.mit.edu/rss/topic/artificial-intelligence2",
+    "hint": "AI & Agents",
+    "priority": 9,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false,
+    "domain": "mit.edu"
+  },
+  {
+    "name": "Ethereum Foundation",
+    "url": "https://blog.ethereum.org/feed.xml",
+    "hint": "Web3 & Digital Assets",
+    "priority": 9,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false,
+    "domain": "ethereum.org"
+  },
+  {
+    "name": "Stripe",
+    "url": "https://stripe.com/blog/feed.rss",
+    "hint": "Fintech & Payments",
+    "priority": 9,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "ECB",
+    "url": "https://www.ecb.europa.eu/rss/press.html",
+    "hint": "Markets, IPOs & M&A",
+    "priority": 9,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "Cloudflare",
+    "url": "https://blog.cloudflare.com/rss/",
+    "hint": "Cybersecurity & Cloud",
+    "priority": 9,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false,
+    "domain": "cloudflare.com"
+  }
+]

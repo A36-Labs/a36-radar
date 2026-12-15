@@ -7,3 +7,6 @@ venv/
 .DS_Store
 .idea/
 .vscode/
+
+.env.*
+!.env.example
