@@ -71,6 +71,7 @@ const mf = new Miniflare(convertV4MiniflareOptions({
       d1Databases, bindings:{NEWS_READ_ENABLED:"true", ASK_RADAR_ENABLED:"true",PUBLISHERS:[source]}},
     {name:"milo", ...modules(milo,["worker.js","knowledge.js","topics.js","news.js"]),
       compatibilityDate:miloConfig.compatibility_date, compatibilityFlags:miloConfig.compatibility_flags, kvNamespaces:["MILO_KV"],
+      durableObjects:{MILO_CLAIMS:{className:"MiloClaims",useSQLite:true}},
       bindings:{NEWS_READ_ENABLED:"true", ASK_RADAR_ENABLED:"true", NEWS_BRIEFINGS_ENABLED:"true", TOPIC_GENERAL_ID:"3", TELEGRAM_BOT_TOKEN:"stub", TELEGRAM_WEBHOOK_SECRET:"offline",
         COMMUNITY_CHAT_ID:"-10", TOPIC_RADAR_ID:"17", BOT_USERNAME:"testbot"},
       serviceBindings:{NEWS_READER:"a36-news-reader"},
