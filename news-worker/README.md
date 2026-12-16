@@ -11,8 +11,8 @@ The checked-in configuration has no routes, binding, audience or credentials.
 Before any future activation, an operator must independently review these settings.
 
 - Apply `../migrations/0001_public_news.sql`, `0002_immutable_discovery.sql`,
-  then `0003_ingest_nonce.sql` once each in order. Bind one dedicated, durable
-  database as `NEWS_DB`. All instances and key versions must share it. Use
+  `0003_ingest_nonce.sql`, then `0004_review_expiry.sql` once each in order. Bind one
+  dedicated, durable database as `NEWS_DB`. All instances and key versions must share it. Use
   primary reads and a single authorized writer service. Never restore an older
   nonce set with active keys. Rotate keys or wait out all outstanding signatures
   before resuming after loss of replay state.
@@ -151,7 +151,7 @@ PYTHON=/var/tmp/a36-radar-py312.v8J07n/venv/bin/python node --test --experimenta
 Tests generate Python builder vectors and use Node's experimental in-memory
 SQLite through a local binding double. The separate local integration
 harness also passed on Miniflare 5.20261208.1 and workerd 1.20261208.1 with
-all three migrations, races, rollback, replay and maximum-size ingestion.
+all four migrations, races, rollback, replay and maximum-size ingestion.
 Remote D1 consistency, platform limits and metered CPU remain unverified.
 
 One sync per 15 minutes would mean 96 requests/day or 2,880 per 30 days,

@@ -30,9 +30,13 @@ const columns = [
   "id", "version", "headline", "summary", "category", "source", "url", "published",
   "discovered", "expires_at", "company", "amount", "currency", "stage", "investors",
   "related", "importance", "verification", "independently_verified", "update_kind",
-  "correction", "approved", "publication_eligible", "changed_at", "row_digest",
+  "correction", "approved", "publication_eligible", "changed_at", "row_digest", "review_expires_at",
 ];
-const select = columns.map(c => "json_extract(value, '$." + (c === "update_kind" ? "update" : c) + "')");
+const select = columns.map(c => {
+  if (c === "expires_at") return "json_extract(value, '$.published') + 50400";
+  if (c === "review_expires_at") return "json_extract(value, '$.expires_at')";
+  return "json_extract(value, '$." + (c === "update_kind" ? "update" : c) + "')";
+});
 const assignments = columns.slice(1).map(c => c + "=excluded." + c);
 const UPSERT = [
   "INSERT INTO news_story(" + columns.join(",") + ")",

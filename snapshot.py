@@ -6,10 +6,11 @@ import re
 from pathlib import Path
 from urllib.parse import unquote
 
-from editorial import (CATEGORY_RULES, MAX_AGE, STAGE, TRACKING, approved, editorial_score,
+from editorial import (CATEGORY_RULES, MAX_AGE, STAGE, TRACKING, approved, editorial_score, freshness,
                        valid_clearance_record)
 from storage import EXPORT_FIELDS, qualified_since, unique
 from transport import checked_url
+import reviewed_copy
 
 PROTOCOL = 1
 MAX_STORIES = 1200
@@ -86,7 +87,7 @@ def load_registry(path=Path("sources.json")):
 def registry_policy(sources):
     """Use the full registry, including disabled feeds, for every evaluation."""
     require(isinstance(sources, (tuple, list)) and 1 <= len(sources) <= 128)
-    feeds, names, publishers = set(), set(), {}
+    feeds, names, publishers, copy_terms = set(), set(), {}, {}
     for source in sources:
         require(isinstance(source, dict))
         name, url = source.get("name"), source.get("url")
@@ -107,21 +108,22 @@ def registry_policy(sources):
         require(not source["publication_approved"] or source["verified"])
         if source.get("enabled", True) and source["publication_approved"]:
             publishers[name] = domain
+            copy_terms[name] = reviewed_copy.policy_for(source)
         clearances = source.get("article_clearances", {})
         require(isinstance(clearances, dict))
         for key, record in clearances.items():
             require(isinstance(key, str) and re.fullmatch(r"[0-9a-f]{64}", key)
-                    and valid_clearance_record(record))
+                    and valid_clearance_record(record, source, key))
             checked_path(record["canonical_url"])
         names.add(name)
         feed = (host, unquote(parts.path, errors="strict").rstrip("/"))
         require(feed not in feeds)
         feeds.add(feed)
-    return publishers, feeds
+    return publishers, feeds, copy_terms
 
 
 def publisher_allows(host, path, policy, publisher):
-    publishers, feeds = policy
+    publishers, feeds, _ = policy
     domains = publishers.values() if publisher is None else [publishers.get(publisher)]
     return (host, path) not in feeds and any(
         domain and (host == domain or host.endswith("." + domain)) for domain in domains)
@@ -148,22 +150,33 @@ def project_link(value, policy, publisher=None):
     return parts._replace(query="", fragment="").geturl()
 
 
-def validate_content(row, generated):
+def validate_content(row, generated, policy):
     require(isinstance(row, dict) and set(row) == FIELDS)
     integer(row["version"], 2, 2)
     require(isinstance(row["id"], str) and re.fullmatch("[0-9a-f]{64}", row["id"]))
     for field in ("published", "discovered", "expires_at"):
         integer(row[field])
     integer(row["importance"], 0, 100)
-    require(row["discovered"] <= generated and row["expires_at"] == row["published"] + MAX_AGE
-            and editorial_score(row, generated) >= 34)
+    require(row["discovered"] <= generated)
     require(row["approved"] is True and row["publication_eligible"] is True
             and row["stale"] is False and row["independently_verified"] is False)
     require(row["category"] in CATEGORY_RULES and row["verification"] in VERIFICATION
             and row["update"] in UPDATES
             and row["correction"] is (row["update"] in ("correction", "corrected")))
-    text(row["headline"], 220, packages=True)
-    text(row["summary"], 320, empty=True, packages=True)
+    summary = row["summary"]
+    if isinstance(summary, str) and reviewed_copy.ARTICLE_MARKER in summary:
+        fresh = freshness(row["published"], generated)
+        require(len(summary) <= 320 and reviewed_copy.plain(row["headline"], 220)
+                and reviewed_copy.valid_attribution(summary, policy[2].get(row["source"]), row["source"])
+                and fresh is not None and row["importance"] + fresh >= 34
+                and row["published"] <= generated <= row["expires_at"] <= row["published"] + MAX_AGE
+                and row["related"] == []
+                and all(row[field] is None for field in ("company", "amount", "currency", "stage", "investors")))
+    else:
+        require(row["expires_at"] == row["published"] + MAX_AGE
+                and editorial_score(row, generated) >= 34)
+        text(row["headline"], 220, packages=True)
+        text(summary, 320, empty=True, packages=True)
     text(row["source"], 100)
     if row["company"] is not None:
         text(row["company"], 220)
@@ -189,7 +202,7 @@ def validate_content(row, generated):
 
 
 def validate_row(row, generated, policy):
-    validate_content(row, generated)
+    validate_content(row, generated, policy)
     require(permitted_link(row["url"], policy, row["source"]))
     links = row["related"]
     require(type(links) is list and len(links) <= 6 and links == sorted(links))
@@ -253,7 +266,7 @@ def build_snapshot(state, sources, *, generated_at):
             if row["publication_eligible"]:
                 primary, related = links[row["id"]]
                 if primary is None:
-                    validate_content(row, generated_at)
+                    validate_content(row, generated_at, policy)
                     excluded_articles += 1
                     continue
                 require(len(records) < MAX_RECORDS)

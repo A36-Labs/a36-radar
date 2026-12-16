@@ -1,4 +1,4 @@
-import { publisherPolicy } from "../news-worker/contract.mjs";
+import { publisherPolicy, reviewedSummary } from "../news-worker/contract.mjs";
 
 // The outer join preserves one metadata row for a fresh, empty view.
 // Both the eligibility view and the generation guard use the same SQLite clock.
@@ -70,7 +70,9 @@ function project(row, allow) {
   if (typeof source !== "string" || row.independently_verified !== 0 ||
       ![0,1].includes(correction) || !Number.isSafeInteger(changed_at) ||
       changed_at < 1 || changed_at > row.generated_at ||
-      !Number.isSafeInteger(published) || published < 1 || expires_at !== published + 50400 ||
+      !Number.isSafeInteger(published) || published < 1 || !Number.isSafeInteger(expires_at) ||
+      expires_at > published + 50400 ||
+      (reviewedSummary(source, summary) ? expires_at < row.generated_at : expires_at !== published + 50400) ||
       !/^[a-f0-9]{64}$/.test(id) ||
       ![headline,summary,category].every(value => typeof value === "string")) {
     throw new Error("Invalid public row");

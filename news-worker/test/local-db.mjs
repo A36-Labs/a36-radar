@@ -10,7 +10,7 @@ export class LocalDB {
 
   constructor() {
     this.db.function("unixepoch", () => Math.floor(Date.now() / 1000));
-    for (const name of ["0001_public_news", "0002_immutable_discovery", "0003_ingest_nonce"]) {
+    for (const name of ["0001_public_news", "0002_immutable_discovery", "0003_ingest_nonce", "0004_review_expiry"]) {
       this.db.exec(readFileSync(new URL("../../migrations/" + name + ".sql", import.meta.url), "utf8"));
     }
   }

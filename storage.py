@@ -137,7 +137,7 @@ def qualified_since(state, since, *, sources=(), now=None, limit=100):
         if result["update"] == "funding change":
             result["update"] = None
         result.update(version=2, approved=True, stale=stale,
-                      expires_at=story["published"] + MAX_AGE,
+                      expires_at=safe.get("expires_at", story["published"] + MAX_AGE),
                       publication_eligible=not stale and editorial_score(story, now) >= 34,
                       independently_verified=False,
                       correction=story["update"] in ("correction", "corrected"))

@@ -36,17 +36,33 @@ These are historical examples. Neither is fresh or eligible to send. Both Telegr
 
 ## Activation holds
 
-- Radar currently constructs messages from the feed headline and excerpt. Gemini is off and cannot supply original writing. The shared snapshot also carries the source headline and summary. Changing publisher flags alone could expose existing articles. Do not flip them.
-- Next implement a local review record keyed by stable story ID and content digest. Require original headline and factual summary, source and author, item rights, necessary notice, verified canonical URL and expiry. Recheck against the current registry and final copy before reservation and snapshot export. Block missing records, changed content, revoked rights, duplicate aliases and expired items. Keep original IDs, receipt maps, editorial score and the 14-hour shared limit. This proposed control is not implemented here.
-- Validate one new Board item offline across both delivery routes and Milo before any live authorization. Keep all publication flags off outside disposable tests. Keep any receiver policy synchronized with the producer. No publisher API or paid service is required.
+- No candidate source or individual article has been approved. Source flags alone cannot publish an item. The exact canonical story needs a current clearance record whose digest matches the original feed content. Recheck publisher terms and item-specific evidence before separately authorizing any review or live use.
+- Follow all [publisher exclusions](FEEDS.md). An item review must establish original Radar wording, factual accuracy, first-party provenance and applicable rights. Reject ambiguous provenance, third-party material, syndication, excluded formats, and any destination that cannot preserve the required notices.
+- Validate a disposable fixture on each intended destination before activation. Keep receiver policy synchronized with the producer and apply the shared-store migration in order. Verify that clients accept shorter expiries and retain attribution, links and share-alike notices.
 
 ## Compatibility and operational checks
 
 - Offline routing uses the owner-specified community and channel IDs with synthetic credentials. Topic 2973 applies only to the community. Eligibility is identical and destination receipts and holds are independent. Production secret bindings and channel permissions were not probed. Community canary success is owner-reported.
-- The full registry must pass both snapshot and worker checks even with zero approved items. The Google Open Source feed selector is recognized only for its exact registry URL. Article queries remain disallowed. No routes, schema or shared reader fields changed.
+- The full registry must pass both snapshot and worker checks even with zero approved items. The Google Open Source feed selector is recognized only for its exact registry URL. Article queries remain disallowed. Wire fields stay the same. Shared storage supports a shorter review expiry through migration 0004.
 - Milo checks three-hour slots from its hourly trigger, with read and briefing flags, reader binding, KV reservation and Telegram confirmation required. Local integration uses disposable bindings. Live synchronization, reader bindings and receipt are unverified. The shared v2 record remains transport-neutral for future Discord work. No Discord sender is configured here.
 - The public-repository five-minute cron remains commented. The only trigger is manual dispatch. Schedule and live gates remain separate. Gemini has zero workflow budget. Never infer production readiness from an offline pass.
 
-## Implemented clearance boundary
-The initial implementation supports reviewed Federal Reserve rate decisions only. Each record in article_clearances is bound to the original ID, content digest, canonical Board URL, review timestamp and expiry. Numeric facts are basis points, including lower_percent and upper_percent. Only explicit Board-original public-domain rights are supported. Original text is generated from a fixed rate-decision template, with mandatory attribution. Descriptions, original headlines, investor fields and related material are suppressed. Missing or changed clearances cannot select or export.
-The September 2024 example passes at its historical clock only. No current item has been cleared. Broader old tests need adaptation to the new mandatory clearance contract. Remaining categories without cleared sources include AI, startups, VC and fintech.
+## Implemented clearance types
+
+The existing Federal Reserve rate-decision record retains the fixed numeric template, Board attribution, and explicit Board-original public-domain scope. For other supported material, `type: reviewed-copy` requires the story ID as both map key and `story_id`, along with `digest`, `canonical_url`, `reviewed`, UTC-second `reviewed_at` and `expires_at`, `rights`, `author`, `publisher`, `original_headline`, `original_summary` and `change_notice`. The licence URL must exactly match the policy where required. Otherwise omit it or use null. Author and publisher are mandatory. For an unsigned ECB release use ECB as the institutional author.
+
+| Candidate | Exact `rights` | Scope for item review |
+| --- | --- | --- |
+| Open Knowledge Foundation | `cc-by-4.0` | Covered blog text; exclude externally licensed reports. |
+| Wikimedia Diff | `cc-by-sa-4.0` | Covered Diff text only; exclude exceptions and media. The generated notice licenses Radar's adaptation under CC BY-SA 4.0. |
+| NCSC UK | `crown-ogl-3.0` | Crown text only; exclude third-party work, logos, and personal information. |
+| NASA News | `nasa-original-factual-news` | Factual first-party NASA news; exclude third-party work, endorsements, media, logos and marketing. |
+| ECB | `ecb-unsigned-institutional-release` | Accurate unsigned institutional press releases; exclude signed work, licensed data and paid distribution. |
+| Federal Reserve | `board-original-public-domain` | Board-authored releases; exclude third-party work and seals. Rate decision URLs still use the numeric review. |
+| Stack Overflow Blog | `cc-by-sa-4.0` | Explicitly listed or marked posts only; exclude podcasts and unmarked posts. The generated notice licenses Radar's adaptation under CC BY-SA 4.0. |
+| Rust Blog | Held | Required MIT copyright and permission notices need separate support and item-specific evidence. A licence link alone cannot carry those notices. |
+| Go Blog | `cc-by-4.0` | Covered text with author and Go team credit; exclude excepted material and code. |
+| European Digital Rights | `cc-by-4.0` | Covered EDRi text after confirming the item's current notice; exclude exceptions. |
+| Bitcoin Optech | `optech-original-newsletter-public-domain` | Original newsletter text only; exclude podcast, transcript and quoted material. |
+
+Code generates credit, change and rights notices from the validated record and fixed publisher policy. Reviewed text is plain text. The public row carries the canonical article URL and uses the review expiry when earlier than the shared 14-hour cutoff. Revoked, missing, changed or expired clearance closes the gate. Malformed clearance records prevent creation of a complete snapshot.

@@ -23,7 +23,7 @@ from snapshot import build_snapshot
 from editorial import evaluate
 
 sql = []
-for file in sorted(pathlib.Path("migrations").glob("000[123]_*.sql")):
+for file in sorted(pathlib.Path("migrations").glob("000[1234]_*.sql")):
     statement = ""
     for line in file.read_text().splitlines(keepends=True):
         statement += line

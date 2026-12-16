@@ -488,3 +488,32 @@ test("digest reuse cannot override current policy, completeness or freshness", a
   assert.equal(db.newsBatches,1);
   assert.equal(db.head().generated_at,v.now);
 });
+
+test("reviewed-copy attribution admits only its fixed licence and carries the shorter expiry", async t => {
+  const {env,db,clock} = setup(t);
+  env.PUBLISHERS = [{...v.source, name:"Go Blog", url:"https://go.dev/blog/feed.atom"}];
+  const summary = "Radar describes the update. | Credit: Fixture Author; Go team | Changes: Radar condensed the facts"
+    + " | Rights: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)";
+  const reviewed = seal(s=>{
+    s.count=1;
+    s.records=[{...s.records[0], source:"Go Blog", headline:"Toolkit update", summary,
+      url:"https://go.dev/blog/review-fixture", expires_at:v.now+60, related:[],
+      company:null, amount:null, currency:null, stage:null, investors:null}];
+  });
+  for (const mutate of [
+    r=>r.summary=r.summary.replace("creativecommons.org","example.org"),
+    r=>r.summary="https://example.org "+r.summary,
+    r=>r.summary=r.summary.replace("Fixture Author","<b>Fixture Author</b>"),
+    r=>r.summary=r.summary.replace("Go team","Other team"),
+    r=>r.summary="Radar describes the update.",
+    r=>r.related=["https://go.dev/blog/unreviewed"],
+    r=>r.expires_at=v.now-1,
+  ]) {
+    assert.equal((await send(env,sign(seal(s=>mutate(s.records[0]),reviewed))))[0],400);
+  }
+  assert.deepEqual(await send(env,sign(reviewed)),[200,"committed"]);
+  assert.equal(db.rows()[0].expires_at,v.now+60);
+  clock.now+=61;
+  assert.equal(db.rows().length,0);
+  assert.equal(db.db.prepare("SELECT count(*) AS count FROM news_story").get().count,1);
+});

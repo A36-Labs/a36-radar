@@ -10,6 +10,8 @@ from decimal import Decimal
 from functools import lru_cache
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
+import reviewed_copy
+
 
 def terms(value: str) -> set[str]:
     return {item.strip().lower() for item in value.split("|") if item.strip()}
@@ -348,23 +350,36 @@ def content_digest(story):
                                     sort_keys=True, ensure_ascii=True).encode()).hexdigest()
 
 
-def valid_clearance_record(record):
-    return (isinstance(record, dict)
-            and isinstance(record.get("digest"), str)
-            and re.fullmatch(r"[0-9a-f]{64}", record["digest"]) is not None
-            and all(isinstance(record.get(key), str) and record[key]
-                    for key in ("rights", "canonical_url"))
-            and type(record.get("reviewed")) is bool
-            and all(type(record.get(key)) is int for key in (
-                "reviewed_at", "expires_at", "lower_percent", "upper_percent", "change_bp"))
-            and 0 < record["reviewed_at"] <= record["expires_at"]
+def valid_clearance_record(record, source=None, key=None):
+    if (not isinstance(record, dict)
+            or not isinstance(record.get("digest"), str)
+            or not re.fullmatch(r"[0-9a-f]{64}", record["digest"])
+            or not all(isinstance(record.get(field), str) and record[field]
+                       for field in ("rights", "canonical_url"))
+            or type(record.get("reviewed")) is not bool
+            or not all(type(record.get(field)) is int for field in ("reviewed_at", "expires_at"))
+            or not 0 < record["reviewed_at"] <= record["expires_at"]):
+        return False
+    kind = record.get("type", "fed-rate-decision")
+    if kind == reviewed_copy.TYPE:
+        fields = {"type", "story_id", "digest", "rights", "canonical_url", "reviewed", "reviewed_at",
+                  "expires_at", "licence_url"} | reviewed_copy.COPY_FIELDS
+        return (source is not None and key is not None and record.get("story_id") == key
+                and not (record.keys() - fields) and reviewed_copy.valid_reviewed_copy(record, source))
+    return (kind == "fed-rate-decision"
+            and all(type(record.get(field)) is int for field in ("lower_percent", "upper_percent", "change_bp"))
             and 0 <= record["lower_percent"] < record["upper_percent"] <= 2000
             and record["upper_percent"] - record["lower_percent"] == 25
             and record["change_bp"] in (-75, -50, -25, 0, 25, 50, 75))
 
 
+def public_copy(headline, summary, **metadata):
+    return dict(headline=headline, summary=summary, company=None, amount=None, currency=None,
+                stage=None, investors=None, related=[], **metadata)
+
+
 def cleared_copy(story, sources, now):
-    """Reviewed numeric facts only. No publisher prose is copied into output."""
+    """Render reviewed original material bound to the current canonical story."""
     for source in sources:
         if (source.get("publication_approved") is not True or source.get("verified") is not True
                 or source.get("enabled", True) is not True
@@ -372,17 +387,27 @@ def cleared_copy(story, sources, now):
             continue
         try:
             records = source.get("article_clearances", {})
-            record = records.get(story["id"]) if isinstance(records, dict) else None
-            if (not valid_clearance_record(record)
-                    or source["name"] != "Federal Reserve"
-                    or source["url"] != "https://www.federalreserve.gov/feeds/press_all.xml"
-                    or record.get("digest") != content_digest(story)
-                    or record.get("rights") != "board-original-public-domain"
-                    or record.get("canonical_url") != story["url"]
-                    or record.get("reviewed") is not True
+            key = story["id"]
+            record = records.get(key) if isinstance(records, dict) else None
+            if (not valid_clearance_record(record, source, key)
+                    or not record["reviewed"] or record["canonical_url"] != story["url"]
+                    or record["digest"] != content_digest(story)
                     or not story["published"] <= record["reviewed_at"] <= now <= record["expires_at"]
-                    or record["expires_at"] > story["published"] + MAX_AGE
-                    or not re.fullmatch(r"https://www\.federalreserve\.gov/newsevents/pressreleases/monetary\d{8}a\.htm", story["url"])):
+                    or record["expires_at"] > story["published"] + MAX_AGE):
+                continue
+            if record.get("type") == reviewed_copy.TYPE:
+                original_headline = record["original_headline"]
+                original_summary = record["original_summary"]
+                originals = [record[field].casefold() for field in
+                             ("original_headline", "original_summary", "author", "change_notice")]
+                feed_copy = (story["headline"].strip().casefold(), story["summary"].strip().casefold())
+                if any(text and any(text in value for value in originals) for text in feed_copy):
+                    continue
+                return public_copy(original_headline, reviewed_copy.attribution(record, reviewed_copy.policy_for(source)),
+                                   expires_at=record["expires_at"])
+            if (source["name"] != "Federal Reserve" or source["url"] != reviewed_copy.FED_FEED
+                    or record["rights"] != "board-original-public-domain"
+                    or not reviewed_copy.FED_RATE_URL.fullmatch(story["url"])):
                 continue
             lower, upper, change = (record[k] for k in ("lower_percent", "upper_percent", "change_bp"))
             action = "kept" if change == 0 else ("lowered" if change < 0 else "raised")
@@ -391,9 +416,7 @@ def cleared_copy(story, sources, now):
                        f"setting it at {lower/100:g}% to {upper/100:g}%. "
                        "Source: Board of Governors of the Federal Reserve System. "
                        "Original Radar summary.")
-            return {"headline": "Federal Reserve policy rate decision", "summary": summary,
-                    "company": None, "amount": None, "currency": None, "stage": None,
-                    "investors": None, "related": []}
+            return public_copy("Federal Reserve policy rate decision", summary)
         except (KeyError, TypeError, ValueError, OverflowError):
             continue
     return None
@@ -489,15 +512,19 @@ def build_message(story, summary=None, *, sources=None, now=None):
         raise ValueError("Article clearance required")
     story = dict(story, **copy)
     escape = html.escape
-    lines = [f'<b>{escape(story["headline"])}</b>', escape(story["category"])]
+    headline = f'<b>{escape(story["headline"])}</b>'
+    link = f'<a href="{escape(story["url"])}">{escape(story["source"])}</a>'
     context = story["summary"]
+    if "expires_at" in copy:
+        return "\n\n".join((headline, escape(context), link))
+    lines = [headline, escape(story["category"])]
     if context and context.casefold() != story["headline"].casefold():
         lines.append(escape(context))
     if story["stage"] and story["stage"] not in context + story["headline"]:
         lines.append(escape(story["stage"]))
     if story["investors"] and not all(i in context + story["headline"] for i in story["investors"]):
         lines.append("Led by " + escape(" and ".join(story["investors"])))
-    lines.append(f'<a href="{escape(story["url"])}">{escape(story["source"])}</a>')
+    lines.append(link)
     status = story["verification"]
     if status not in ("single-source", "multiple reports, independence unknown"):
         status = "verification unknown"

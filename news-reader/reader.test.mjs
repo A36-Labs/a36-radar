@@ -251,3 +251,24 @@ test("search rejects revoked, mismatched and unavailable publisher policy or D1"
   env.NEWS_DB=null;
   await search(["headline"],503);
 });
+
+test("reviewed copy retains its licence notice and disappears at the review cutoff", async t=>{
+  const {db,env,insert,commit,get,advance}=fixture(t);
+  const summary="An original summary. | Credit: Fixture Author; Go team | Changes: Condensed the facts"
+    +" | Rights: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)";
+  env.PUBLISHERS=[{...source,name:"Go Blog",url:"https://go.dev/blog/feed.atom"}];
+  insert(1,now,null,"https://go.dev/blog/review-fixture");
+  db.prepare("UPDATE news_story SET source=?, summary=?, review_expires_at=?")
+    .run("Go Blog",summary,now+60);
+  commit();
+  const [story]=(await get()).stories;
+  assert.equal(story.summary,summary);
+  assert.equal(story.expires_at,now+60);
+  db.prepare("UPDATE news_story SET summary=?").run(summary.replace("creativecommons.org","example.org"));
+  assert.deepEqual(await get(503),{error:"reader_unavailable"});
+  db.prepare("UPDATE news_story SET summary=?").run(summary);
+  advance(60);
+  assert.equal((await get()).stories.length,1);
+  advance(1);
+  assert.equal((await get()).stories.length,0);
+});

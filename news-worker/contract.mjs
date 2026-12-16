@@ -82,6 +82,46 @@ function text(s, max, packages = false, empty = false) {
   check(!/https?:\/\/|(?:bot)?\p{Nd}{6,}:[\p{L}\p{N}_-]{25,}|(?<![\p{L}\p{N}_])bearer\s+\S+|(?<![\p{L}\p{N}_])(?:api[_-]?key|token|chat_id|message_thread_id|password)\s*[:=]/iu.test(folded));
 }
 
+// Keep these rendered notices aligned with reviewed_copy.py. The signed
+// producer validates the underlying source pair and review record.
+const ccBy = "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)";
+const ccBySa = "CC BY-SA 4.0 (source and Radar adaptation) (https://creativecommons.org/licenses/by-sa/4.0/)";
+const reviewedTerms = new Map([
+  ["Open Knowledge Foundation", ["Open Knowledge Foundation", ccBy]],
+  ["Wikimedia Diff", ["Diff", ccBySa]],
+  ["NCSC UK", ["UK NCSC", "Open Government Licence v3.0 (https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)"]],
+  ["NASA News", ["NASA", "NASA original factual news"]],
+  ["ECB", ["ECB", "ECB unsigned institutional release"]],
+  ["Federal Reserve", ["Board of Governors of the Federal Reserve System", "Board-original public domain"]],
+  ["Stack Overflow Blog", ["Stack Overflow", ccBySa]],
+  ["Go Blog", ["Go team", ccBy]],
+  ["European Digital Rights", ["EDRi", ccBy]],
+  ["Bitcoin Optech", ["Bitcoin Optech", "Optech-original public domain"]],
+]);
+
+function originalText(value, max) {
+  text(value, max);
+  check(value.trim() === value && !/[<>|]|&(?:#[\w]+|[a-z]+);|\/\/|\b(?:https?|ftp|file|mailto|tel|data|javascript):|[\p{L}\p{N}_-]+(?:\.[\p{L}\p{N}_-]+)*\.[a-z]{2,63}\b|\+?\p{Nd}[\p{Nd} ()-]{8,}\p{Nd}/iu.test(value));
+}
+
+export function reviewedSummary(source, summary) {
+  if (typeof summary !== "string" || !summary.includes(" | Credit: ")) return false;
+  const terms = reviewedTerms.get(source);
+  const parts = summary.split(" | ");
+  check(terms && fits(summary, 320) && parts.length === 4);
+  const [publisher, notice] = terms;
+  const [original, credit, changes, rights] = parts;
+  const suffix = "; " + publisher;
+  check(credit.startsWith("Credit: ") && credit.endsWith(suffix)
+    && changes.startsWith("Changes: ") && rights === "Rights: " + notice);
+  const author = credit.slice("Credit: ".length, -suffix.length);
+  check(!author.includes(";") && (source !== "ECB" || author === publisher));
+  originalText(author, 80);
+  originalText(original, 240);
+  originalText(changes.slice("Changes: ".length), 100);
+  return true;
+}
+
 // Validate the original authority and path before any WHATWG normalization.
 function address(value, feed = false) {
   check(fits(value, 1500)
@@ -160,14 +200,22 @@ function validateRow(r, generated, link) {
   integer(r.discovered, 1, generated);
   integer(r.importance, 0, 100);
   const age = generated - r.published;
-  check(r.expires_at === r.published + 50400 && age >= -300 && age <= 50400
+  check(age >= -300 && age <= 50400
     && r.importance + 20 - Math.floor(Math.max(0, age) / 2520) >= 34);
   check(r.approved === true && r.publication_eligible === true && r.stale === false
     && r.independently_verified === false && categories.has(r.category)
     && ["single-source", "multiple reports, independence unknown"].includes(r.verification)
     && updates.has(r.update) && r.correction === ["correction", "corrected"].includes(r.update));
-  text(r.headline, 220, true);
-  text(r.summary, 320, true, true);
+  if (reviewedSummary(r.source, r.summary)) {
+    originalText(r.headline, 220);
+    check(r.published <= generated && generated <= r.expires_at && r.expires_at <= r.published + 50400
+      && Array.isArray(r.related) && r.related.length === 0
+      && [r.company, r.amount, r.currency, r.stage, r.investors].every(field => field === null));
+  } else {
+    check(r.expires_at === r.published + 50400);
+    text(r.headline, 220, true);
+    text(r.summary, 320, true, true);
+  }
   text(r.source, 100);
   link(r.url, r.source);
   check(Array.isArray(r.related) && r.related.length <= 6);
