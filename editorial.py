@@ -12,6 +12,8 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 import reviewed_copy
 
+MAX_CAPTION_LENGTH = 1024
+
 
 def terms(value: str) -> set[str]:
     return {item.strip().lower() for item in value.split("|") if item.strip()}
@@ -363,10 +365,11 @@ def valid_clearance_record(record, source=None, key=None):
     kind = record.get("type", "fed-rate-decision")
     if kind == reviewed_copy.TYPE:
         fields = {"type", "story_id", "digest", "rights", "canonical_url", "reviewed", "reviewed_at",
-                  "expires_at", "licence_url"} | reviewed_copy.COPY_FIELDS
+                  "expires_at", "licence_url"} | reviewed_copy.COPY_FIELDS | reviewed_copy.IMAGE_FIELDS
         return (source is not None and key is not None and record.get("story_id") == key
                 and not (record.keys() - fields) and reviewed_copy.valid_reviewed_copy(record, source))
     return (kind == "fed-rate-decision"
+            and not reviewed_copy.IMAGE_FIELDS.intersection(record)
             and all(type(record.get(field)) is int for field in ("lower_percent", "upper_percent", "change_bp"))
             and 0 <= record["lower_percent"] < record["upper_percent"] <= 2000
             and record["upper_percent"] - record["lower_percent"] == 25
@@ -403,8 +406,9 @@ def cleared_copy(story, sources, now):
                 feed_copy = (story["headline"].strip().casefold(), story["summary"].strip().casefold())
                 if any(text and any(text in value for value in originals) for text in feed_copy):
                     continue
+                image = {field: record[field] for field in reviewed_copy.IMAGE_FIELDS if field in record}
                 return public_copy(original_headline, reviewed_copy.attribution(record, reviewed_copy.policy_for(source)),
-                                   expires_at=record["expires_at"])
+                                   expires_at=record["expires_at"], **image)
             if (source["name"] != "Federal Reserve" or source["url"] != reviewed_copy.FED_FEED
                     or record["rights"] != "board-original-public-domain"
                     or not reviewed_copy.FED_RATE_URL.fullmatch(story["url"])):
@@ -510,13 +514,22 @@ def build_message(story, summary=None, *, sources=None, now=None):
     copy = approved_copy(story, sources, time.time() if now is None else now)
     if copy is None:
         raise ValueError("Article clearance required")
+    return render_message(story, copy)
+
+
+def render_message(story, copy):
     story = dict(story, **copy)
     escape = html.escape
     headline = f'<b>{escape(story["headline"])}</b>'
     link = f'<a href="{escape(story["url"])}">{escape(story["source"])}</a>'
     context = story["summary"]
     if "expires_at" in copy:
-        return "\n\n".join((headline, escape(context), link))
+        text = "\n\n".join((headline, escape(context), link))
+        if "image_url" in copy:
+            text += "\n\nImage: " + escape(copy["image_credit"])
+            if len(text) > MAX_CAPTION_LENGTH:
+                raise ValueError("Photo caption exceeds 1024 characters")
+        return text
     lines = [headline, escape(story["category"])]
     if context and context.casefold() != story["headline"].casefold():
         lines.append(escape(context))

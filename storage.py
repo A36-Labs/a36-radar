@@ -128,7 +128,7 @@ def qualified_since(state, since, *, sources=(), now=None, limit=100):
             continue
         stale = freshness(story["published"], now) is None
         result = {key: deepcopy(story[key]) for key in EXPORT_FIELDS}
-        result.update(safe)
+        result.update({field: safe[field] for field in EXPORT_FIELDS if field in safe})
         result["url"] = checked_url(story["url"])._replace(query="", fragment="").geturl()
         result["related"] = [checked_url(url)._replace(query="", fragment="").geturl()
                              for url in safe["related"][:PUBLIC_LINK_LIMIT]]

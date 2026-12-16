@@ -25,7 +25,7 @@ Eleven feeds across seven of the eleven registry hints pass both the historical 
 1. Begin with one Board-authored Federal Reserve announcement. Check rights, factual accuracy, time and final article URL. Next consider unsigned ECB releases, factual NASA news and original Bitcoin Optech newsletters under their respective exclusions.
 2. Add UK NCSC Crown text with [OGL v3](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Add Go, Open Knowledge Foundation and European Digital Rights with [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Include authors, publisher, direct article and license links and an explicit change notice.
 3. Add only marked Stack Overflow and covered Wikimedia Diff articles under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Preserve attribution, credit modifications and apply the same license to adaptations. Add Rust posts only after supporting required MIT notices for covered material.
-4. Exclude unsigned provenance, third-party material, syndicated copies, opinion presented as fact, logos, media, paywalled links and ambiguous rights. No article scraping. If the publisher link cannot be verified as canonical, hold the item. Reject an entire item when a destination cannot carry the required notices.
+4. Exclude unsigned provenance, third-party material, syndicated copies, opinion presented as fact, logos, uncleared media, paywalled links and ambiguous rights. No article scraping. If the publisher link cannot be verified as canonical, hold the item. Reject an entire item when a destination cannot carry the required notices.
 
 ## Original copy examples for offline evaluation
 
@@ -66,3 +66,5 @@ The existing Federal Reserve rate-decision record retains the fixed numeric temp
 | Bitcoin Optech | `optech-original-newsletter-public-domain` | Original newsletter text only; exclude podcast, transcript and quoted material. |
 
 Code generates credit, change and rights notices from the validated record and fixed publisher policy. Reviewed text is plain text. The public row carries the canonical article URL and uses the review expiry when earlier than the shared 14-hour cutoff. Revoked, missing, changed or expired clearance closes the gate. Malformed clearance records prevent creation of a complete snapshot.
+
+Optional Telegram photos require manual clearance for the exact remote publisher-hosted HTTPS image. Supply both `image_url` and plain-text `image_credit`, or omit both for text-only delivery. Clearance of the article text does not clear any image. Existing publisher exclusions still apply, including the NCSC Getty image. Nothing is downloaded by Radar or added to shared snapshots.

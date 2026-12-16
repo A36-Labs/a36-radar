@@ -5,7 +5,7 @@ import re
 import time
 from dataclasses import dataclass
 
-from editorial import approved, build_message, content_digest, editorial_score
+from editorial import MAX_CAPTION_LENGTH, approved_copy, content_digest, editorial_score, render_message
 from snapshot import load_registry
 from transport import request, retry_after
 
@@ -49,8 +49,14 @@ def reserve(state, routes, now, batch, threshold=None, *, sources=(), dry=False)
     sources = tuple(sources)
     selected = []
     for story in state["stories"].values():
-        if not approved(story, sources, now=now):
+        copy = approved_copy(story, sources, now)
+        if copy is None:
             continue
+        if "image_url" in copy:
+            try:
+                render_message(story, copy)
+            except ValueError:
+                continue
         score = editorial_score(story, now)
         if score < 34:
             continue
@@ -107,13 +113,19 @@ class Editor:
         return text
 
 
-def send(route, message):
+def send(route, message, *, image_url=None):
+    payload = {**route, "parse_mode": "HTML", "disable_notification": True}
+    if image_url is None:
+        method = "sendMessage"
+        payload.update(text=message, link_preview_options={"is_disabled": True})
+    else:
+        if len(message) > MAX_CAPTION_LENGTH:
+            raise ValueError("Photo caption exceeds 1024 characters")
+        method = "sendPhoto"
+        payload.update(photo=image_url, caption=message)
     token = os.environ["TELEGRAM_BOT_TOKEN"]
     try:
-        status, headers, data = request(
-            f"https://api.telegram.org/bot{token}/sendMessage",
-            payload={**route, "text": message, "parse_mode": "HTML",
-                     "disable_notification": True, "link_preview_options": {"is_disabled": True}})
+        status, headers, data = request(f"https://api.telegram.org/bot{token}/{method}", payload=payload)
         reply = json.loads(data)
         if status == 200 and reply.get("ok") is True:
             result = reply["result"]
@@ -146,10 +158,14 @@ def send(route, message):
 class PreparedMessage:
     digest: str
     text: str
+    image_url: str | None = None
 
 
 def prepare_message(story, sources, now):
-    return PreparedMessage(content_digest(story), build_message(story, sources=sources, now=now))
+    copy = approved_copy(story, sources, now)
+    if copy is None:
+        raise ValueError("Article clearance required")
+    return PreparedMessage(content_digest(story), render_message(story, copy), copy.get("image_url"))
 
 
 def deliver(state, plan, routes, messages, checkpoint):
@@ -168,7 +184,7 @@ def deliver(state, plan, routes, messages, checkpoint):
         current = prepare_message(story, sources, time.time())
         if current != prepared:
             raise ValueError("Reserved article changed")
-        result, detail = send(routes[dest], current.text)
+        result, detail = send(routes[dest], current.text, image_url=current.image_url)
         story["delivery"][dest] = result
         if result == "sent":
             story.setdefault("receipts", {})[dest] = {

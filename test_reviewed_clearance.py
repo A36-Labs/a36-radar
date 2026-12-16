@@ -1,5 +1,6 @@
 """Offline exercises of the reviewed-copy policy, without clearance mocks."""
 import json
+import os
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -208,7 +209,7 @@ class ReviewedCopyTests(unittest.TestCase):
                       patch("publication.send", return_value=("sent", 10)) as send):
                     with self.assertRaises(ValueError):
                         publication.deliver(state, plan, routes, {story["id"]: prepared}, lambda _: None)
-                send.assert_called_once_with(routes["community"], prepared.text)
+                send.assert_called_once_with(routes["community"], prepared.text, image_url=None)
                 self.assertEqual(story["delivery"], {"community": "sent", "channel": "reserved"})
                 self.assertEqual(story["receipts"]["community"], {"message_id": 10, "sent_at": NOW})
 
@@ -228,3 +229,129 @@ class ReviewedCopyTests(unittest.TestCase):
         source["article_clearances"][promoted["id"]] = dict(
             record, story_id=promoted["id"], digest=editorial.content_digest(promoted))
         self.assertTrue(editorial.approved(promoted, [source], now=NOW + 1))
+
+
+IMAGE_URL = "https://static.go.dev/radar-fixture.webp?w=300&v=2"
+IMAGE_CREDIT = "Fixture Photographer & Go team"
+
+
+class ReviewedImageTests(unittest.TestCase):
+    def setUp(self):
+        self.enterContext(patch("socket.getaddrinfo", side_effect=AssertionError))
+        self.enterContext(patch.dict(os.environ, {"TELEGRAM_BOT_TOKEN": "123456:" + "x"*32}, clear=True))
+        self.source, self.story, self.record = fixture("Go Blog", GO_URL)
+        self.state = state_for(self.story)
+        self.routes = {"community": {"chat_id": -1004309184184, "message_thread_id": 2973},
+                       "channel": {"chat_id": -1003823568979}}
+
+    def test_cleared_image_preparation_and_text_only_snapshot(self):
+        text_only = snapshot.build_snapshot(self.state, [self.source], generated_at=NOW)
+        self.record.update(image_url=IMAGE_URL, image_credit=IMAGE_CREDIT)
+        copy = editorial.cleared_copy(self.story, [self.source], NOW)
+        self.assertEqual((copy["image_url"], copy["image_credit"]), (IMAGE_URL, IMAGE_CREDIT))
+        prepared = publication.prepare_message(self.story, [self.source], NOW)
+        self.assertEqual(prepared.image_url, IMAGE_URL)
+        self.assertTrue(prepared.text.endswith("Image: Fixture Photographer &amp; Go team"))
+        self.assertEqual(snapshot.build_snapshot(self.state, [self.source], generated_at=NOW), text_only)
+
+    def test_invalid_image_url_or_incomplete_credit_fails_closed(self):
+        for invalid in (
+            {"image_url": IMAGE_URL},
+            {"image_credit": IMAGE_CREDIT},
+            {"image_url": IMAGE_URL, "image_credit": None},
+            {"image_url": IMAGE_URL, "image_credit": "<b>Fixture</b>"},
+            {"image_url": IMAGE_URL, "image_credit": "x"*81},
+            *({"image_url": url, "image_credit": IMAGE_CREDIT} for url in (
+                "http://static.go.dev/fixture.jpg", "https://go.dev.example/fixture.jpg",
+                "https://someone@go.dev/fixture.jpg", "https://go.dev/fixture.jpg#",
+                "https://go.dev/fixture.html", "https://go.dev/" + "x"*489 + ".jpg",
+                "https://go.dev/fixture.png?w=300&%74oken=fixture",
+                "https://go.dev/fixture.png?w=300;Auth=fixture",
+                "https://go.dev/fixture.png?X-Amz-Signature=fixture",
+                "https://go.dev/fixture.png?apikey=fixture",
+            )),
+        ):
+            with self.subTest(invalid=invalid):
+                self.source["article_clearances"][self.story["id"]] = dict(self.record, **invalid)
+                self.assertIsNone(editorial.cleared_copy(self.story, [self.source], NOW))
+                self.assertEqual(publication.reserve(self.state, self.routes, NOW, 1, sources=[self.source]), [])
+                with self.assertRaises(ValueError):
+                    snapshot.build_snapshot(self.state, [self.source], generated_at=NOW)
+        self.assertEqual(self.story["delivery"], {})
+
+    def test_ncsc_getty_stays_excluded_even_on_publisher_host(self):
+        source, story, record = fixture("NCSC UK", NCSC_URL)
+        record.update(image_url="https://www.ncsc.gov.uk/fixture.jpg", image_credit="Getty Images")
+        self.assertFalse(editorial.approved(story, [source], now=NOW))
+
+    def test_photo_and_text_use_their_existing_destination_receipt_rules(self):
+        for with_image in (False, True):
+            with self.subTest(with_image=with_image):
+                if with_image:
+                    self.record.update(image_url=IMAGE_URL, image_credit=IMAGE_CREDIT)
+                prepared = publication.prepare_message(self.story, [self.source], NOW)
+                route = self.routes["community"]
+                reply = json.dumps({"ok": True, "result": {
+                    "message_id": 29, "chat": {"id": route["chat_id"]},
+                    "message_thread_id": route["message_thread_id"],
+                }})
+                with patch("publication.request", return_value=(200, {}, reply)) as request:
+                    self.assertEqual(publication.send(route, prepared.text, image_url=prepared.image_url),
+                                     ("sent", 29))
+                request.assert_called_once()
+                endpoint, = request.call_args.args
+                payload = {**route, "parse_mode": "HTML", "disable_notification": True}
+                if with_image:
+                    self.assertTrue(endpoint.endswith("/sendPhoto"))
+                    payload.update(photo=IMAGE_URL, caption=prepared.text)
+                else:
+                    self.assertTrue(endpoint.endswith("/sendMessage"))
+                    self.assertIsNone(prepared.image_url)
+                    self.assertNotIn("Image: ", prepared.text)
+                    payload.update(text=prepared.text, link_preview_options={"is_disabled": True})
+                self.assertEqual(request.call_args.kwargs["payload"], payload)
+
+    def test_caption_limit_is_checked_before_reserving_or_sending(self):
+        self.record.update(image_url=IMAGE_URL, image_credit=IMAGE_CREDIT)
+        base_length = len(publication.prepare_message(self.story, [self.source], NOW).text)
+        padding = 1024 - base_length
+        for extra in (0, 1):
+            with self.subTest(extra=extra):
+                source, story, record = fixture("Go Blog", GO_URL + "a"*(padding + extra))
+                record.update(image_url=IMAGE_URL, image_credit=IMAGE_CREDIT)
+                state = state_for(story)
+                plan = publication.reserve(state, self.routes, NOW, 1, sources=[source])
+                if extra == 0:
+                    self.assertEqual(len(plan), 2)
+                    self.assertEqual(len(publication.prepare_message(story, [source], NOW).text), 1024)
+                else:
+                    self.assertEqual(plan, [])
+                    self.assertEqual(story["delivery"], {})
+                    with self.assertRaisesRegex(ValueError, "Photo caption exceeds"):
+                        publication.prepare_message(story, [source], NOW)
+        with patch("publication.request") as request:
+            with self.assertRaisesRegex(ValueError, "Photo caption exceeds"):
+                publication.send(self.routes["community"], "x"*1025, image_url=IMAGE_URL)
+            request.assert_not_called()
+
+    def test_changed_image_between_destinations_preserves_receipt_and_hold(self):
+        self.record.update(image_url=IMAGE_URL, image_credit=IMAGE_CREDIT)
+        plan = publication.reserve(self.state, self.routes, NOW, 1, sources=[self.source])
+        self.assertEqual(len(plan), 2)
+        prepared = publication.prepare_message(self.story, [self.source], NOW)
+        reply = json.dumps({"ok": True, "result": {
+            "message_id": 29, "chat": {"id": self.routes["community"]["chat_id"]},
+            "message_thread_id": 2973,
+        }})
+        with (patch("publication.load_registry", return_value=[self.source]),
+              patch("publication.time.time", return_value=NOW),
+              patch("publication.time.sleep",
+                    side_effect=lambda _: self.record.update(image_url="https://static.go.dev/other.webp")),
+              patch("publication.request", return_value=(200, {}, reply)) as request):
+            with self.assertRaisesRegex(ValueError, "Reserved article changed"):
+                publication.deliver(self.state, plan, self.routes,
+                                    {self.story["id"]: prepared}, lambda _: None)
+        request.assert_called_once()
+        self.assertEqual(request.call_args.kwargs["payload"]["photo"], IMAGE_URL)
+        self.assertEqual(self.story["delivery"], {"community": "sent", "channel": "reserved"})
+        self.assertEqual(self.story["receipts"], {"community": {"message_id": 29, "sent_at": NOW}})

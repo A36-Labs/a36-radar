@@ -1,7 +1,7 @@
 """Publisher-specific policy for manually reviewed original Radar copy."""
 import re
 from dataclasses import dataclass
-from urllib.parse import unquote, urlsplit
+from urllib.parse import parse_qsl, unquote, urlsplit
 
 from transport import checked_url
 
@@ -53,6 +53,8 @@ POLICIES = {
         Terms("optech-original-newsletter-public-domain", "Bitcoin Optech", "Optech-original public domain"),
 }
 COPY_FIELDS = {"author", "publisher", "original_headline", "original_summary", "change_notice"}
+IMAGE_FIELDS = {"image_url", "image_credit"}
+IMAGE_SECRET_PARAM = re.compile(r"auth|token|key|signatur|credential|password|secret|(?:^|[._-])sig(?:$|[._-])", re.I)
 UNSAFE_TEXT = re.compile(
     r"[<>@|]|&(?:#[\w]+|[a-z]+);|//|\b(?:https?|ftp|file|mailto|tel|data|javascript):"
     r"|[\w-]+(?:\.[\w-]+)*\.[a-z]{2,63}\b"
@@ -100,6 +102,32 @@ def canonical_article(url, source):
     return True
 
 
+def valid_image(record, source):
+    if not IMAGE_FIELDS.intersection(record):
+        return True
+    url, credit = record.get("image_url"), record.get("image_credit")
+    if not isinstance(url, str) or len(url) > 500 or "#" in url or not plain(credit, 80):
+        return False
+    try:
+        parts = checked_url(url)
+        feed_host = urlsplit(source["url"]).hostname
+        domain = source.get("domain", feed_host.removeprefix("www."))
+        path = unquote(parts.path, errors="strict")
+        if (not (parts.hostname == domain or parts.hostname.endswith("." + domain))
+                or not path.isprintable() or re.search(r"[\\?#%]", path)
+                or not path.lower().endswith((".jpg", ".jpeg", ".png", ".webp"))):
+            return False
+        # Treat both common parameter delimiters as separators and inspect decoded names.
+        pairs = parse_qsl(parts.query.replace(";", "&"), keep_blank_values=True, errors="strict")
+        if any(not re.fullmatch(r"[a-zA-Z0-9_.-]+", name) or IMAGE_SECRET_PARAM.search(name)
+               for name, _ in pairs):
+            return False
+        # NCSC Crown review cannot clear the excluded Getty image.
+        return source["name"] != "NCSC UK" or "getty" not in (unquote(url) + credit).casefold()
+    except (ValueError, TypeError):
+        return False
+
+
 def valid_reviewed_copy(record, source):
     terms = policy_for(source)
     if (terms is None or record["rights"] != terms.rights or record.get("publisher") != terms.publisher
@@ -112,7 +140,7 @@ def valid_reviewed_copy(record, source):
         return False
     if source["name"] == "ECB" and record["author"] != terms.publisher:
         return False
-    return canonical_article(record["canonical_url"], source)
+    return canonical_article(record["canonical_url"], source) and valid_image(record, source)
 
 
 def valid_attribution(summary, terms, source):
