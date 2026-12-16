@@ -115,13 +115,26 @@ def send(route, message):
                      "disable_notification": True, "link_preview_options": {"is_disabled": True}})
         reply = json.loads(data)
         if status == 200 and reply.get("ok") is True:
-            message_id = reply["result"]["message_id"]
+            result = reply["result"]
+            message_id = result["message_id"]
+            chat = result["chat"]["id"]
+            thread = result.get("message_thread_id")
+            if (type(chat) is not int or chat != route["chat_id"]
+                    or thread != route.get("message_thread_id")
+                    or (thread is not None and type(thread) is not int)
+                    or "error_code" in reply):
+                return "ambiguous", 0
             if type(message_id) is int and message_id > 0:
                 return "sent", message_id
-        if status == 429 and reply.get("ok") is False:
-            delay = int(reply.get("parameters", {}).get("retry_after", 0))
+        if (reply.get("ok") is not False or reply.get("error_code") != status
+                or "result" in reply):
+            return "ambiguous", 0
+        if status == 429:
+            delay = reply.get("parameters", {}).get("retry_after")
+            if type(delay) is not int or not 1 <= delay <= 86400:
+                return "ambiguous", 0
             return "pending", max(60, delay, retry_after(headers, time.time()))
-        if 400 <= status < 500 and reply.get("ok") is False:
+        if status in (400, 401, 403, 404):
             return "failed", 0
     except Exception:
         pass

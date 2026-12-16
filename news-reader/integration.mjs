@@ -78,7 +78,7 @@ const mf = new Miniflare(convertV4MiniflareOptions({
         outbound.push(req.url);
         if (req.url !== "https://api.telegram.org/botstub/sendMessage") return new Response(null,{status:403});
         messages.push(await req.json());
-        return Response.json({ok:true,result:{message_id:messages.length,chat:{id:-10}}});
+        return Response.json({ok:true,result:{message_id:messages.length,chat:{id:-10},message_thread_id:messages.at(-1).message_thread_id}});
       }},
   ],
 }));

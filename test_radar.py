@@ -195,8 +195,8 @@ class RadarTest(unittest.TestCase):
     @patch("publication.time.sleep")
     @patch("publication.request")
     def test_partial_failure(self, request, sleep):
-        request.side_effect = [(200, {}, b'{"ok":true,"result":{"message_id":1}}'),
-                               (429, {}, b'{"ok":false,"parameters":{"retry_after":90}}')]
+        request.side_effect = [(200, {}, b'{"ok":true,"result":{"message_id":1,"chat":{"id":-1001234567890},"message_thread_id":2973}}'),
+                               (429, {}, b'{"ok":false,"error_code":429,"parameters":{"retry_after":90}}')]
         story = article()
         storage.ingest(self.state, [story], NOW)
         routes = publication.destinations(False)
@@ -335,8 +335,10 @@ class RadarTest(unittest.TestCase):
         storage.ingest(self.state, [story], NOW)
         routes = publication.destinations(False)
         plan = publication.reserve(self.state, routes, NOW, 3, 65, sources=APPROVED)
-        request.side_effect = [(200, {}, json.dumps({"ok": True, "result": {"message_id": n}}))
-                               for n in (123, 456)]
+        request.side_effect = [(200, {}, json.dumps({"ok": True, "result": {"message_id": n,
+                                "chat": {"id": route["chat_id"]},
+                                "message_thread_id": route.get("message_thread_id")}}))
+                               for n, route in zip((123, 456), routes.values())]
         with patch("publication.time.time", side_effect=[NOW, NOW + 4]):
             publication.deliver(self.state, plan, routes, {story["id"]: "test"},
                                 lambda state: storage.save_state(state, self.path))
@@ -350,6 +352,17 @@ class RadarTest(unittest.TestCase):
     def test_bad_receipt_holds_delivery(self, request):
         request.return_value = (200, {}, b'{"ok":true,"result":{"message_id":true}}')
         self.assertEqual(publication.send({}, "test"), ("ambiguous", 0))
+
+    @patch("publication.request")
+    def test_destination_and_rejection_proof(self, request):
+        route = publication.destinations(False)["community"]
+        for chat, thread in ((-123, 2973), (route["chat_id"], None), (route["chat_id"], 99)):
+            request.return_value = (200, {}, json.dumps({"ok": True, "result": {
+                "message_id": 9, "chat": {"id": chat}, "message_thread_id": thread}}))
+            self.assertEqual(publication.send(route, "test"), ("ambiguous", 0))
+        for code in (400, 429):
+            request.return_value = (code, {}, b'{"ok":false,"error_code":500}')
+            self.assertEqual(publication.send(route, "test"), ("ambiguous", 0))
 
     def test_legacy_delivery_no_receipts(self):
         story = article()
@@ -493,7 +506,7 @@ class RadarTest(unittest.TestCase):
     @patch("publication.time.sleep")
     @patch("publication.request")
     def test_replaying_completed_plan_is_inert(self, request, sleep):
-        request.side_effect = [(200, {}, b'{"ok":true,"result":{"message_id":123}}'), TimeoutError()]
+        request.side_effect = [(200, {}, b'{"ok":true,"result":{"message_id":123,"chat":{"id":-1001234567890},"message_thread_id":2973}}'), TimeoutError()]
         story = article()
         storage.ingest(self.state, [story], NOW)
         routes = publication.destinations(False)
