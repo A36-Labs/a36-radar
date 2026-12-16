@@ -11,8 +11,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/A36Labs/a36-radar/actions/workflows/radar.yml">
-    <img src="https://github.com/A36Labs/a36-radar/actions/workflows/radar.yml/badge.svg" alt="Workflow Status">
+  <a href="https://github.com/A36-Labs/a36-radar/actions/workflows/radar.yml">
+    <img src="https://github.com/A36-Labs/a36-radar/actions/workflows/radar.yml/badge.svg" alt="Workflow Status">
   </a>
   <img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white" alt="Python">
   <img src="https://img.shields.io/badge/GitHub_Actions-Paused-2088FF?logo=githubactions&logoColor=white" alt="GitHub Actions">
@@ -28,9 +28,36 @@
 
 **A36 Radar** is an open-source news automation system built by [A36 Labs](https://a36labs.com).
 
-Radar ranks recent public RSS and Atom entries and prepares concise Telegram updates. Phase 20.1 adds an offline shared-news reference implementation. Feed availability, terms, service access and workflow action versions still need production review.
+Radar ranks recent public RSS and Atom entries and prepares concise Telegram updates. It also includes an authenticated shared-news pipeline (`news-worker/` and `news-reader/`) so A36 Milo can read approved stories without duplicating Radar's editorial rules.
 
-No AI API, external server, or Cloudflare deployment is required. The system runs entirely through GitHub Actions.
+**Current status:** publication is fail-closed. No feed is approved for publication yet, so a live run must send nothing until an authorised reviewer clears a source and an individual article. Scheduling remains disabled.
+
+No AI API is required. The core Radar job can run through GitHub Actions; the shared-news Workers are optional and must be deployed separately with their own isolated bindings.
+
+## Quick start for developers
+
+Fork the repository, then run the offline checks. They need no Telegram token, API key or other secret:
+
+```sh
+git clone https://github.com/<your-account>/a36-radar.git
+cd a36-radar
+python3.12 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m unittest -v
+python -m py_compile *.py
+git diff --check
+```
+
+Node checks for the shared-news components:
+
+```sh
+node --test news-worker/test/ingest.test.mjs
+node --test news-reader/*.test.mjs
+```
+
+Never commit a real `.env`, `.dev.vars`, Telegram token, API key, chat ID or other credential. Copy variable names from `.env.example` into your own secret store and keep live switches off while developing. See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+
 
 ## Coverage
 
@@ -162,3 +189,12 @@ Scheduling remains disabled. After separate authorization, the commented UTC exp
 The oldest due feeds go first. With default settings a cold batch allows up to 12 robots requests and 12 feed requests, up to 18 MB of feed bodies, and 420 entries before filtering. Discovery stops starting feeds after three minutes. Live health updates would rotate sources between runs. Stateless dry runs may repeat the same batch. The default three-story batch would allow at most six Telegram calls.
 
 Ordinary structured stories expire after seven days, with separate hold retention as documented above. New fingerprints are pruned around 9,000 while protecting active, archived and legacy keys and retained alias fingerprints. Protected records can take the total above 9,000. Host policy and health changes can still produce a state commit on each polling run, plus a reservation commit on sending runs. Git history continues growing. The JSON store and pairwise clustering suit modest volumes only.
+
+
+## Contributing and security
+
+Contributions are welcome by fork and pull request. Read [CONTRIBUTING.md](CONTRIBUTING.md) before changing editorial, clearance, delivery or state-recovery behaviour. Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md); never post a secret or token in an issue or pull request.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
