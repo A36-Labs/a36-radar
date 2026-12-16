@@ -326,8 +326,26 @@
     "priority": 7,
     "trust": "primary",
     "minutes": 30,
-    "publication_approved": false,
-    "verified": false
+    "publication_approved": true,
+    "verified": true,
+    "article_clearances": {
+      "3d5b2376629759674a8092d94b2e70e4826be8572e2635af6da4ae3ff3a13a00": {
+        "type": "reviewed-copy",
+        "story_id": "3d5b2376629759674a8092d94b2e70e4826be8572e2635af6da4ae3ff3a13a00",
+        "digest": "8ae9c0c0c37fe0df3272f67275e71466f7faf8faa0432579c51b077dae096265",
+        "rights": "crown-ogl-3.0",
+        "canonical_url": "https://www.ncsc.gov.uk/blogs/supporting-the-uk-through-the-migration-to-post-quantum-cryptography",
+        "reviewed": true,
+        "reviewed_at": 1797451995,
+        "expires_at": 1797472800,
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "author": "Jeremy B",
+        "publisher": "UK NCSC",
+        "original_headline": "NCSC sets out support for UK post-quantum migration",
+        "original_summary": "NCSC outlines planned guidance on no-regret actions, supplier readiness and technical PQC configuration.",
+        "change_notice": "Original A36 summary"
+      }
+    }
   },
   {
     "name": "NASA News",

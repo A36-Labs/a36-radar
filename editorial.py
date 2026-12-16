@@ -51,7 +51,7 @@ CATEGORY_RULES: dict[str, set[str]] = {
         "cybersecurity|cyber security|ransomware|malware|data breach|security breach|"
         "zero-day|vulnerability|exploit|phishing|cloud security|identity security|"
         "threat intelligence|ddos|supply chain attack|passwordless|cloud infrastructure|"
-        "data center|edge computing"
+        "data center|edge computing|post-quantum cryptography|pqc migration|cryptographic agility"
     ),
     "Frontier Tech": terms(
         "robotics|robot|humanoid|semiconductor|chipmaker|chips|gpu|quantum computing|"
@@ -98,7 +98,7 @@ HIGH_SIGNAL_KEYWORDS = terms(
     "series a|series b|series c|series d|valuation|acquisition|merger|ipo|ipo filing|"
     "public listing|bankruptcy|new fund|fund close|foundation model|reasoning model|"
     "open source|open-source|zero-day|data breach|ransomware|antitrust|regulatory approval|"
-    "stablecoin|tokenization|mainnet|developer platform|breakthrough|strategic partnership"
+    "stablecoin|tokenization|mainnet|developer platform|breakthrough|strategic partnership|post-quantum cryptography"
 )
 
 URGENT_KEYWORDS = terms(
