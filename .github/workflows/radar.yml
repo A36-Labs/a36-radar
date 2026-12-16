@@ -7,8 +7,9 @@ on:
         required: true
         default: true
         type: boolean
-  schedule:
-    - cron: "7,22,37,52 * * * *"
+  # Disabled pending separate authorization on a public repository.
+  # schedule:
+  #   - cron: "2-57/5 * * * *"
 
 concurrency:
   group: a36-radar-state
@@ -19,7 +20,7 @@ permissions:
 
 jobs:
   publish-news:
-    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && (github.event_name == 'workflow_dispatch' || vars.RADAR_LIVE == 'true')
+    if: github.event.repository.visibility == 'public' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && (github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && vars.RADAR_SCHEDULE_ENABLED == 'true' && vars.RADAR_LIVE == 'true'))
     permissions:
       contents: write  # Reservation and final state commits on live runs
     runs-on: ubuntu-latest
@@ -52,11 +53,9 @@ jobs:
           TELEGRAM_TOPIC_ID: ${{ vars.TELEGRAM_TOPIC_ID }}
           RSS_USER_AGENT: ${{ vars.RSS_USER_AGENT }}
           MAX_POSTS_PER_RUN: ${{ vars.MAX_POSTS_PER_RUN }}
-          CHANNEL_THRESHOLD: ${{ vars.CHANNEL_THRESHOLD }}
-          GEMINI_ENABLED: ${{ vars.GEMINI_ENABLED }}
-          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
-          GEMINI_BUDGET: ${{ vars.GEMINI_BUDGET }}
-          GEMINI_API_KEY: ${{ vars.RADAR_LIVE == 'true' && !inputs.dry_run && secrets.GEMINI_API_KEY || '' }}
+          MAX_FEEDS_PER_RUN: ${{ vars.MAX_FEEDS_PER_RUN }}
+          GEMINI_ENABLED: "false"
+          GEMINI_BUDGET: "0"
         run: python radar.py
       - name: Persist results even after a partial delivery
         if: always() && (steps.radar.outcome == 'success' || steps.radar.outcome == 'failure') && vars.RADAR_LIVE == 'true' && !(github.event_name == 'workflow_dispatch' && inputs.dry_run)

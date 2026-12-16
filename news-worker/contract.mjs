@@ -107,7 +107,11 @@ export function publisherPolicy(sources) {
   const feeds = new Set(), names = new Set(), publishers = new Map();
   for (const s of sources) {
     text(s.name, 100);
-    const [host, path] = address(s.url, true);
+    // Match Python's feed identity for the reviewed Blogger RSS selector.
+    // No other query or public article URL receives this exception.
+    const feed = s.url === "https://opensource.googleblog.com/feeds/posts/default?alt=rss"
+      ? s.url.split("?")[0] : s.url;
+    const [host, path] = address(feed, true);
     const domain = Object.hasOwn(s, "domain") ? s.domain : host.replace(/^www\./, "");
     check(typeof domain === "string" && domain.includes(".") && within(host, domain));
     check(!names.has(s.name) && !feeds.has(host + path));

@@ -6,7 +6,7 @@ import {createHash, createHmac, randomBytes} from "node:crypto";
 import {fileURLToPath} from "node:url";
 import {readFileSync} from "node:fs";
 import worker from "../worker.mjs";
-import {canonical, MAX_BYTES} from "../contract.mjs";
+import {canonical, MAX_BYTES, publisherPolicy} from "../contract.mjs";
 import {LocalDB} from "./local-db.mjs";
 
 let v, sample;
@@ -300,6 +300,20 @@ test("maximum Python snapshot uses a single bounded news batch", async t => {
   assert.equal(db.rows().length,256);
   assert.equal(db.newsBatches,1);
   assert.deepEqual(await send(env,sign(v.maximum)),[200,"replay"]);
+});
+
+test("RSS format selector preserves feed exclusion and strict article URLs", () => {
+  const base = "https://opensource.googleblog.com/feeds/posts/default";
+  const source = {name:"Google Open Source", url:base+"?alt=rss", hint:"Builder Ecosystem",
+    trust:"primary", priority:7, minutes:30, verified:true, publication_approved:true};
+  const allow = publisherPolicy([source]);
+  const article = "https://opensource.googleblog.com/example";
+  allow(article, source.name);
+  for (const url of [base, source.url, article+"?alt=rss", article+"?key=x"])
+    assert.throws(() => allow(url, source.name));
+  for (const url of [base+"?alt=rss&x=1", article+"?alt=rss", source.url+"#fragment"])
+    assert.throws(() => publisherPolicy([{...source,url}]));
+  assert.throws(() => publisherPolicy([source, {...source,name:"Alias",url:base}]));
 });
 
 test("current full registry accepts empty snapshots only", async t => {

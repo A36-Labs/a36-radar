@@ -10,6 +10,7 @@ import editorial
 import news_sqlite
 import snapshot
 import storage
+from test_reviewed_copy import reviewed_copy
 
 NOW = 1_800_000_000
 SOURCE = dict(name="Public Journal", url="https://journal.example/rss", verified=True,
@@ -38,7 +39,8 @@ def rss_story(path, suffix="", summary=""):
 
 def payload(rows, sources=None, now=NOW):
     state = {"version": 2, "stories": {s["id"]: s for s in rows}}
-    return snapshot.build_snapshot(state, [SOURCE] if sources is None else sources, generated_at=now)
+    with patch("editorial.cleared_copy", new=reviewed_copy):
+        return snapshot.build_snapshot(state, [SOURCE] if sources is None else sources, generated_at=now)
 
 
 def seal(body):
@@ -54,7 +56,11 @@ class SnapshotTests(unittest.TestCase):
         self.addCleanup(self.db.close)
         self.db.create_function("unixepoch", 0, lambda: self.now)
         self.row = story()
-        self.wire = payload([self.row])
+        row = {field: self.row[field] for field in storage.EXPORT_FIELDS}
+        row.update(version=2, approved=True, stale=False, expires_at=NOW + editorial.MAX_AGE,
+                   publication_eligible=True, independently_verified=False, correction=False)
+        self.wire = seal(dict(protocol=snapshot.PROTOCOL, generated_at=NOW, complete=True,
+                              count=1, records=[row]))
 
     def tearDown(self):
         self.dns.assert_not_called()
@@ -357,7 +363,7 @@ class SnapshotTests(unittest.TestCase):
     def test_rss_root_query_does_not_block_mixed_snapshot_or_replay(self):
         root = rss_story("/?article=123")
         package = rss_story("/sdk", " for @acme/sdk")
-        self.assertTrue(editorial.approved(root, [SOURCE]))
+        self.assertTrue(editorial.source_approved(root, [SOURCE]))
         with self.assertLogs("snapshot") as logs:
             wire = payload([root, package])
         self.assertIn("articles=1 related_links=0", logs.output[0])
@@ -467,7 +473,7 @@ class SnapshotTests(unittest.TestCase):
             with self.subTest(path=path):
                 row = rss_story(path)
                 self.assertEqual(row["url"], "https://journal.example" + path)
-                self.assertTrue(editorial.approved(row, [SOURCE]))
+                self.assertTrue(editorial.source_approved(row, [SOURCE]))
                 with self.assertLogs("snapshot", level="WARNING") as logs:
                     wire = payload([row])
                 self.assertEqual(wire, payload([]))

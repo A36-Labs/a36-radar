@@ -1,7 +1,11 @@
 """Deterministic editorial rules and historical fingerprint compatibility."""
 import hashlib
+import json
+import time
+from pathlib import Path
 import html
 import re
+from datetime import datetime
 from decimal import Decimal
 from functools import lru_cache
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
@@ -70,7 +74,8 @@ CATEGORY_RULES: dict[str, set[str]] = {
         "data protection|privacy law|executive order|licensing regime|sanctions"
     ),
     "Builder Ecosystem": terms(
-        "hackathon|developer grant|grants program|builder program|developer program|"
+        "hackathon|developer residency|builder residency|developer event|developer grant|"
+        "grants program|builder program|developer program|"
         "fellowship|community program|open source grant|ecosystem fund|developer conference|"
         "startup competition|founder program|campus program|developer community"
     ),
@@ -293,32 +298,139 @@ def funding(title, summary):
     return fields
 
 
-def freshness(published, now):
+# Maximum announcement age and maximum lead time, in days. Keep the
+# announcement window within storage's seven-day active retention period.
+UPCOMING = {
+    "event": (3, 30),
+    "hackathon": (5, 60),
+    "residency": (7, 90),
+    "application": (2, 30),
+}
+WHEN = re.compile(
+    r"\b((?:event|hackathon|residency) starts|application deadline)\s*:?\s*"
+    r"(\d{4}-\d\d-\d\dt\d\d:\d\d(?::\d\d)?(?:z|[+-](?:[01]\d|2[0-3]):[0-5]\d))"
+    r"(?=$|[\s.,;!)])", re.I
+)
+
+
+def freshness(published, now, window=MAX_AGE):
     age = now - published
-    if -300 <= age <= MAX_AGE:
-        return 20 - int(max(0, age) * 20 / MAX_AGE)
+    if -300 <= age <= window:
+        return 20 - int(max(0, age) * 20 / window)
     return None
 
 
-def approved(story, sources):
-    """Publication requires current registry permission, never stored flags."""
+def story_freshness(published, now, title, summary, trust):
+    """Only explicit primary-source dates can extend ordinary news eligibility."""
+    ordinary = freshness(published, now)
+    if trust != "primary":
+        return ordinary
+    text = title + " " + summary
+    dates = WHEN.findall(text)
+    if not dates:
+        return ordinary
+    if len(dates) != 1 or re.search(r"\b(cancelled|canceled|closed|postponed|sold out)\b", text, re.I):
+        return None
+    label, stamp = dates[0]
+    try:
+        target = datetime.fromisoformat(stamp.upper()).timestamp()
+    except (ValueError, OverflowError, OSError):
+        return None
+    age, lead = UPCOMING[label.lower().split()[0]]
+    if target <= max(now, published) or target - published > lead * 86400:
+        return None
+    return freshness(published, now, age * 86400)
+
+
+def content_digest(story):
+    fields = ("id", "headline", "summary", "url", "source", "feed", "published")
+    return hashlib.sha256(json.dumps({k: story[k] for k in fields},
+                                    sort_keys=True, ensure_ascii=True).encode()).hexdigest()
+
+
+def valid_clearance_record(record):
+    return (isinstance(record, dict)
+            and isinstance(record.get("digest"), str)
+            and re.fullmatch(r"[0-9a-f]{64}", record["digest"]) is not None
+            and all(isinstance(record.get(key), str) and record[key]
+                    for key in ("rights", "canonical_url"))
+            and type(record.get("reviewed")) is bool
+            and all(type(record.get(key)) is int for key in (
+                "reviewed_at", "expires_at", "lower_percent", "upper_percent", "change_bp"))
+            and 0 < record["reviewed_at"] <= record["expires_at"]
+            and 0 <= record["lower_percent"] < record["upper_percent"] <= 2000
+            and record["upper_percent"] - record["lower_percent"] == 25
+            and record["change_bp"] in (-75, -50, -25, 0, 25, 50, 75))
+
+
+def cleared_copy(story, sources, now):
+    """Reviewed numeric facts only. No publisher prose is copied into output."""
+    for source in sources:
+        if (source.get("publication_approved") is not True or source.get("verified") is not True
+                or source.get("enabled", True) is not True
+                or (source["name"], source["url"]) != (story["source"], story["feed"])):
+            continue
+        try:
+            records = source.get("article_clearances", {})
+            record = records.get(story["id"]) if isinstance(records, dict) else None
+            if (not valid_clearance_record(record)
+                    or source["name"] != "Federal Reserve"
+                    or source["url"] != "https://www.federalreserve.gov/feeds/press_all.xml"
+                    or record.get("digest") != content_digest(story)
+                    or record.get("rights") != "board-original-public-domain"
+                    or record.get("canonical_url") != story["url"]
+                    or record.get("reviewed") is not True
+                    or not story["published"] <= record["reviewed_at"] <= now <= record["expires_at"]
+                    or record["expires_at"] > story["published"] + MAX_AGE
+                    or not re.fullmatch(r"https://www\.federalreserve\.gov/newsevents/pressreleases/monetary\d{8}a\.htm", story["url"])):
+                continue
+            lower, upper, change = (record[k] for k in ("lower_percent", "upper_percent", "change_bp"))
+            action = "kept" if change == 0 else ("lowered" if change < 0 else "raised")
+            movement = "" if change == 0 else f" by {abs(change)} basis points"
+            summary = (f"The FOMC {action} its target range{movement}, "
+                       f"setting it at {lower/100:g}% to {upper/100:g}%. "
+                       "Source: Board of Governors of the Federal Reserve System. "
+                       "Original Radar summary.")
+            return {"headline": "Federal Reserve policy rate decision", "summary": summary,
+                    "company": None, "amount": None, "currency": None, "stage": None,
+                    "investors": None, "related": []}
+        except (KeyError, TypeError, ValueError, OverflowError):
+            continue
+    return None
+
+
+def source_approved(story, sources):
+    """Check current source eligibility for internal ranking and promotion."""
     for source in sources:
         if (source.get("enabled", True) is True and source.get("verified") is True
                 and source.get("publication_approved") is True
                 and (source["name"], source["url"]) == (story["source"], story["feed"])):
             domain = source.get("domain") or urlsplit(source["url"]).hostname.removeprefix("www.")
             host = urlsplit(story["url"]).hostname
-            return host == domain or host.endswith("." + domain)
+            return bool(host and (host == domain or host.endswith("." + domain)))
     return False
 
 
+def approved_copy(story, sources, now):
+    sources = tuple(sources)
+    if source_approved(story, sources):
+        return cleared_copy(story, sources, now)
+    return None
+
+
+def approved(story, sources, *, now=None):
+    """Publication requires both current source permission and article clearance."""
+    return approved_copy(story, sources, time.time() if now is None else now) is not None
+
+
 def editorial_score(story, now):
-    fresh = freshness(story["published"], now)
+    fresh = story_freshness(story["published"], now, story.get("headline", ""),
+                            story.get("summary", ""), story.get("trust"))
     return 0 if fresh is None else story["importance"] + fresh
 
 
 def evaluate(title, summary, url, published, source, now):
-    fresh = freshness(published, now)
+    fresh = story_freshness(published, now, title, summary, source["trust"])
     text = (title + " " + summary).lower()
     if (fresh is None or contains_any(text, BLOCKED_KEYWORDS)
             or re.search(r"ignore (?:all |the )?(?:previous|prior)|system prompt|"
@@ -369,10 +481,16 @@ def relation(a, b):
     return "duplicate"
 
 
-def build_message(story, summary=None):
+def build_message(story, summary=None, *, sources=None, now=None):
+    if sources is None:
+        sources = json.loads(Path("sources.json").read_text())
+    copy = approved_copy(story, sources, time.time() if now is None else now)
+    if copy is None:
+        raise ValueError("Article clearance required")
+    story = dict(story, **copy)
     escape = html.escape
     lines = [f'<b>{escape(story["headline"])}</b>', escape(story["category"])]
-    context = story["summary"] if summary is None else summary
+    context = story["summary"]
     if context and context.casefold() != story["headline"].casefold():
         lines.append(escape(context))
     if story["stage"] and story["stage"] not in context + story["headline"]:

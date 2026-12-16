@@ -9,8 +9,8 @@ from collections import Counter
 from copy import deepcopy
 from pathlib import Path
 
-from editorial import (CATEGORY_RULES, MAX_AGE, STAGE, approved, editorial_score, freshness,
-                       funding, relation, stable_article_id, titles_are_similar)
+from editorial import (CATEGORY_RULES, MAX_AGE, STAGE, approved_copy, editorial_score, freshness,
+                       funding, relation, source_approved, stable_article_id, titles_are_similar)
 from transport import checked_url
 
 STATE = Path("seen_articles.json")
@@ -123,19 +123,22 @@ def qualified_since(state, since, *, sources=(), now=None, limit=100):
     sources = tuple(sources)
     rows = (s for s in state["stories"].values() if since <= s["discovered"] <= now)
     for story in sorted(rows, key=lambda s: (-s["discovered"], s["id"]))[:limit]:
-        permitted = approved(story, sources)
+        safe = approved_copy(story, sources, now)
+        if safe is None:
+            continue
         stale = freshness(story["published"], now) is None
         result = {key: deepcopy(story[key]) for key in EXPORT_FIELDS}
+        result.update(safe)
         result["url"] = checked_url(story["url"])._replace(query="", fragment="").geturl()
         result["related"] = [checked_url(url)._replace(query="", fragment="").geturl()
-                             for url in story["related"][:PUBLIC_LINK_LIMIT]]
+                             for url in safe["related"][:PUBLIC_LINK_LIMIT]]
         for field in ("headline", "summary"):
             result[field] = re.sub(r"\S+@\S+|\+?\d[\d ()-]{8,}\d", "[redacted]", result[field])
         if result["update"] == "funding change":
             result["update"] = None
-        result.update(version=2, approved=permitted, stale=stale,
+        result.update(version=2, approved=True, stale=stale,
                       expires_at=story["published"] + MAX_AGE,
-                      publication_eligible=permitted and editorial_score(story, now) >= 34,
+                      publication_eligible=not stale and editorial_score(story, now) >= 34,
                       independently_verified=False,
                       correction=story["update"] in ("correction", "corrected"))
         yield result
@@ -224,7 +227,7 @@ def merge_duplicate(story, report, sources):
     # Even pending may represent an earlier rate-limited send. Never change the
     # material underlying a reservation, attempt or receipt.
     promote = (not story["delivery"] and not story.get("receipts")
-               and approved(report, sources) and not approved(story, sources))
+               and source_approved(report, sources) and not source_approved(story, sources))
     if promote:
         previous = {k: story[k] for k in ("source", "feed", "trust", "url", "headline", "published")}
         history = story.setdefault("previous_sources", [])
@@ -272,7 +275,7 @@ def ingest(state, candidates, now, *, sources=()):
     held_titles = {row["headline"].casefold() for row in state["archive"].values()}
     held_urls = {url for row in state["archive"].values()
                  for url in [row["url"], *row.get("aliases", [])]}
-    for candidate in sorted(candidates, key=lambda s: (approved(s, sources), s["importance"]),
+    for candidate in sorted(candidates, key=lambda s: (source_approved(s, sources), s["importance"]),
                             reverse=True):
         if candidate["url"] in held_urls or candidate["headline"].casefold() in held_titles:
             continue
@@ -282,7 +285,7 @@ def ingest(state, candidates, now, *, sources=()):
         if key in state["seen"]:
             # A previously seen alias can become approved. Only reconsider it
             # within its existing cluster, never as a new publication.
-            if approved(candidate, sources):
+            if source_approved(candidate, sources):
                 old = owner_of_seen_report(state, candidate)
                 if old is not None and relation(candidate, old) == "duplicate":
                     merge_duplicate(old, candidate, sources)

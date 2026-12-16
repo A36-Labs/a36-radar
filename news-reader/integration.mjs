@@ -31,16 +31,48 @@ for file in sorted(pathlib.Path("migrations").glob("000[123]_*.sql")):
             sql.append(statement.strip())
             statement = ""
     assert not statement.strip()
-source = dict(name="Public Journal", url="https://journal.example/rss", verified=True,
-              publication_approved=True, priority=8, minutes=15, trust="journalism",
-              hint="Startups & Funding")
+# Synthetic local-only clearance fixtures.
+source = dict(
+    name="Federal Reserve",
+    url="https://www.federalreserve.gov/feeds/press_all.xml",
+    verified=True, publication_approved=True,
+    priority=8, minutes=30, trust="primary",
+    hint="Markets, IPOs & M&A",
+    article_clearances={}
+)
+from editorial import content_digest
+
 now = int(time.time()) - 10
-item = evaluate("Acme raises US$150 million in Series A", "The round was led by Alpha Ventures.",
-                "https://journal.example/article", now, source, now)
+
+def fixture(i, lower, change):
+    url = (
+        "https://www.federalreserve.gov/newsevents/"
+        f"pressreleases/monetary202409{18+i}a.htm"
+    )
+    stamp = now+i
+    story = evaluate(
+        "Federal Reserve announces interest rates cut",
+        "Protected synthetic fixture description.",
+        url, stamp, source, stamp
+    )
+    assert story is not None
+    source["article_clearances"][story["id"]] = dict(
+        digest=content_digest(story),
+        rights="board-original-public-domain",
+        canonical_url=url,
+        reviewed=True,
+        reviewed_at=stamp,
+        expires_at=stamp+3600,
+        lower_percent=lower,
+        upper_percent=lower+25,
+        change_bp=change
+    )
+    return story
+
+item = fixture(0, 475, -50)
 collection = {item["id"]:item}
 for i in range(1,4):
-    fresh = evaluate(f"Orbit{i} raises US$20 million in Series B", "Led by Delta Ventures.",
-                     f"https://journal.example/orbit/{i}", now+i, source, now+i)
+    fresh = fixture(i, 400-i*25, 25)
     collection[fresh["id"]] = fresh
 key = bytes(range(32))
 def signed(stories, generation):
@@ -141,16 +173,16 @@ try {
     assert.equal(outbound.length,1);
     console.log("PASS scheduled General, confirmed KV receipt, repeated event suppressed");
   }
-  assert.match(await command("/news"),/Acme raises.*[\s\S]*Public Journal[\s\S]*journal\.example\/article/);
+  assert.match(await command("/news"),/Federal Reserve policy rate decision[\s\S]*monetary20240918a\.htm/);
   const recent = await commit(expanded);
   assert.equal(recent.stories.length,3);
-  assert.ok(recent.stories.every(r=>r.url.includes("/orbit/")));
+  assert.ok(recent.stories.every(r=>!r.url.includes("monetary20240918a.htm")));
   const latest = await command("/news");
-  assert.doesNotMatch(latest,/Acme/);
-  assert.match(latest,/Orbit/);
-  const answer = await command("/askradar@testbot ACME funding");
-  assert.match(answer,/Acme raises.*[\s\S]*Public Journal[\s\S]*journal\.example\/article/);
-  assert.doesNotMatch(answer,/Orbit/);
+  assert.doesNotMatch(latest,/monetary20240918a/);
+  assert.match(latest,/Federal Reserve/);
+  const answer = await command("/askradar@testbot lowered");
+  assert.match(answer,/Federal Reserve policy rate decision[\s\S]*monetary20240918a\.htm/);
+  assert.doesNotMatch(answer,/monetary202409(19|20|21)a/);
   assert.match(await command("/askradar missing"),/No matching recent stories/);
   console.log("PASS three newer stories, bound Ask Radar retrieves fourth, fresh miss");
   assert.equal((await commit(empty)).stories.length,0);

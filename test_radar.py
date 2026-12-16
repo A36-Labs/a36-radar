@@ -13,6 +13,7 @@ import publication
 import radar
 import storage
 import transport
+from test_reviewed_copy import reviewed_copy
 
 NOW = 1735689600
 SOURCE = next(radar.registry())
@@ -143,6 +144,7 @@ class RadarTest(unittest.TestCase):
             storage.save_state(self.state, self.path)
             replace.assert_not_called()
 
+    @patch("editorial.cleared_copy", new=reviewed_copy)
     def test_event_cluster(self):
         first = article()
         other = article("Acme secures US$150M Series A", URL + "/other")
@@ -152,7 +154,7 @@ class RadarTest(unittest.TestCase):
         self.assertEqual(len(self.state["stories"]), 1)
         self.assertIn("independence unknown", first["verification"])
         self.assertIn(other["url"], first["related"])
-        self.assertNotIn("delivery", next(storage.qualified_since(self.state, NOW)))
+        self.assertNotIn("delivery", next(storage.qualified_since(self.state, NOW, sources=APPROVED, now=NOW)))
         self.assertEqual(editorial.url_key(URL + "?b=2&a=1&fbclid=x"), URL + "?a=1&b=2")
 
     def test_changes(self):
@@ -185,16 +187,22 @@ class RadarTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 publication.destinations(False)
 
+    @patch("editorial.cleared_copy", new=reviewed_copy)
     def test_batch(self):
         stories = [article(TITLE.replace("Acme", name).replace("150", "10"), URL+name)
                    for name in ("Alpha", "Beta", "Gamma")]
         storage.ingest(self.state, stories, NOW)
         plan = publication.reserve(self.state, publication.destinations(False), NOW, 2, 65, sources=APPROVED)
-        self.assertEqual([dest for _, dest in plan], ["community", "community"])
+        self.assertEqual([dest for _, dest in plan], ["community", "channel"] * 2)
+        self.assertEqual(len({story["id"] for story, _ in plan}), 2)
+        self.assertEqual(plan[0][0], plan[1][0])
+        self.assertEqual(plan[2][0], plan[3][0])
 
     @patch("publication.time.sleep")
     @patch("publication.request")
-    def test_partial_failure(self, request, sleep):
+    @patch("editorial.cleared_copy", new=reviewed_copy)
+    @patch("publication.load_registry", return_value=APPROVED)
+    def test_partial_failure(self, registry, request, sleep):
         request.side_effect = [(200, {}, b'{"ok":true,"result":{"message_id":1,"chat":{"id":-1001234567890},"message_thread_id":2973}}'),
                                (429, {}, b'{"ok":false,"error_code":429,"parameters":{"retry_after":90}}')]
         story = article()
@@ -202,8 +210,9 @@ class RadarTest(unittest.TestCase):
         routes = publication.destinations(False)
         plan = publication.reserve(self.state, routes, NOW, 3, 65, sources=APPROVED)
         self.assertFalse(publication.reserve(self.state, routes, NOW, 3, 65, sources=APPROVED))
+        prepared = publication.prepare_message(story, APPROVED, NOW)
         with patch("publication.time.time", return_value=NOW):
-            publication.deliver(self.state, plan, routes, {story["id"]: "message"}, Mock())
+            publication.deliver(self.state, plan, routes, {story["id"]: prepared}, Mock())
         self.assertEqual(story["delivery"], {"community": "sent", "channel": "pending"})
         self.assertFalse(publication.reserve(self.state, routes, NOW + 30, 3, 65, sources=APPROVED))
         self.assertEqual(publication.reserve(self.state, routes, NOW + 91, 3, 65, sources=APPROVED), [(story, "channel")])
@@ -215,9 +224,12 @@ class RadarTest(unittest.TestCase):
         self.assertNotIn(TOKEN, log.getvalue())
         request.assert_called_once()
 
+    @patch("editorial.cleared_copy", new=reviewed_copy)
     def test_escape(self):
-        story = dict(article(), headline="<u>A & B</u>", summary='"<a>"', source="<bad>")
-        message = editorial.build_message(story)
+        story = dict(article(), headline="<u>A & B</u>", summary='"<a>"')
+        sources = [dict(APPROVED[0], name="<bad>")]
+        story["source"] = "<bad>"
+        message = editorial.build_message(story, sources=sources, now=NOW)
         self.assertIn("&lt;u&gt;A &amp; B", message)
         self.assertNotIn("<bad>", message)
         self.assertIn("&quot;&lt;a&gt;", message)
@@ -267,11 +279,12 @@ class RadarTest(unittest.TestCase):
             self.assertNotIn("dummy", request.call_args.args[0])
             self.assertNotIn(TOKEN, str(request.call_args))
 
+    @patch("editorial.cleared_copy", new=reviewed_copy)
     def test_reservation_restart(self):
         story = article()
         storage.ingest(self.state, [story], NOW)
         routes = publication.destinations(False)
-        publication.reserve(self.state, routes, NOW, 3, 65, sources=APPROVED)
+        self.assertEqual(len(publication.reserve(self.state, routes, NOW, 3, 65, sources=APPROVED)), 2)
         storage.save_state(self.state, self.path)
         recovered = storage.load_state(self.path)
         self.assertFalse(publication.reserve(recovered, routes, NOW, 3, 65, sources=APPROVED))
@@ -280,6 +293,7 @@ class RadarTest(unittest.TestCase):
         self.assertFalse(publication.reserve(storage.load_state(self.path), routes, NOW, 3, 65, sources=APPROVED))
         self.assertNotIn(TOKEN, self.path.read_text())
 
+    @patch("editorial.cleared_copy", new=reviewed_copy)
     def test_checkpoint_failure_prevents_send(self):
         os.environ.update(GITHUB_ACTIONS="true", DRY_RUN="false")
         with (patch("radar.registry", return_value=APPROVED),
@@ -311,7 +325,8 @@ class RadarTest(unittest.TestCase):
                        dict(APPROVED[0], publication_approved="true")):
             self.assertFalse(publication.reserve(self.state, routes, NOW, 1, 65, sources=[source]))
         self.assertEqual(story["delivery"], {})
-        self.assertTrue(publication.reserve(self.state, routes, NOW, 1, 65, dry=True))
+        self.assertFalse(publication.reserve(self.state, routes, NOW, 1, 65, dry=True))
+        self.assertFalse(publication.reserve(self.state, routes, NOW, 1, 65, sources=APPROVED, dry=True))
 
     def test_revoked_stored_story_never_sent(self):
         os.environ.update(DRY_RUN="false")
@@ -330,7 +345,9 @@ class RadarTest(unittest.TestCase):
 
     @patch("publication.time.sleep")
     @patch("publication.request")
-    def test_receipts_roundtrip(self, request, sleep):
+    @patch("editorial.cleared_copy", new=reviewed_copy)
+    @patch("publication.load_registry", return_value=APPROVED)
+    def test_receipts_roundtrip(self, registry, request, sleep):
         story = article()
         storage.ingest(self.state, [story], NOW)
         routes = publication.destinations(False)
@@ -339,8 +356,9 @@ class RadarTest(unittest.TestCase):
                                 "chat": {"id": route["chat_id"]},
                                 "message_thread_id": route.get("message_thread_id")}}))
                                for n, route in zip((123, 456), routes.values())]
-        with patch("publication.time.time", side_effect=[NOW, NOW + 4]):
-            publication.deliver(self.state, plan, routes, {story["id"]: "test"},
+        prepared = publication.prepare_message(story, APPROVED, NOW)
+        with patch("publication.time.time", side_effect=[NOW, NOW, NOW + 4, NOW + 4]):
+            publication.deliver(self.state, plan, routes, {story["id"]: prepared},
                                 lambda state: storage.save_state(state, self.path))
         saved = storage.load_state(self.path)
         self.assertEqual(saved["stories"][story["id"]]["receipts"], {
@@ -364,6 +382,7 @@ class RadarTest(unittest.TestCase):
             request.return_value = (code, {}, b'{"ok":false,"error_code":500}')
             self.assertEqual(publication.send(route, "test"), ("ambiguous", 0))
 
+    @patch("editorial.cleared_copy", new=reviewed_copy)
     def test_legacy_delivery_no_receipts(self):
         story = article()
         story["delivery"] = {"community": "sent", "channel": "pending"}
@@ -432,6 +451,7 @@ class RadarTest(unittest.TestCase):
         self.assertIsNone(unknown["currency"])
         self.assertIsNone(editorial.funding("Acme raises $5M in seed funding", "")["currency"])
 
+    @patch("editorial.cleared_copy", new=reviewed_copy)
     def test_rounds_and_changed_reports(self):
         first = article()
         second = article(TITLE.replace("Series A", "Series B"), URL + "/b")
@@ -444,7 +464,7 @@ class RadarTest(unittest.TestCase):
         storage.ingest(self.state, [change], NOW)
         self.assertIn(URL, change["related"])
         self.assertIsNone(change["update"])
-        self.assertNotIn("funding update", editorial.build_message(change))
+        self.assertNotIn("funding update", editorial.build_message(change, sources=APPROVED, now=NOW))
 
     def test_comparable_units_and_currencies(self):
         for amount in ("USD 150,000,000", "US$0.15 billion", "USD 150000K"):
@@ -455,6 +475,7 @@ class RadarTest(unittest.TestCase):
             self.assertEqual(editorial.relation(other, article()), "related")
             self.assertIsNone(other["update"])
 
+    @patch("editorial.cleared_copy", new=reviewed_copy)
     def test_milo_contract(self):
         story = dict(article("Correction: " + TITLE), related=[URL + "/original"],
                      delivery={"community": "sent"}, transport=TOKEN,
@@ -471,19 +492,20 @@ class RadarTest(unittest.TestCase):
         expired = next(storage.qualified_since(self.state, NOW, now=NOW + 86400, sources=APPROVED))
         self.assertTrue(expired["stale"])
         self.assertFalse(expired["publication_eligible"])
-        self.assertFalse(next(storage.qualified_since(self.state, NOW, now=NOW))["approved"])
-        self.assertFalse(list(storage.qualified_since(self.state, NOW + 1, now=NOW + 5)))
+        self.assertFalse(list(storage.qualified_since(self.state, NOW, now=NOW)))
+        self.assertFalse(list(storage.qualified_since(self.state, NOW + 1, sources=APPROVED, now=NOW + 5)))
 
+    @patch("editorial.cleared_copy", new=reviewed_copy)
     def test_export_limits_and_attribution(self):
         first, second = article(), article("Correction: " + TITLE)
         second["discovered"] += 1
         storage.ingest(self.state, [first, second], NOW)
-        rows = list(storage.qualified_since(self.state, NOW, limit=1, now=NOW + 2))
+        rows = list(storage.qualified_since(self.state, NOW, limit=1, sources=APPROVED, now=NOW + 2))
         self.assertEqual([r["id"] for r in rows], [second["id"]])
         with self.assertRaises(ValueError):
             list(storage.qualified_since(self.state, NOW, limit=201))
         first["verification"] = "multiple reports, independence unknown"
-        message = editorial.build_message(first)
+        message = editorial.build_message(first, sources=APPROVED, now=NOW)
         self.assertIn(SOURCE["name"], message)
         self.assertIn("independence unknown", message)
         self.assertNotIn("independently confirmed", message)
@@ -494,25 +516,29 @@ class RadarTest(unittest.TestCase):
         storage.ingest(self.state, [second], NOW)
         self.assertIn(second["id"], self.state["stories"])
 
+    @patch("editorial.cleared_copy", new=reviewed_copy)
     def test_export_discards_query_and_contact_details(self):
         story = dict(article(), summary="Contact someone@example.org for details.",
                      url=URL + "?auth=private", related=[URL + "?token=private"])
         storage.ingest(self.state, [story], NOW)
-        row = next(storage.qualified_since(self.state, NOW, now=NOW))
+        row = next(storage.qualified_since(self.state, NOW, sources=APPROVED, now=NOW))
         self.assertNotIn("private", json.dumps(row))
         self.assertNotIn("someone@example.org", json.dumps(row))
         self.assertEqual(story["url"], URL + "?auth=private")
 
     @patch("publication.time.sleep")
     @patch("publication.request")
-    def test_replaying_completed_plan_is_inert(self, request, sleep):
+    @patch("editorial.cleared_copy", new=reviewed_copy)
+    @patch("publication.load_registry", return_value=APPROVED)
+    def test_replaying_completed_plan_is_inert(self, registry, request, sleep):
         request.side_effect = [(200, {}, b'{"ok":true,"result":{"message_id":123,"chat":{"id":-1001234567890},"message_thread_id":2973}}'), TimeoutError()]
         story = article()
         storage.ingest(self.state, [story], NOW)
         routes = publication.destinations(False)
         plan = publication.reserve(self.state, routes, NOW, 3, 65, sources=APPROVED)
+        prepared = publication.prepare_message(story, APPROVED, NOW)
         for _ in range(2):
-            publication.deliver(self.state, plan, routes, {story["id"]: "test"}, Mock())
+            publication.deliver(self.state, plan, routes, {story["id"]: prepared}, Mock())
         self.assertEqual(request.call_count, 2)
         self.assertEqual(story["delivery"], {"community": "sent", "channel": "ambiguous"})
         self.assertEqual(set(story["receipts"]), {"community"})
@@ -522,6 +548,7 @@ class RadarTest(unittest.TestCase):
         storage.save_state(self.state, self.path)
         self.state = storage.load_state(self.path)
 
+    @patch("editorial.cleared_copy", new=reviewed_copy)
     def test_approved_report_promoted_on_later_run(self):
         earlier_source = dict(SOURCE, name="Earlier", url="https://earlier.example/feed", trust="primary")
         first = editorial.evaluate(TITLE, "First report", "https://earlier.example/a",
@@ -684,6 +711,7 @@ Request-rate: 2/30""")
         self.reload_after_ingest(reports, NOW + 1)
         return original["id"], reports
 
+    @patch("editorial.cleared_copy", new=reviewed_copy)
     def test_seventh_alias_promotion_after_restart(self):
         key, reports = self.alias_cluster(9)
         before = dict(self.state["seen"])

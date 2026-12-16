@@ -7,7 +7,7 @@
 <h1 align="center">⚡ A36 Radar</h1>
 
 <p align="center">
-  Scheduled global technology and ecosystem intelligence for the A36 Labs community.
+  Global technology and ecosystem intelligence for the A36 Labs community.
 </p>
 
 <p align="center">
@@ -15,7 +15,7 @@
     <img src="https://github.com/A36Labs/a36-radar/actions/workflows/radar.yml/badge.svg" alt="Workflow Status">
   </a>
   <img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/GitHub_Actions-Automated-2088FF?logo=githubactions&logoColor=white" alt="GitHub Actions">
+  <img src="https://img.shields.io/badge/GitHub_Actions-Paused-2088FF?logo=githubactions&logoColor=white" alt="GitHub Actions">
   <a href="https://t.me/A36Labs">
     <img src="https://img.shields.io/badge/Telegram-A36_Labs-26A5E4?logo=telegram&logoColor=white" alt="Telegram">
   </a>
@@ -61,7 +61,7 @@ git diff --check
 
 ## Configuration
 
-Export variables explicitly. The application does not load .env. See [.env.example](.env.example). In Actions, use repository Secrets for the three Telegram values below and the optional Gemini key. Use repository variables for other settings.
+Export variables explicitly. The application does not load .env. See [.env.example](.env.example). In Actions, use repository Secrets for the three Telegram values below. Leave Gemini disconnected. Use repository variables for other settings.
 
 | Setting | Meaning |
 | --- | --- |
@@ -71,11 +71,11 @@ Export variables explicitly. The application does not load .env. See [.env.examp
 | TELEGRAM_COMMUNITY_ENABLED, TELEGRAM_CHANNEL_ENABLED | Independent boolean switches, both default false. Live operation needs at least one enabled, with distinct valid IDs when both enabled |
 | TELEGRAM_TOPIC_ID | Community Radar topic, default 2973. Channel messages omit the thread field |
 | MAX_POSTS_PER_RUN | 1–10 distinct stories, default 3. Each can go to both destinations |
-| CHANNEL_THRESHOLD | Minimum importance for official channel, default 65 out of 100 |
+| MAX_FEEDS_PER_RUN | 1-20 due feeds, default 12. CHANNEL_THRESHOLD is retired |
 | RSS_USER_AGENT | Optional public ASCII identification starting with A36Radar |
-| RADAR_LIVE | Actions only. Scheduled job gated off until explicitly true. Manual dispatch also defaults to dry |
+| RADAR_LIVE | Actions only. Manual dispatch defaults to dry. The schedule is commented out and also requires RADAR_SCHEDULE_ENABLED and RADAR_LIVE |
 | DRY_RUN | Local default true. Actions computes it from the live gate and dispatch input |
-| GEMINI_ENABLED, GEMINI_MODEL, GEMINI_API_KEY, GEMINI_BUDGET | Off by default. Requires a reviewed model name, secret key and eligible source. Limit 0–5 calls per run, default 1 when enabled |
+| GEMINI_ENABLED, GEMINI_MODEL, GEMINI_API_KEY, GEMINI_BUDGET | Disabled. Actions forces zero budget and supplies no key. Keep local settings disabled |
 
 Review bot permissions and numeric IDs independently before activation. Old TELEGRAM_CHAT_ID, discussion settings, unpinning and FORCE_POST are retired. There is no automatic mapping from the old chat ID. Sends are silent with link previews disabled.
 
@@ -83,18 +83,27 @@ Review bot permissions and numeric IDs independently before activation. Old TELE
 
 Edit [sources.json](sources.json) to configure unique HTTPS feed URLs, names, category hints from editorial.py, priority (1–10), trust (primary or journalism), initial minutes (5–60) and optional enabled flag. An optional parent domain limits permitted publisher links to that domain and its subdomains. By default the feed host without www is used. Trust describes provenance only.
 
-All endpoints are unverified and unapproved. Discovery and dry evaluation accept enabled sources. Live selection checks every story against the current registry, including previously stored stories. The enabled source must match the feed URL, name and publisher domain and have both `verified` and `publication_approved` explicitly set to JSON true. Only an authorized reviewer should change these flags after verifying feed identity, publisher terms and syndication rights. Revoking either flag blocks subsequent live selections. Neither flag verifies the facts in an article.
+See [feed checks and rights review](FEEDS.md) for 50 historically checked feeds, 41 currently enabled for discovery and 21 paused records. No source is approved for publication. Discovery and dry evaluation accept enabled sources. Live selection checks every story against the current registry, including previously stored stories. The enabled source must match the feed URL, name and publisher domain and have both `verified` and `publication_approved` explicitly set to JSON true. Only an authorized reviewer should change these flags after verifying feed identity, publisher terms and syndication rights. Revoking either flag blocks subsequent live selections. Neither flag verifies the facts in an article.
 
 Google News searches were removed to avoid overlapping indirect links. Ars Technica and The Hacker News via feed hosts are paused pending direct URL checks, and Cointelegraph is paused for editorial review. Added candidate feeds include OpenAI, MIT News, Ethereum Foundation, Stripe, ECB and Cloudflare. The two TechCrunch categories share a host delay.
 
 - Cache robots rules for six hours and defer on denial or unavailable policy except missing files. Combine repeated A36Radar groups, falling back to wildcard groups. The most specific matching path wins, with denial on equal conflicts. Publisher delays use the strictest matching interval. Unsupported policies can overblock. Disable sources with incompatible policies. No article scraping, paywall access or full-text reproduction.
 - Pin public DNS answers for TLS, reject redirects and compressed responses, limit feed bodies to 1.5 MB, robots to 128 KB and API replies to 64 KiB. Publisher links are domain checked but never fetched or followed. Downstream redirects in a reader's browser cannot be verified here.
 - Poll up to 35 entries per feed. Advance faster on newer qualifying publication times and slow down on idle/304 responses. Persist ETag, Last-Modified, next poll, last success and consecutive failures. Failures back off from 5 to 60 minutes. Retry-After and publisher delays may extend this. Failures are isolated per feed.
-- Require timezone-aware publication dates within 14 hours and at most five minutes ahead. An updated timestamp alone is insufficient. Reject malformed XML, DTDs, promotional language and obvious instruction injection. Use the headline and at most one short feed excerpt. Context can be absent.
-- Rank by priority, category signals, primary provenance, major events, freshness and recent source/category rotation. The community receives qualified stories in ranked batches without an hourly cooldown. The channel uses importance before freshness. A backlog can expire before delivery.
+- Ordinary news requires timezone-aware publication dates within 14 hours and at most five minutes ahead. An updated timestamp alone is insufficient. Reject malformed XML, DTDs, promotional language and obvious instruction injection. Use the headline and at most one short feed excerpt. Context can be absent.
+- For primary sources only, one explicit date in the headline or retained excerpt can extend eligibility. Use a label below followed by an ISO timestamp with timezone, for example `Hackathon starts: 2027-01-12T10:00Z`. The defaults below cap both post age and lead time from publication. Eligibility ends at the target instant or when the age cap is exceeded. Undated items receive no extension. All ordinary signal, safety, source approval and scoring gates still apply. Shared news for Milo retains its 14-hour ceiling.
+
+| Label | Maximum age | Maximum lead |
+| --- | ---: | ---: |
+| Event starts | 3 days | 30 days |
+| Hackathon starts | 5 days | 60 days |
+| Residency starts | 7 days | 90 days |
+| Application deadline | 2 days | 30 days |
+
+- Rank by priority, category signals, primary provenance, major events, freshness and recent source/category rotation. The community topic and channel use the same ranked selection and editorial floor of 34. Route switches, cooldowns, delivery holds and receipts remain independent. A backlog can expire before delivery.
 - Compare historical hashes, normalized URLs, similar headlines and explicit company/round details. An approved duplicate can replace unapproved editorial material before any delivery activity. The story keeps its ID, discovery time, aliases and prior attribution in `previous_sources`. Any delivery status or receipt locks the source. Keep distinct stages separate. Link differing amounts as related coverage without asserting a correction. Compare nominal amounts with decimal scaling within a currency, without exchange rates. Only explicit update language produces an update label. Financing context is required for lead investors. Conservative exclusions for charity, debt, revenue and contracts can miss mixed-purpose stories. These are heuristics. Similar events can merge, paraphrases can escape matching and changed publication dates can disguise old material. Only explicit facts are extracted. A bare dollar sign leaves the currency code unknown. Large rounds use nominal amounts without exchange-rate conversion.
 - Multiple outlets can syndicate the same report. Automated verification labels are single-source or multiple reports with independence unknown. Only a separate human review can establish independent confirmation. Source trust never certifies a claim.
-- Gemini receives only a selected public headline and excerpt from a feed approved for publication and explicitly marked public_editorial. None currently qualify. No community input, Telegram data or user profiles enter the pipeline. Contact-like inputs are excluded. The only accepted editorial decision is a boolean to keep or omit the existing excerpt. Generated facts never enter a message. Errors fall back to deterministic formatting.
+- Gemini stays disabled. Radar formats feed excerpts deterministically.
 
 ## State and incident recovery
 
@@ -148,10 +157,8 @@ Supply UTC epoch seconds for `now`. Export version 2 returns active discoveries 
 
 The workflow targets Python 3.12. Checkout and Python setup use fixed commit references pending online validation. Syntax checks and the offline suite run before the Radar step. Workflow permissions default to read. The publishing job requests contents write for the two state checkpoints. Dry runs disable persisted checkout credentials and withhold Telegram and Gemini secrets. The job timeout is 12 minutes with a 10-minute Radar step limit to leave time for the final checkpoint. A runner loss can still leave reservations requiring reconciliation.
 
-The existing UTC cron remains at minutes 7, 22, 37 and 52. Actions is best effort. A five-minute polling interval cannot overcome a fifteen-minute scheduler or queue delays. No higher-frequency schedule is enabled.
+Scheduling remains disabled. After separate authorization, the commented UTC expression `2-57/5 * * * *` offers up to 288 starts per day. [GitHub schedule syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax) allows five minutes. Queue delays and concurrency can reduce frequency. The job requires public visibility and the default branch. Use only [standard public repository runners](https://docs.github.com/en/actions/concepts/billing-and-usage). No paid services or model requests are required.
 
-At 96 scheduled opportunities per day, a 30-day month has 2,880 opportunities. At one billed minute each that would be 2,880 minutes. For a constrained free allocation start with hourly runs (720 opportunities per 30 days) or retain the current cadence only if actual runner usage and available allowance permit. Check repository billing, action versions, provider limits and spending controls before activation. No free quota is assumed.
-
-The registry currently has 18 enabled feeds. A cold pass can require up to 36 HTTP requests before delivery, with up to 27 MB of feed bodies. Warm passes skip deferred sources and reuse validators. Discovery stops starting new feeds after seven minutes. The default batch permits six Telegram calls and zero model calls. Spacing adds about 16 seconds for six sends. Gemini budgets are per execution and do not guarantee zero cost. Leave it disabled for free-only use.
+The oldest due feeds go first. With default settings a cold batch allows up to 12 robots requests and 12 feed requests, up to 18 MB of feed bodies, and 420 entries before filtering. Discovery stops starting feeds after three minutes. Live health updates would rotate sources between runs. Stateless dry runs may repeat the same batch. The default three-story batch would allow at most six Telegram calls.
 
 Ordinary structured stories expire after seven days, with separate hold retention as documented above. New fingerprints are pruned around 9,000 while protecting active, archived and legacy keys and retained alias fingerprints. Protected records can take the total above 9,000. Host policy and health changes can still produce a state commit on each polling run, plus a reservation commit on sending runs. Git history continues growing. The JSON store and pairwise clustering suit modest volumes only.

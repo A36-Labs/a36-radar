@@ -6,7 +6,8 @@ import re
 from pathlib import Path
 from urllib.parse import unquote
 
-from editorial import CATEGORY_RULES, MAX_AGE, STAGE, TRACKING, editorial_score
+from editorial import (CATEGORY_RULES, MAX_AGE, STAGE, TRACKING, approved, editorial_score,
+                       valid_clearance_record)
 from storage import EXPORT_FIELDS, qualified_since, unique
 from transport import checked_url
 
@@ -106,6 +107,12 @@ def registry_policy(sources):
         require(not source["publication_approved"] or source["verified"])
         if source.get("enabled", True) and source["publication_approved"]:
             publishers[name] = domain
+        clearances = source.get("article_clearances", {})
+        require(isinstance(clearances, dict))
+        for key, record in clearances.items():
+            require(isinstance(key, str) and re.fullmatch(r"[0-9a-f]{64}", key)
+                    and valid_clearance_record(record))
+            checked_path(record["canonical_url"])
         names.add(name)
         feed = (host, unquote(parts.path, errors="strict").rstrip("/"))
         require(feed not in feeds)
@@ -190,6 +197,35 @@ def validate_row(row, generated, policy):
     require(len(canonical(row)) <= MAX_RECORD_BYTES)
 
 
+def validate_story(key, story, generated_at):
+    require(isinstance(story, dict) and isinstance(key, str) and re.fullmatch(r"[0-9a-f]{64}", key)
+            and key == story.get("id") and type(story.get("version")) is int and story["version"] == 1
+            and set(EXPORT_FIELDS).issubset(story) and isinstance(story.get("feed"), str))
+    checked_url(story["feed"])
+    text(story["source"], 100)
+    integer(story["discovered"], 1, generated_at)
+    integer(story["published"], 1, generated_at + 300)
+    integer(story["importance"], 0, 100)
+    require(type(story["related"]) is list and len(story["related"]) <= 6)
+    require(isinstance(story["category"], str) and story["category"] in CATEGORY_RULES
+            and isinstance(story["verification"], str) and story["verification"] in VERIFICATION
+            and (story["update"] is None or isinstance(story["update"], str)
+                 and story["update"] in UPDATES | {"funding change"})
+            and story.get("trust", "journalism") in ("primary", "journalism")
+            and isinstance(story["headline"], str) and story["headline"].strip()
+            and len(story["headline"]) <= 220 and story["headline"].isprintable()
+            and isinstance(story["summary"], str) and len(story["summary"]) <= 320
+            and (not story["summary"] or story["summary"].isprintable()))
+    for field in ("company", "amount", "stage"):
+        require(story[field] is None or isinstance(story[field], str) and bool(story[field].strip()))
+    currency = story["currency"]
+    require(currency is None or isinstance(currency, str)
+            and currency in {"USD", "EUR", "GBP"} and story["amount"] is not None)
+    investors = story["investors"]
+    require(investors is None or isinstance(investors, list) and bool(investors)
+            and all(isinstance(name, str) and name.strip() for name in investors))
+
+
 def build_snapshot(state, sources, *, generated_at):
     """Return complete canonical bytes or raise. Never return a partial page."""
     integer(generated_at)
@@ -204,19 +240,12 @@ def build_snapshot(state, sources, *, generated_at):
         chunk = {key: stories[key] for key in ids[offset:offset + 200]}
         links = {}
         for key, story in chunk.items():
-            require(isinstance(story, dict) and isinstance(key, str) and re.fullmatch("[0-9a-f]{64}", key)
-                    and key == story.get("id") and type(story.get("version")) is int and story["version"] == 1
-                    and set(EXPORT_FIELDS).issubset(story) and isinstance(story.get("feed"), str))
-            checked_url(story["feed"])
-            text(story["source"], 100)
-            integer(story["discovered"], 1, generated_at)
-            integer(story["published"], 1, generated_at + 300)
-            integer(story["importance"], 0, 100)
-            require(type(story["related"]) is list and len(story["related"]) <= 6)
+            validate_story(key, story, generated_at)
             # The v2 discovery export strips queries before returning its rows.
             # Decide representability from Radar's original normalized links.
             links[key] = (project_link(story["url"], policy, story["source"]),
                           [project_link(url, policy) for url in story["related"]])
+        chunk = {k: v for k, v in chunk.items() if approved(v, sources, now=generated_at)}
         remaining = set(chunk)
         for row in qualified_since({"stories": chunk}, 0, sources=sources, now=generated_at, limit=200):
             require(row["id"] in remaining)
@@ -230,7 +259,7 @@ def build_snapshot(state, sources, *, generated_at):
                 require(len(records) < MAX_RECORDS)
                 require(row["url"] == primary)
                 excluded_links += related.count(None)
-                row["related"] = sorted({url for url in related if url is not None})
+                row["related"] = sorted({url for url in related if url is not None and url in row["related"]})
                 validate_row(row, generated_at, policy)
                 records.append(row)
         require(not remaining)

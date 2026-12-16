@@ -3,8 +3,10 @@ import json
 import os
 import re
 import time
+from dataclasses import dataclass
 
-from editorial import approved, editorial_score
+from editorial import approved, build_message, content_digest, editorial_score
+from snapshot import load_registry
 from transport import request, retry_after
 
 
@@ -42,11 +44,12 @@ def destinations(dry):
     return routes
 
 
-def reserve(state, routes, now, batch, threshold, *, sources=(), dry=False):
+def reserve(state, routes, now, batch, threshold=None, *, sources=(), dry=False):
+    # Legacy threshold is accepted for existing callers. Both routes use the same score.
     sources = tuple(sources)
     selected = []
     for story in state["stories"].values():
-        if not dry and not approved(story, sources):
+        if not approved(story, sources, now=now):
             continue
         score = editorial_score(story, now)
         if score < 34:
@@ -60,8 +63,6 @@ def reserve(state, routes, now, batch, threshold, *, sources=(), dry=False):
     plan = []
     for _, story in selected:
         for dest in routes:
-            if dest == "channel" and story["importance"] < threshold:
-                continue
             if state["blocked"].get(dest, 0) > now:
                 continue
             if (story["delivery"].get(dest, "pending") == "pending"
@@ -141,6 +142,16 @@ def send(route, message):
     return "ambiguous", 0
 
 
+@dataclass(frozen=True)
+class PreparedMessage:
+    digest: str
+    text: str
+
+
+def prepare_message(story, sources, now):
+    return PreparedMessage(content_digest(story), build_message(story, sources=sources, now=now))
+
+
 def deliver(state, plan, routes, messages, checkpoint):
     paused = set()
     for index, (story, dest) in enumerate(plan):
@@ -152,7 +163,12 @@ def deliver(state, plan, routes, messages, checkpoint):
             continue
         if index:
             time.sleep(3.2)
-        result, detail = send(routes[dest], messages[story["id"]])
+        prepared = messages[story["id"]]
+        sources = load_registry()
+        current = prepare_message(story, sources, time.time())
+        if current != prepared:
+            raise ValueError("Reserved article changed")
+        result, detail = send(routes[dest], current.text)
         story["delivery"][dest] = result
         if result == "sent":
             story.setdefault("receipts", {})[dest] = {

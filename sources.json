@@ -28,7 +28,8 @@
     "minutes": 15,
     "publication_approved": false,
     "verified": false,
-    "domain": "crunchbase.com"
+    "domain": "crunchbase.com",
+    "enabled": false
   },
   {
     "name": "VentureBeat AI",
@@ -38,7 +39,8 @@
     "trust": "journalism",
     "minutes": 15,
     "publication_approved": false,
-    "verified": false
+    "verified": false,
+    "enabled": false
   },
   {
     "name": "Y Combinator",
@@ -58,7 +60,8 @@
     "trust": "journalism",
     "minutes": 15,
     "publication_approved": false,
-    "verified": false
+    "verified": false,
+    "enabled": false
   },
   {
     "name": "Ars Technica",
@@ -79,7 +82,8 @@
     "trust": "primary",
     "minutes": 15,
     "publication_approved": false,
-    "verified": false
+    "verified": false,
+    "enabled": false
   },
   {
     "name": "Stack Overflow Blog",
@@ -99,7 +103,8 @@
     "trust": "journalism",
     "minutes": 15,
     "publication_approved": false,
-    "verified": false
+    "verified": false,
+    "enabled": false
   },
   {
     "name": "The Hacker News",
@@ -120,7 +125,8 @@
     "trust": "journalism",
     "minutes": 15,
     "publication_approved": false,
-    "verified": false
+    "verified": false,
+    "enabled": false
   },
   {
     "name": "Decrypt",
@@ -151,7 +157,8 @@
     "trust": "primary",
     "minutes": 30,
     "publication_approved": false,
-    "verified": false
+    "verified": false,
+    "enabled": false
   },
   {
     "name": "OpenAI",
@@ -161,7 +168,8 @@
     "trust": "primary",
     "minutes": 30,
     "publication_approved": false,
-    "verified": false
+    "verified": false,
+    "enabled": false
   },
   {
     "name": "MIT News",
@@ -172,7 +180,8 @@
     "minutes": 30,
     "publication_approved": false,
     "verified": false,
-    "domain": "mit.edu"
+    "domain": "mit.edu",
+    "enabled": false
   },
   {
     "name": "Ethereum Foundation",
@@ -183,7 +192,8 @@
     "minutes": 30,
     "publication_approved": false,
     "verified": false,
-    "domain": "ethereum.org"
+    "domain": "ethereum.org",
+    "enabled": false
   },
   {
     "name": "Stripe",
@@ -214,6 +224,424 @@
     "minutes": 30,
     "publication_approved": false,
     "verified": false,
-    "domain": "cloudflare.com"
+    "domain": "cloudflare.com",
+    "enabled": false
+  },
+  {
+    "name": "Hugging Face",
+    "url": "https://huggingface.co/blog/feed.xml",
+    "hint": "AI & Agents",
+    "priority": 7,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "Google Research",
+    "url": "https://research.google/blog/rss/",
+    "hint": "AI & Agents",
+    "priority": 7,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "TechCabal",
+    "url": "https://techcabal.com/feed/",
+    "hint": "Startups & Funding",
+    "priority": 7,
+    "trust": "journalism",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false,
+    "enabled": false
+  },
+  {
+    "name": "Startup Daily",
+    "url": "https://www.startupdaily.net/feed/",
+    "hint": "Startups & Funding",
+    "priority": 7,
+    "trust": "journalism",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false,
+    "enabled": false
+  },
+  {
+    "name": "LatAm List",
+    "url": "https://latamlist.com/feed/",
+    "hint": "Startups & Funding",
+    "priority": 7,
+    "trust": "journalism",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "Seedcamp",
+    "url": "https://seedcamp.com/feed/",
+    "hint": "VC & Accelerators",
+    "priority": 7,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "Python Insider",
+    "url": "https://blog.python.org/feeds/posts/default",
+    "hint": "Open Source & DevTools",
+    "priority": 7,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "Rust Blog",
+    "url": "https://blog.rust-lang.org/feed.xml",
+    "hint": "Open Source & DevTools",
+    "priority": 7,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "Go Blog",
+    "url": "https://go.dev/blog/feed.atom",
+    "hint": "Open Source & DevTools",
+    "priority": 7,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "NCSC UK",
+    "url": "https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml",
+    "hint": "Cybersecurity & Cloud",
+    "priority": 7,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "NASA News",
+    "url": "https://www.nasa.gov/news-release/feed/",
+    "hint": "Frontier Tech",
+    "priority": 7,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "Bitcoin Core",
+    "url": "https://bitcoincore.org/en/rss.xml",
+    "hint": "Web3 & Digital Assets",
+    "priority": 7,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "BIS Speeches",
+    "url": "https://www.bis.org/doclist/cbspeeches.rss",
+    "hint": "Fintech & Payments",
+    "priority": 7,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "Federal Reserve",
+    "url": "https://www.federalreserve.gov/feeds/press_all.xml",
+    "hint": "Markets, IPOs & M&A",
+    "priority": 7,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "Disrupt Africa",
+    "url": "https://disruptafrica.com/feed/",
+    "hint": "Startups & Funding",
+    "priority": 7,
+    "trust": "journalism",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "SiliconANGLE",
+    "url": "https://siliconangle.com/feed/",
+    "hint": "Startups & Funding",
+    "priority": 7,
+    "trust": "journalism",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "Sifted",
+    "url": "https://sifted.eu/feed",
+    "hint": "Startups & Funding",
+    "priority": 7,
+    "trust": "journalism",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "Open Source Initiative",
+    "url": "https://opensource.org/feed",
+    "hint": "Builder Ecosystem",
+    "priority": 7,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "Open Knowledge Foundation",
+    "url": "https://blog.okfn.org/feed/",
+    "hint": "Builder Ecosystem",
+    "priority": 7,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "Node.js",
+    "url": "https://nodejs.org/en/feed/blog.xml",
+    "hint": "Open Source & DevTools",
+    "priority": 7,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "JetBrains",
+    "url": "https://blog.jetbrains.com/feed/",
+    "hint": "Open Source & DevTools",
+    "priority": 7,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false,
+    "enabled": false
+  },
+  {
+    "name": "Django",
+    "url": "https://www.djangoproject.com/rss/weblog/",
+    "hint": "Open Source & DevTools",
+    "priority": 7,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "Wikimedia Diff",
+    "url": "https://diff.wikimedia.org/feed/",
+    "hint": "Builder Ecosystem",
+    "priority": 7,
+    "trust": "journalism",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "PostgreSQL",
+    "url": "https://www.postgresql.org/news.rss",
+    "hint": "Open Source & DevTools",
+    "priority": 7,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "Google Open Source",
+    "url": "https://opensource.googleblog.com/feeds/posts/default?alt=rss",
+    "hint": "Builder Ecosystem",
+    "priority": 7,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "Zcash Foundation",
+    "url": "https://zfnd.org/feed/",
+    "hint": "Web3 & Digital Assets",
+    "priority": 7,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "Bitcoin Optech",
+    "url": "https://bitcoinops.org/feed.xml",
+    "hint": "Web3 & Digital Assets",
+    "priority": 7,
+    "trust": "journalism",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "Schneier on Security",
+    "url": "https://www.schneier.com/feed/atom/",
+    "hint": "Cybersecurity & Cloud",
+    "priority": 7,
+    "trust": "journalism",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "SpaceNews",
+    "url": "https://spacenews.com/feed/",
+    "hint": "Frontier Tech",
+    "priority": 7,
+    "trust": "journalism",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "Tezos",
+    "url": "https://spotlight.tezos.com/feed.xml",
+    "hint": "Web3 & Digital Assets",
+    "priority": 7,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "JAXA",
+    "url": "https://global.jaxa.jp/rss/press.rdf",
+    "hint": "Frontier Tech",
+    "priority": 7,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "Reserve Bank of Australia",
+    "url": "https://www.rba.gov.au/rss/rss-cb-media-releases.xml",
+    "hint": "Fintech & Payments",
+    "priority": 7,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "Berkeley AI Research",
+    "url": "https://bair.berkeley.edu/blog/feed.xml",
+    "hint": "AI & Agents",
+    "priority": 7,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "Balderton Capital",
+    "url": "https://www.balderton.com/feed/",
+    "hint": "VC & Accelerators",
+    "priority": 7,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "European Digital Rights",
+    "url": "https://edri.org/feed/",
+    "hint": "Policy & Regulation",
+    "priority": 7,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "Python Software Foundation",
+    "url": "https://pyfound.blogspot.com/feeds/posts/default",
+    "hint": "Builder Ecosystem",
+    "priority": 7,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "Access Now",
+    "url": "https://www.accessnow.org/feed/",
+    "hint": "Policy & Regulation",
+    "priority": 7,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false,
+    "enabled": false
+  },
+  {
+    "name": "Grafana",
+    "url": "https://grafana.com/blog/index.xml",
+    "hint": "Open Source & DevTools",
+    "priority": 7,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false,
+    "enabled": false
+  },
+  {
+    "name": "Elastic",
+    "url": "https://www.elastic.co/blog/feed",
+    "hint": "Open Source & DevTools",
+    "priority": 7,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false,
+    "enabled": false
+  },
+  {
+    "name": "WebKit",
+    "url": "https://webkit.org/feed/",
+    "hint": "Open Source & DevTools",
+    "priority": 7,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "Apple Machine Learning",
+    "url": "https://machinelearning.apple.com/rss.xml",
+    "hint": "AI & Agents",
+    "priority": 7,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false,
+    "enabled": false
   }
 ]
