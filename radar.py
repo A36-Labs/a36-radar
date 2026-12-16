@@ -38,7 +38,7 @@ def run():
     state = load_state()
     sources = list(registry())
     candidates = []
-    sources.sort(key=lambda s: state["health"].get(s["url"], {}).get("next", 0))
+    sources.sort(key=lambda s: (not (s.get("verified") is True and s.get("publication_approved") is True), state["health"].get(s["url"], {}).get("next", 0)))
     started = time.monotonic()
     due = (s for s in sources if state["health"].get(s["url"], {}).get("next", 0) <= time.time())
     for index, source in enumerate(due):
