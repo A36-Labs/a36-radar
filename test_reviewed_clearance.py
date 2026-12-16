@@ -54,10 +54,19 @@ class ReviewedCopyTests(unittest.TestCase):
         self.assertEqual({source["name"] for source in shortlisted}, candidates)
         self.assertEqual({(source["name"], source["url"]) for source in shortlisted
                           if source["name"] != "Rust Blog"}, set(reviewed_copy.POLICIES))
+        self.assertEqual([source["name"] for source in registry
+                          if source["verified"] or source["publication_approved"]], ["NCSC UK"])
         for source in shortlisted:
-            self.assertFalse(source["verified"])
-            self.assertFalse(source["publication_approved"])
-            self.assertNotIn("article_clearances", source)
+            if source["name"] == "NCSC UK":
+                self.assertTrue(source["verified"])
+                self.assertTrue(source["publication_approved"])
+                self.assertTrue(source["article_clearances"])
+                for key, record in source["article_clearances"].items():
+                    self.assertTrue(editorial.valid_clearance_record(record, source, key))
+            else:
+                self.assertFalse(source["verified"])
+                self.assertFalse(source["publication_approved"])
+                self.assertNotIn("article_clearances", source)
 
     def test_telegram_and_snapshot_use_reviewed_copy_and_notices(self):
         for name, url, licence, extra in [
