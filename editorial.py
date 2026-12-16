@@ -57,7 +57,7 @@ CATEGORY_RULES: dict[str, set[str]] = {
     ),
     "Frontier Tech": terms(
         "robotics|robot|humanoid|semiconductor|chipmaker|chips|gpu|quantum computing|"
-        "space tech|spacetech|satellite|rocket|biotech|synthetic biology|healthtech|"
+        "space tech|spacetech|spacecraft|space mission|earth flyby|imaged earth|satellite|rocket|biotech|synthetic biology|healthtech|"
         "climate tech|climatetech|cleantech|deep tech|deeptech|defense tech|"
         "autonomous vehicle|electric vehicle|battery technology|fusion energy"
     ),
@@ -100,7 +100,7 @@ HIGH_SIGNAL_KEYWORDS = terms(
     "series a|series b|series c|series d|valuation|acquisition|merger|ipo|ipo filing|"
     "public listing|bankruptcy|new fund|fund close|foundation model|reasoning model|"
     "open source|open-source|zero-day|data breach|ransomware|antitrust|regulatory approval|"
-    "stablecoin|tokenization|mainnet|developer platform|breakthrough|strategic partnership|post-quantum cryptography"
+    "stablecoin|tokenization|mainnet|developer platform|breakthrough|strategic partnership|post-quantum cryptography|earth flyby|imaged earth"
 )
 
 URGENT_KEYWORDS = terms(

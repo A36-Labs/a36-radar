@@ -354,8 +354,28 @@
     "priority": 7,
     "trust": "primary",
     "minutes": 30,
-    "publication_approved": false,
-    "verified": false
+    "publication_approved": true,
+    "verified": true,
+    "article_clearances": {
+      "dbc65b2d8c17f6d314b5d9a3d7f5c29cd85af3d079fc1f23957e15b0c520b8cf": {
+        "type": "reviewed-copy",
+        "story_id": "dbc65b2d8c17f6d314b5d9a3d7f5c29cd85af3d079fc1f23957e15b0c520b8cf",
+        "digest": "7ce6a0f5d110adca2c6908cf295c80ca50d0e390c5140821d6fdb5c96fdfbee2",
+        "rights": "nasa-original-factual-news",
+        "canonical_url": "https://www.nasa.gov/image-article/osiris-apex-sees-earth-from-a-distance",
+        "reviewed": true,
+        "reviewed_at": 1797455911,
+        "expires_at": 1797489901,
+        "licence_url": null,
+        "author": "HQ Web Team",
+        "publisher": "NASA",
+        "original_headline": "NASA spacecraft views Earth during flyby",
+        "original_summary": "OSIRIS-APEX captured Earth from about 2,100 miles during its September 2025 flyby, supporting distant exoplanet habitability simulations.",
+        "change_notice": "Original A36 summary",
+        "image_url": "https://www.nasa.gov/wp-content/uploads/2026/12/stowcam-ega-image-index1842.png?w=1200",
+        "image_credit": "NASA/University of Arizona/Lockheed Martin"
+      }
+    }
   },
   {
     "name": "Bitcoin Core",

@@ -55,10 +55,10 @@ class ReviewedCopyTests(unittest.TestCase):
         self.assertEqual({source["name"] for source in shortlisted}, candidates)
         self.assertEqual({(source["name"], source["url"]) for source in shortlisted
                           if source["name"] != "Rust Blog"}, set(reviewed_copy.POLICIES))
-        self.assertEqual([source["name"] for source in registry
-                          if source["verified"] or source["publication_approved"]], ["NCSC UK"])
+        self.assertEqual(sorted(source["name"] for source in registry
+                          if source["verified"] or source["publication_approved"]), ["NASA News", "NCSC UK"])
         for source in shortlisted:
-            if source["name"] == "NCSC UK":
+            if source["name"] in {"NCSC UK", "NASA News"}:
                 self.assertTrue(source["verified"])
                 self.assertTrue(source["publication_approved"])
                 self.assertTrue(source["article_clearances"])
