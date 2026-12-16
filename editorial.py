@@ -24,64 +24,64 @@ CATEGORY_RULES: dict[str, set[str]] = {
         "ai|artificial intelligence|generative ai|genai|ai agent|ai agents|agentic ai|"
         "foundation model|large language model|llm|multimodal model|reasoning model|"
         "machine learning|openai|anthropic|gemini|deepmind|mistral|hugging face|"
-        "computer vision|inference|model training|ai safety"
+        "computer vision|inference|model training|ai safety|agent framework|model context protocol|mcp|retrieval-augmented generation|rag|embeddings|diffusion model|voice ai|ai chip|ai infrastructure|open-weight model"
     ),
     "Startups & Funding": terms(
         "startup|startups|seed round|pre-seed|series a|series b|series c|series d|"
         "funding round|fundraise|fundraising|raises|raised|valuation|venture-backed|"
-        "unicorn|bootstrapped|scaleup|scale-up"
+        "unicorn|bootstrapped|scaleup|scale-up|angel round|bridge round|venture debt|growth round|secondary sale|founder-led|startup acquisition"
     ),
     "VC & Accelerators": terms(
         "venture capital|vc firm|venture fund|new fund|fund close|investment fund|"
         "accelerator|incubator|demo day|startup batch|cohort|startup school|"
         "y combinator|a16z|andreessen horowitz|sequoia|accel|techstars|antler|"
-        "500 global|founders fund|general catalyst|lightspeed|index ventures"
+        "500 global|founders fund|general catalyst|lightspeed|index ventures|private equity|growth equity|family office|sovereign wealth fund|pension fund|limited partner|fund of funds"
     ),
     "Open Source & DevTools": terms(
         "open source|open-source|github|gitlab|developer tools|devtools|developer platform|"
         "software development kit|sdk|api platform|database|programming language|"
         "framework|compiler|code editor|ide|observability|devops|developer experience|"
-        "package manager|container platform|kubernetes"
+        "package manager|container platform|kubernetes|python|rust|golang|javascript|typescript|java|kotlin|swift|php|ruby|linux|docker|terraform|postgresql|redis|kafka|webassembly|compiler|runtime|version control"
     ),
     "Web3 & Digital Assets": terms(
         "bitcoin|ethereum|crypto|cryptocurrency|blockchain|web3|stablecoin|tokenization|"
         "defi|layer 2|layer-2|mainnet|protocol|wallet|digital assets|crypto exchange|"
         "staking|rollup|real-world assets|rwa|onchain|on-chain|solana|zk proof|"
-        "zero-knowledge|smart contract"
+        "zero-knowledge|smart contract|crypto etf|bitcoin etf|ethereum etf|custody|cbdc|central bank digital currency|dao|nft|layer 1|layer-1|miner|mining|proof of stake|proof of work"
     ),
     "Cybersecurity & Cloud": terms(
         "cybersecurity|cyber security|ransomware|malware|data breach|security breach|"
         "zero-day|vulnerability|exploit|phishing|cloud security|identity security|"
         "threat intelligence|ddos|supply chain attack|passwordless|cloud infrastructure|"
-        "data center|edge computing|post-quantum cryptography|pqc migration|cryptographic agility"
+        "data center|edge computing|post-quantum cryptography|pqc migration|cryptographic agility|cve|critical vulnerability|actively exploited|botnet|infostealer|compromised|hack|hacked|zero trust|passkey|patch tuesday|cloud outage"
     ),
     "Frontier Tech": terms(
         "robotics|robot|humanoid|semiconductor|chipmaker|chips|gpu|quantum computing|"
         "space tech|spacetech|spacecraft|space mission|earth flyby|imaged earth|satellite|rocket|biotech|synthetic biology|healthtech|"
         "climate tech|climatetech|cleantech|deep tech|deeptech|defense tech|"
-        "autonomous vehicle|electric vehicle|battery technology|fusion energy"
+        "autonomous vehicle|electric vehicle|battery technology|fusion energy|quantum error correction|qubit|photonics|nuclear energy|small modular reactor|hydrogen|carbon capture|longevity|gene therapy|drone|lidar|advanced materials|superconductor|neuromorphic|brain-computer interface|semiconductor fabrication"
     ),
     "Fintech & Payments": terms(
         "fintech|payments|payment network|neobank|digital bank|banking platform|"
         "cross-border payments|remittance|embedded finance|buy now pay later|bnpl|"
-        "insurtech|wealthtech|open banking|financial infrastructure"
+        "insurtech|wealthtech|open banking|financial infrastructure|real-time payments|upi|card network|digital lending|credit infrastructure|treasury|accounting software|payroll|trade finance|insurance platform"
     ),
     "Markets, IPOs & M&A": terms(
         "ipo|initial public offering|ipo filing|files for ipo|public listing|market debut|"
         "acquisition|acquires|acquired|merger|merges|takeover|buyout|bankruptcy|"
         "earnings|revenue|guidance|public markets|shares|stock exchange|spin-off|spinoff|"
-        "invests|investment|interest rates|central bank|strategic investment"
+        "invests|investment|interest rates|central bank|strategic investment|etf|index fund|mutual fund|bond market|treasury yield|inflation|gdp|unemployment|rate cut|rate hike|stock market|nasdaq|s&p 500|sensex|nifty|dividend|share buyback|hedge fund|asset manager|private markets"
     ),
     "Policy & Regulation": terms(
         "regulation|regulator|policy|law|legislation|enforcement|approval|approved|"
         "antitrust|competition authority|compliance|sec|ftc|eu commission|"
-        "data protection|privacy law|executive order|licensing regime|sanctions"
+        "data protection|privacy law|executive order|licensing regime|sanctions|ai act|digital markets|export controls|tariffs|court ruling|tax policy|trade policy|geopolitics|election policy|industrial policy"
     ),
     "Builder Ecosystem": terms(
         "hackathon|developer residency|builder residency|developer event|developer grant|"
         "grants program|builder program|developer program|"
         "fellowship|community program|open source grant|ecosystem fund|developer conference|"
-        "startup competition|founder program|campus program|developer community"
+        "startup competition|founder program|campus program|developer community|bounty program|open-source maintainer|developer relations|meetup|builder house|residency program|grant program|community fund"
     ),
 }
 
@@ -100,7 +100,7 @@ HIGH_SIGNAL_KEYWORDS = terms(
     "series a|series b|series c|series d|valuation|acquisition|merger|ipo|ipo filing|"
     "public listing|bankruptcy|new fund|fund close|foundation model|reasoning model|"
     "open source|open-source|zero-day|data breach|ransomware|antitrust|regulatory approval|"
-    "stablecoin|tokenization|mainnet|developer platform|breakthrough|strategic partnership|post-quantum cryptography|earth flyby|imaged earth"
+    "stablecoin|tokenization|mainnet|developer platform|breakthrough|strategic partnership|post-quantum cryptography|earth flyby|imaged earth|etf approval|rate cut|rate hike|quantum error correction|actively exploited|critical vulnerability|new fund|fund close|open-weight model"
 )
 
 URGENT_KEYWORDS = terms(

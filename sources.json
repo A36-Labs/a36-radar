@@ -681,5 +681,295 @@
     "publication_approved": false,
     "verified": false,
     "enabled": false
+  },
+  {
+    "name": "Bank of England",
+    "url": "https://www.bankofengland.co.uk/rss/news",
+    "hint": "Markets, IPOs & M&A",
+    "priority": 9,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "ESMA",
+    "url": "https://www.esma.europa.eu/rss.xml",
+    "hint": "Policy & Regulation",
+    "priority": 8,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "FCA",
+    "url": "https://www.fca.org.uk/news/rss.xml",
+    "hint": "Fintech & Payments",
+    "priority": 8,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "BLS",
+    "url": "https://www.bls.gov/feed/bls_latest.rss",
+    "hint": "Markets, IPOs & M&A",
+    "priority": 8,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "Google DeepMind",
+    "url": "https://deepmind.google/blog/rss.xml",
+    "hint": "AI & Agents",
+    "priority": 9,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "Google AI",
+    "url": "https://blog.google/innovation-and-ai/technology/ai/rss/",
+    "hint": "AI & Agents",
+    "priority": 8,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "Microsoft Research",
+    "url": "https://www.microsoft.com/en-us/research/feed/",
+    "hint": "AI & Agents",
+    "priority": 8,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "NVIDIA",
+    "url": "https://blogs.nvidia.com/feed/",
+    "hint": "Frontier Tech",
+    "priority": 8,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "Meta Engineering",
+    "url": "https://engineering.fb.com/feed/",
+    "hint": "Open Source & DevTools",
+    "priority": 8,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "Kubernetes",
+    "url": "https://kubernetes.io/feed.xml",
+    "hint": "Open Source & DevTools",
+    "priority": 9,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "CNCF",
+    "url": "https://www.cncf.io/blog/feed/",
+    "hint": "Open Source & DevTools",
+    "priority": 8,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "Docker",
+    "url": "https://www.docker.com/feed/",
+    "hint": "Open Source & DevTools",
+    "priority": 8,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "GitLab",
+    "url": "https://about.gitlab.com/atom.xml",
+    "hint": "Open Source & DevTools",
+    "priority": 8,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "Mozilla Hacks",
+    "url": "https://hacks.mozilla.org/feed/",
+    "hint": "Open Source & DevTools",
+    "priority": 7,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "TypeScript",
+    "url": "https://devblogs.microsoft.com/typescript/feed/",
+    "hint": "Open Source & DevTools",
+    "priority": 8,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "Java",
+    "url": "https://inside.java/feed.xml",
+    "hint": "Open Source & DevTools",
+    "priority": 8,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "PHP",
+    "url": "https://www.php.net/feed.atom",
+    "hint": "Open Source & DevTools",
+    "priority": 7,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "Ruby",
+    "url": "https://www.ruby-lang.org/en/feeds/news.rss",
+    "hint": "Open Source & DevTools",
+    "priority": 7,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "ESA",
+    "url": "https://www.esa.int/rss/latest-news-homepage.rss",
+    "hint": "Frontier Tech",
+    "priority": 8,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "NIST",
+    "url": "https://www.nist.gov/news-events/news/rss.xml",
+    "hint": "Frontier Tech",
+    "priority": 8,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "NSF",
+    "url": "https://www.nsf.gov/rss/rss_www_news.xml",
+    "hint": "Frontier Tech",
+    "priority": 7,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "Krebs on Security",
+    "url": "https://krebsonsecurity.com/feed/",
+    "hint": "Cybersecurity & Cloud",
+    "priority": 8,
+    "trust": "journalism",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "Microsoft Security",
+    "url": "https://www.microsoft.com/en-us/security/blog/feed/",
+    "hint": "Cybersecurity & Cloud",
+    "priority": 8,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "Antler",
+    "url": "https://www.antler.co/blog/rss.xml",
+    "hint": "VC & Accelerators",
+    "priority": 7,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "FTC",
+    "url": "https://www.ftc.gov/feeds/press-release.xml",
+    "hint": "Policy & Regulation",
+    "priority": 8,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "Creative Commons",
+    "url": "https://creativecommons.org/feed/",
+    "hint": "Builder Ecosystem",
+    "priority": 7,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "EFF",
+    "url": "https://www.eff.org/rss/updates.xml",
+    "hint": "Policy & Regulation",
+    "priority": 7,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "Internet Archive",
+    "url": "https://blog.archive.org/feed/",
+    "hint": "Builder Ecosystem",
+    "priority": 7,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
+  },
+  {
+    "name": "Mozilla",
+    "url": "https://blog.mozilla.org/feed/",
+    "hint": "Builder Ecosystem",
+    "priority": 7,
+    "trust": "primary",
+    "minutes": 30,
+    "publication_approved": false,
+    "verified": false
   }
 ]

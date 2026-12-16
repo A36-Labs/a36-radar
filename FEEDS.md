@@ -132,3 +132,8 @@ Each row links to publisher terms, an official licensing statement or the best a
 | [Wikimedia Diff](https://diff.wikimedia.org/feed/) | 2026-12-16 11:26 | 2026-12-16 11:00 | 10 | 3 |
 | [Y Combinator](https://www.ycombinator.com/blog/rss) | 2026-12-16 11:25 | 2026-12-08 16:36 | 15 | 0 |
 | [Zcash Foundation](https://zfnd.org/feed/) | 2026-12-16 11:26 | 2026-12-15 13:22 | 20 | 0 |
+
+
+## Expansion sample on 2026-12-17
+
+Twenty-nine additional free official or primary feeds returned HTTP 200 in a supervised check and were added discovery-only (`verified=false`, `publication_approved=false`): Bank of England, ESMA, FCA, BLS, Google DeepMind, Google AI, Microsoft Research, NVIDIA, Meta Engineering, Kubernetes, CNCF, Docker, GitLab, Mozilla Hacks, TypeScript, Java, PHP, Ruby, ESA, NIST, NSF, Krebs on Security, Microsoft Security, Antler, FTC, Creative Commons, EFF, Internet Archive and Mozilla. Rights and article clearance remain unreviewed; no new source is approved for publication.
