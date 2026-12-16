@@ -1,7 +1,8 @@
 {
-  "last_post_at": 1797372458.7719867,
-  "last_urgent_at": 1797018791.014217,
+  "last_post_at": 1797414804.895449,
+  "last_urgent_at": 1797414804.895449,
   "recent_categories": [
+    "Markets, IPOs & M&A",
     "AI & Agents",
     "Policy & Regulation",
     "Fintech & Payments",
@@ -18,10 +19,10 @@
     "Startups & Funding",
     "Cybersecurity & Cloud",
     "AI & Agents",
-    "Startups & Funding",
-    "Fintech & Payments"
+    "Startups & Funding"
   ],
   "recent_sources": [
+    "Insurance Business",
     "MLQ.ai",
     "SEC Press Releases",
     "Africa Business Communities",
@@ -38,10 +39,10 @@
     "Crypto Briefing",
     "Cybernews",
     "Howl.Link",
-    "Instagram",
-    "Crowdfund Insider"
+    "Instagram"
   ],
   "recent_titles": [
+    "Guidewire completes US$1.7bn hyperexponential acquisition",
     "Aurascape raises $55M to police what employees and AI agents do with AI",
     "SEC Approves 2027 PCAOB Budget and Accounting Support Fee",
     "[South Africa] Capitec and Mama Money remittance partnership cuts cross-border fees to 5.42%",
@@ -160,8 +161,7 @@
     "Shield AI To Hit $28.8 Billion Value With $5.3 Billion Radar Acquisition",
     "VC firm Sequoia Capital raises $10 billion in new funds; aims for faster startup investment decisions",
     "Revolut Confirms US$115 Billion Valuation Amid Global Banking Expansion",
-    "Tokenization and stablecoins may weather Democrats' sweep as broader crypto rules face uncertainty",
-    "Revolut’s Valuation Hits $115 Billion With New Funding"
+    "Tokenization and stablecoins may weather Democrats' sweep as broader crypto rules face uncertainty"
   ],
   "seen": {
     "007d97abd2bde63c34ae55388dae942cbcc94b874a1a78d00709888a473b154e": 1797128117.3473864,
@@ -214,7 +214,6 @@
     "47cff51dbeacf154db47b2078e0e2c9594922149e49cdb108fa41eaf440829ec": 1794729379.9367487,
     "4800f0a769adc19efa4664297fbda72e45ccc304d42ae10c8affdfe066ec9090": 1795220503.971402,
     "495b585a752db231d0d8c970e95efdea7c15dd2a6399fb31ca902950276f5bb9": 1794148181.5241337,
-    "4b2adfa4da5cd2d23de9ffa890c08a18f7cad97e45667a42a89d211aea4a55b8": 1793496352.190372,
     "4c6281725ed0ba0cda7673e8ec345ecb2e301bddf0ca739a67914dc25a776d6d": 1795839600.7400699,
     "4d2976d1f24b89a9f65d46dc6a0d3cd9d1cca5734b02b47297d4bb0ca3d565ec": 1795639364.0805013,
     "50de2e5d7b9a6d24b6edcb9948c7a8a8c2c6aa03c57818140931fbfd4eb85feb": 1795473884.0890334,
@@ -228,7 +227,6 @@
     "691b59ebe9fad5bf2bb4068f7d9b2f98c8e2b565b13f11da0bf9abda25c11cc5": 1797178405.5704749,
     "692b39412797ce134cb031ee6ef2650c024aadefe17fdccc5ac4407163fb7fe8": 1794903946.75314,
     "6b6da74156a9c05c7dcae21ad727ee55dd52d28c70a61758ba54107df2653ae3": 1793998203.886525,
-    "6dd83e65fbe0605bd397599123e18b642cb539e3ea1ad97549e69868c1d42892": 1793520287.555888,
     "6f98170faf57c005b0a9db199ba723581711d2e144314988781d5580aa751820": 1793650646.8856652,
     "74b3ccc8fe72670460e32b358cf291ae478b325ebf64a197e90a621279b95327": 1796426970.3917687,
     "779ac66419d089d60b2614fc36cf9bd7c320a9118c37a8a0c2c6fee410271a55": 1795753170.4975512,
@@ -240,6 +238,7 @@
     "7fcbcff578cbfc24cdc340fcae7c8b10149861aadf6b0e4bd782be67146ecf23": 1795335123.57533,
     "83a372cc8f457310fbd9deea270c8bc1c589112cbd08b0e0701ac4994da11f13": 1796000050.280047,
     "866f2bb8bb02ab9ec4bcd8a31edf913b224c6594696c07547571d1599dae6dd6": 1795947174.1873317,
+    "86c61adeaec448210e3d119012c01269b64cac52025a89a319e6958e5b727778": 1797414804.895449,
     "893481eb4bc490b54b7567f30f696f2ace3bd4214c8abaa33974b08adc55ed57": 1793613282.336286,
     "897131f409d7d56e0a5e84bbdc24dca2ddc39ce89dad28758a7c03daa29ec45c": 1793672842.0827549,
     "899ff0e1471511de193c539da0200b08fd6cec402a987ef531b1f5eea6ccc667": 1793905434.536143,
@@ -263,7 +262,6 @@
     "ac7f4e88525ef989d4b6b08df9e8b43eb141586ef18d75005c5a33c3c20394a2": 1794393917.488697,
     "ae8e4c8854f876a88bf412ebfb90b7a8532fa7e8b1697399a986ab05f195a084": 1795295188.1442556,
     "aeb5ae71b6a7bad231cd64b82e3e65ea9cf4bb89fc53eaec943b0063081fd737": 1795977940.9698536,
-    "b16cd5b31916a112ee6601994dc2c041e53af167e4ea2b4ac8b08b338b4542cf": 1793485528.2249863,
     "b24b586029c91811cf31f24d0a58ae0839854414cb82fe0de0aa54b6276c9ae9": 1793760052.3757792,
     "b4fe62c9fd2e78f01c41a63d3dbde8784130cdae0a64efa150df71c03b5af68e": 1796507466.1213555,
     "ba7c3e4d7ab3a3ca21ef7934f3c4ee38624158b26d9206771752d4ca901751b2": 1793745286.304965,
