@@ -4,9 +4,9 @@ Thanks for helping improve A36 Radar. Fork the repository, create a focused bran
 
 ## Ground rules
 
-- Never commit secrets: no Telegram tokens, API keys, chat IDs, `.env`, `.dev.vars`, credential files or private keys. Variable names belong in `.env.example`; values belong in your own secret store.
+- Never commit secrets: no Telegram tokens, Discord webhook URLs, API keys, chat IDs, `.env`, `.dev.vars`, credential files or private keys. Variable names belong in `.env.example`; values belong in your own secret store.
 - Keep publication fail-closed. A story may publish only when its source is verified and publication-approved **and** the individual article has current clearance. Do not weaken clearance, expiry, receipt or duplicate-suppression checks to make a test pass.
-- Do not enable live Telegram, Gemini, scheduling or paid services in a pull request.
+- Do not enable live Telegram, Discord, Gemini, scheduling or paid services in a pull request.
 - Preserve `seen_articles.json` history. Never reset, truncate or regenerate it to resolve a conflict.
 - Keep changes small and explain the editorial or safety effect in the pull request.
 

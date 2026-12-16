@@ -51,6 +51,8 @@ jobs:
           TELEGRAM_COMMUNITY_ENABLED: ${{ vars.TELEGRAM_COMMUNITY_ENABLED }}
           TELEGRAM_CHANNEL_ENABLED: ${{ vars.TELEGRAM_CHANNEL_ENABLED }}
           TELEGRAM_TOPIC_ID: ${{ vars.TELEGRAM_TOPIC_ID }}
+          DISCORD_ENABLED: ${{ vars.DISCORD_ENABLED || 'false' }}
+          DISCORD_WEBHOOK_URL: ${{ vars.RADAR_LIVE == 'true' && !inputs.dry_run && vars.DISCORD_ENABLED == 'true' && secrets.DISCORD_WEBHOOK_URL || '' }}
           RSS_USER_AGENT: ${{ vars.RSS_USER_AGENT }}
           MAX_POSTS_PER_RUN: ${{ vars.MAX_POSTS_PER_RUN }}
           MAX_FEEDS_PER_RUN: ${{ vars.MAX_FEEDS_PER_RUN }}

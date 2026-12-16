@@ -28,7 +28,7 @@
 
 **A36 Radar** is an open-source news automation system built by [A36 Labs](https://a36labs.com).
 
-Radar ranks recent public RSS and Atom entries and prepares concise Telegram updates. It also includes an authenticated shared-news pipeline (`news-worker/` and `news-reader/`) so A36 Milo can read approved stories without duplicating Radar's editorial rules.
+Radar ranks recent public RSS and Atom entries and prepares concise updates for Telegram and optionally Discord. It also includes an authenticated shared-news pipeline (`news-worker/` and `news-reader/`) so A36 Milo can read approved stories without duplicating Radar's editorial rules.
 
 **Current status:** publication is fail-closed. No feed is approved for publication yet, so a live run must send nothing until an authorised reviewer clears a source and an individual article. Scheduling remains disabled.
 
@@ -36,7 +36,7 @@ No AI API is required. The core Radar job can run through GitHub Actions; the sh
 
 ## Quick start for developers
 
-Fork the repository, then run the offline checks. They need no Telegram token, API key or other secret:
+Fork the repository, then run the offline checks. They need no Telegram token, Discord webhook URL or other secret:
 
 ```sh
 git clone https://github.com/<your-account>/a36-radar.git
@@ -56,7 +56,7 @@ node --test news-worker/test/ingest.test.mjs
 node --test news-reader/*.test.mjs
 ```
 
-Never commit a real `.env`, `.dev.vars`, Telegram token, API key, chat ID or other credential. Copy variable names from `.env.example` into your own secret store and keep live switches off while developing. See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+Never commit a real `.env`, `.dev.vars`, Telegram token, Discord webhook URL, API key, chat ID or other credential. Copy variable names from `.env.example` into your own secret store and keep live switches off while developing. See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
 
 
 ## Coverage
@@ -84,27 +84,31 @@ bash -n .github/save-state.sh
 git diff --check
 ```
 
-**Running radar.py is an online operation.** Local runs default to dry mode. Dry runs query eligible publishers, simulate both routes and print counts only. They never write state or call Telegram or Gemini.
+**Running radar.py is an online operation.** Local runs default to dry mode. Dry runs query eligible publishers, simulate enabled destinations and print counts only. They never write state or call Telegram, Discord or Gemini.
 
 ## Configuration
 
-Export variables explicitly. The application does not load .env. See [.env.example](.env.example). In Actions, use repository Secrets for the three Telegram values below. Leave Gemini disconnected. Use repository variables for other settings.
+Export variables explicitly. The application does not load .env. See [.env.example](.env.example). In Actions, use repository Secrets for Telegram credentials and the Discord webhook URL. Leave Gemini disconnected. Use repository variables for other settings.
 
 | Setting | Meaning |
 | --- | --- |
-| TELEGRAM_BOT_TOKEN | Secret required for live operation |
+| TELEGRAM_BOT_TOKEN | Secret required when any Telegram destination is enabled on a live run |
 | TELEGRAM_COMMUNITY_CHAT_ID | Secret numeric supergroup ID for [A36Global](https://t.me/A36Global) |
 | TELEGRAM_CHANNEL_CHAT_ID | Secret numeric channel ID for [A36Labs](https://t.me/A36Labs) |
-| TELEGRAM_COMMUNITY_ENABLED, TELEGRAM_CHANNEL_ENABLED | Independent boolean switches, both default false. Live operation needs at least one enabled, with distinct valid IDs when both enabled |
+| TELEGRAM_COMMUNITY_ENABLED, TELEGRAM_CHANNEL_ENABLED | Independent boolean switches, both default false. Use distinct valid chat IDs when both Telegram destinations are enabled |
 | TELEGRAM_TOPIC_ID | Community Radar topic, default 2973. Channel messages omit the thread field |
-| MAX_POSTS_PER_RUN | 1–10 distinct stories, default 3. Each can go to both destinations |
+| DISCORD_ENABLED | Independent boolean switch, default false. In Actions use the repository variable of the same name |
+| DISCORD_WEBHOOK_URL | Secret Discord channel webhook URL, required only for enabled live Discord delivery |
+| MAX_POSTS_PER_RUN | 1–10 distinct stories, default 3. Each can go to up to three enabled destinations |
 | MAX_FEEDS_PER_RUN | 1-20 due feeds, default 12. CHANNEL_THRESHOLD is retired |
 | RSS_USER_AGENT | Optional public ASCII identification starting with A36Radar |
 | RADAR_LIVE | Actions only. Manual dispatch defaults to dry. The schedule is commented out and also requires RADAR_SCHEDULE_ENABLED and RADAR_LIVE |
 | DRY_RUN | Local default true. Actions computes it from the live gate and dispatch input |
 | GEMINI_ENABLED, GEMINI_MODEL, GEMINI_API_KEY, GEMINI_BUDGET | Disabled. Actions forces zero budget and supplies no key. Keep local settings disabled |
 
-Review bot permissions and numeric IDs independently before activation. Old TELEGRAM_CHAT_ID, discussion settings, unpinning and FORCE_POST are retired. There is no automatic mapping from the old chat ID. Sends are silent with link previews disabled.
+Review bot permissions and numeric IDs independently before activation. Old TELEGRAM_CHAT_ID, discussion settings, unpinning and FORCE_POST are retired. There is no automatic mapping from the old chat ID. Telegram sends are silent with link previews disabled.
+
+For Discord, create or select the intended server channel and create an incoming webhook under that channel's Integrations settings. Save the canonical `https://discord.com/api/webhooks/<id>/<token>` URL as the `DISCORD_WEBHOOK_URL` repository Secret or provision it through your local secret store. Never share the URL, including in a ticket, screenshot or log. Keep `DISCORD_ENABLED` and the Actions live gate `RADAR_LIVE` off until explicitly authorized. An enabled Discord webhook can run without Telegram configuration. Live runs require at least one enabled destination.
 
 ## Discovery and editorial decisions
 
@@ -127,7 +131,7 @@ Google News searches were removed to avoid overlapping indirect links. Ars Techn
 | Residency starts | 7 days | 90 days |
 | Application deadline | 2 days | 30 days |
 
-- Rank by priority, category signals, primary provenance, major events, freshness and recent source/category rotation. The community topic and channel use the same ranked selection and editorial floor of 34. Route switches, cooldowns, delivery holds and receipts remain independent. A backlog can expire before delivery.
+- Rank by priority, category signals, primary provenance, major events, freshness and recent source/category rotation. The Telegram routes and Discord use the same ranked selection and editorial floor of 34. Route switches, cooldowns, delivery holds and receipts remain independent. A backlog can expire before delivery.
 - Compare historical hashes, normalized URLs, similar headlines and explicit company/round details. An approved duplicate can replace unapproved editorial material before any delivery activity. The story keeps its ID, discovery time, aliases and prior attribution in `previous_sources`. Any delivery status or receipt locks the source. Keep distinct stages separate. Link differing amounts as related coverage without asserting a correction. Compare nominal amounts with decimal scaling within a currency, without exchange rates. Only explicit update language produces an update label. Financing context is required for lead investors. Conservative exclusions for charity, debt, revenue and contracts can miss mixed-purpose stories. These are heuristics. Similar events can merge, paraphrases can escape matching and changed publication dates can disguise old material. Only explicit facts are extracted. A bare dollar sign leaves the currency code unknown. Large rounds use nominal amounts without exchange-rate conversion.
 - Multiple outlets can syndicate the same report. Automated verification labels are single-source or multiple reports with independence unknown. Only a separate human review can establish independent confirmation. Source trust never certifies a claim.
 - Gemini stays disabled. Radar renders only material cleared by an individual article review.
@@ -138,7 +142,7 @@ The current Federal Reserve rate-decision path renders a fixed template from ver
 
 A reviewed-copy record binds the canonical story ID, exact feed-content digest and canonical URL to a current review with a bounded expiry. It also requires separately written headline and summary, author, publisher, approved rights, a licence link where required, and a plain-text description of changes. Radar formats the notice and required link itself. Feed prose, investor data, related material and logos stay outside the rendered copy. Each destination rechecks the current registry and exact prepared copy immediately before sending.
 
-Text-only is the default. A reviewed-copy record can include both `image_url` and `image_credit` when the reviewer has separately cleared the exact image and its credit. Use a remote HTTPS image on the publisher's domain without fragments or credential query parameters. Telegram fetches the image from its URL. Radar adds the credit to the caption and skips the item if the full caption exceeds 1024 characters. Shared news remains text-only.
+Text-only is the default. A reviewed-copy record can include both `image_url` and `image_credit` when the reviewer has separately cleared the exact image and its credit. Use a remote HTTPS image on the publisher's domain without fragments or credential query parameters. The destination fetches the remote image from its URL. Telegram requires a full caption within 1,024 characters. Discord includes the credit in the message and uses a remote image embed, with a 2,000-character text limit. An over-limit message is skipped for that destination. Shared news remains text-only.
 
 Apply migration `0004_review_expiry.sql` after the existing shared-store migrations before using the updated writer and reader. It preserves the existing row format and legacy 14-hour ceiling and allows reviewed copy to expire earlier. A consumer must preserve the canonical link, attribution, licence and change notice and respect the earlier expiry before it can receive approved material.
 
@@ -148,11 +152,11 @@ Use one authoritative checkout and writer. Linux file locking covers concurrent 
 
 The first non-dry save upgrades legacy seen lists or maps in memory to schema 2. Legacy keys remain protected. A same-directory temporary file is flushed and atomically replaced. Missing or unreadable state stops the run. Restore a reviewed last good copy and reconcile any subsequent deliveries before resuming. Do not initialize empty history.
 
-Schema 2 remains compatible with version 1 stories and their existing string-valued delivery maps. A new optional `receipts` map records each successful destination's positive Telegram `message_id` and local acknowledgement time `sent_at` in UTC epoch seconds. Historical sent statuses without receipts remain final. No historical receipts are inferred. Malformed success responses are held as ambiguous.
+Schema 2 remains compatible with version 1 stories and their existing string-valued delivery maps. The optional `receipts` map records each successful destination's `message_id` and local acknowledgement time `sent_at` in UTC epoch seconds. Discord receipts also record the returned `channel_id`. Historical sent statuses without receipts remain final. No historical receipts are inferred. Malformed success responses are held as ambiguous.
 
-Each story has a separate delivery map. Missing or pending entries can be selected while fresh. Actions pushes reserved entries before sending, then checkpoints local results after each attempt and pushes final state even on partial failure. Only changed state is committed. A push conflict stops the job without automatic conflict resolution. A successful destination stays sent. A successful receipt must match the requested chat and topic. A confirmed 429 with a matching error code and valid retry interval pauses both routes and leaves unsent work pending. Matching 400, 401, 403 and 404 rejections become failed. Inconsistent or incomplete evidence stays ambiguous. Timeouts, uncertain responses and interrupted reservations remain held.
+Each story has a separate delivery map. Missing or pending entries can be selected while fresh. Actions pushes reserved entries before sending, then checkpoints local results after each attempt and pushes final state even on partial failure. Only changed state is committed. A push conflict stops the job without automatic conflict resolution. A successful destination stays sent. Telegram receipts must match the requested chat and topic. Discord requests a response with `wait=true` and requires valid message and channel IDs tied to the configured webhook ID. A confirmed 429 with a valid retry interval pauses the affected provider's routes and leaves unsent work pending. Matching 400, 401, 403 and 404 rejections become failed. Inconsistent or incomplete evidence stays ambiguous. Timeouts, uncertain responses and interrupted reservations remain held.
 
-**Manual recovery** requires checking the destination history for the story link and time before editing a held status. Mark confirmed posts sent. Only restore pending when non-delivery is established and the underlying problem is fixed. Inspect failed pushes and held rows promptly. Exactly-once delivery cannot be guaranteed across Git and Telegram. Holds favor missed messages over duplicates.
+**Manual recovery** requires checking the destination history for the story link and time before editing a held status. Mark confirmed posts sent. Only restore pending when non-delivery is established and the underlying problem is fixed. Inspect failed pushes and held rows promptly. Exactly-once delivery cannot be guaranteed across Git and external destinations. Holds favor missed messages over duplicates.
 
 ### Duplicate ownership and legacy financing rounds
 
@@ -192,11 +196,11 @@ Supply UTC epoch seconds for `now`. Export version 2 returns active discoveries 
 
 ## Scheduling and costs
 
-The workflow targets Python 3.12. Checkout and Python setup use fixed commit references pending online validation. Syntax checks and the offline suite run before the Radar step. Workflow permissions default to read. The publishing job requests contents write for the two state checkpoints. Dry runs disable persisted checkout credentials and withhold Telegram and Gemini secrets. The job timeout is 12 minutes with a 10-minute Radar step limit to leave time for the final checkpoint. A runner loss can still leave reservations requiring reconciliation.
+The workflow targets Python 3.12. Checkout and Python setup use fixed commit references pending online validation. Syntax checks and the offline suite run before the Radar step. Workflow permissions default to read. The publishing job requests contents write for the two state checkpoints. Dry runs disable persisted checkout credentials and withhold delivery credentials. The job timeout is 12 minutes with a 10-minute Radar step limit to leave time for the final checkpoint. A runner loss can still leave reservations requiring reconciliation.
 
 Scheduling remains disabled. After separate authorization, the commented UTC expression `2-57/5 * * * *` offers up to 288 starts per day. [GitHub schedule syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax) allows five minutes. Queue delays and concurrency can reduce frequency. The job requires public visibility and the default branch. Use only [standard public repository runners](https://docs.github.com/en/actions/concepts/billing-and-usage). No paid services or model requests are required.
 
-The oldest due feeds go first. With default settings a cold batch allows up to 12 robots requests and 12 feed requests, up to 18 MB of feed bodies, and 420 entries before filtering. Discovery stops starting feeds after three minutes. Live health updates would rotate sources between runs. Stateless dry runs may repeat the same batch. The default three-story batch would allow at most six Telegram calls.
+The oldest due feeds go first. With default settings a cold batch allows up to 12 robots requests and 12 feed requests, up to 18 MB of feed bodies, and 420 entries before filtering. Discovery stops starting feeds after three minutes. Live health updates would rotate sources between runs. Stateless dry runs may repeat the same batch. The default three-story batch would allow at most six Telegram calls and three Discord calls.
 
 Ordinary structured stories expire after seven days, with separate hold retention as documented above. New fingerprints are pruned around 9,000 while protecting active, archived and legacy keys and retained alias fingerprints. Protected records can take the total above 9,000. Host policy and health changes can still produce a state commit on each polling run, plus a reservation commit on sending runs. Git history continues growing. The JSON store and pairwise clustering suit modest volumes only.
 

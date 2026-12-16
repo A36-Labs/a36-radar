@@ -53,7 +53,7 @@ def run():
     messages = {}
     for story, _ in plan:
         if story["id"] not in messages:
-            messages[story["id"]] = prepare_message(story, sources, now)
+            messages[story["id"]] = prepare_message(story, sources, now, check_caption=False)
     failures = sum(h.get("status") == "failed" for h in state["health"].values())
     print(f"Candidates {len(candidates)}, selected {len(messages)}, unhealthy feeds {failures}")
     if dry:

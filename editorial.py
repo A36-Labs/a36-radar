@@ -517,7 +517,7 @@ def build_message(story, summary=None, *, sources=None, now=None):
     return render_message(story, copy)
 
 
-def render_message(story, copy):
+def render_message(story, copy, *, check_caption=True):
     story = dict(story, **copy)
     escape = html.escape
     headline = f'<b>{escape(story["headline"])}</b>'
@@ -527,7 +527,7 @@ def render_message(story, copy):
         text = "\n\n".join((headline, escape(context), link))
         if "image_url" in copy:
             text += "\n\nImage: " + escape(copy["image_credit"])
-            if len(text) > MAX_CAPTION_LENGTH:
+            if check_caption and len(text) > MAX_CAPTION_LENGTH:
                 raise ValueError("Photo caption exceeds 1024 characters")
         return text
     lines = [headline, escape(story["category"])]

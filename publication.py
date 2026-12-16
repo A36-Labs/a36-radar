@@ -5,8 +5,10 @@ import re
 import time
 from dataclasses import dataclass
 
+import discord_delivery
 from editorial import MAX_CAPTION_LENGTH, approved_copy, content_digest, editorial_score, render_message
 from snapshot import load_registry
+from storage import TELEGRAM_ROUTES
 from transport import request, retry_after
 
 
@@ -25,51 +27,64 @@ def number(key, default, low, high):
 
 
 def destinations(dry):
-    routes = {}
+    telegram = [name for name in TELEGRAM_ROUTES if flag("TELEGRAM_" + name.upper() + "_ENABLED")]
+    discord = flag("DISCORD_ENABLED")
     if dry:
-        return {"community": {}, "channel": {}}
-    if not re.fullmatch(r"[1-9]\d{5,15}:[a-zA-Z0-9_-]{30,60}", os.getenv("TELEGRAM_BOT_TOKEN", "")):
+        routes = {name: {} for name in telegram}
+        if discord:
+            routes["discord"] = {}
+        return routes
+
+    if telegram and not re.fullmatch(r"[1-9]\d{5,15}:[a-zA-Z0-9_-]{30,60}", os.getenv("TELEGRAM_BOT_TOKEN", "")):
         raise ValueError
-    for name in ("community", "channel"):
-        prefix = "TELEGRAM_" + name.upper()
-        if flag(prefix + "_ENABLED"):
-            chat = os.getenv(prefix + "_CHAT_ID", "")
-            if not re.fullmatch(r"-100[1-9]\d{5,11}", chat) or abs(int(chat)) >= 2**52:
-                raise ValueError
-            routes[name] = {"chat_id": int(chat)}
-            if name == "community":
-                routes[name]["message_thread_id"] = number("TELEGRAM_TOPIC_ID", 2973, 1, 2**31-1)
-    if not routes or len({r["chat_id"] for r in routes.values()}) != len(routes):
+    routes = {}
+    for name in telegram:
+        chat = os.getenv("TELEGRAM_" + name.upper() + "_CHAT_ID", "")
+        if not re.fullmatch(r"-100[1-9]\d{5,11}", chat) or abs(int(chat)) >= 2**52:
+            raise ValueError
+        routes[name] = {"chat_id": int(chat)}
+        if name == "community":
+            routes[name]["message_thread_id"] = number("TELEGRAM_TOPIC_ID", 2973, 1, 2**31-1)
+    if len({route["chat_id"] for route in routes.values()}) != len(routes):
+        raise ValueError
+    if discord:
+        _, webhook_id = discord_delivery.webhook()
+        routes["discord"] = {"webhook_id": webhook_id}
+    if not routes:
         raise ValueError
     return routes
 
 
 def reserve(state, routes, now, batch, threshold=None, *, sources=(), dry=False):
-    # Legacy threshold is accepted for existing callers. Both routes use the same score.
+    # Legacy threshold is accepted for existing callers. All routes use the same score.
     sources = tuple(sources)
     selected = []
     for story in state["stories"].values():
         copy = approved_copy(story, sources, now)
         if copy is None:
             continue
-        if "image_url" in copy:
-            try:
-                render_message(story, copy)
-            except ValueError:
-                continue
         score = editorial_score(story, now)
         if score < 34:
             continue
+        eligible = set(routes)
+        text = render_message(story, copy, check_caption=False)
+        if "image_url" in copy and len(text) > MAX_CAPTION_LENGTH:
+            eligible.difference_update(TELEGRAM_ROUTES)
+        if "discord" in eligible:
+            try:
+                discord_delivery.render(text)
+            except ValueError:
+                eligible.remove("discord")
         if story["category"] in state.get("recent_categories", [])[:3]:
             score -= 3
         if story["source"] in state.get("recent_sources", [])[:3]:
             score -= 3
-        selected.append((score, story))
+        selected.append((score, story, eligible))
     selected.sort(key=lambda item: -item[0])
     plan = []
-    for _, story in selected:
+    for _, story, eligible in selected:
         for dest in routes:
-            if state["blocked"].get(dest, 0) > now:
+            if dest not in eligible or state["blocked"].get(dest, 0) > now:
                 continue
             if (story["delivery"].get(dest, "pending") == "pending"
                     and dest not in story.get("receipts", {})):
@@ -161,11 +176,12 @@ class PreparedMessage:
     image_url: str | None = None
 
 
-def prepare_message(story, sources, now):
+def prepare_message(story, sources, now, *, check_caption=True):
     copy = approved_copy(story, sources, now)
     if copy is None:
         raise ValueError("Article clearance required")
-    return PreparedMessage(content_digest(story), render_message(story, copy), copy.get("image_url"))
+    text = render_message(story, copy, check_caption=check_caption)
+    return PreparedMessage(content_digest(story), text, copy.get("image_url"))
 
 
 def deliver(state, plan, routes, messages, checkpoint):
@@ -181,23 +197,25 @@ def deliver(state, plan, routes, messages, checkpoint):
             time.sleep(3.2)
         prepared = messages[story["id"]]
         sources = load_registry()
-        current = prepare_message(story, sources, time.time())
+        current = prepare_message(story, sources, time.time(), check_caption=False)
         if current != prepared:
             raise ValueError("Reserved article changed")
-        result, detail = send(routes[dest], current.text, image_url=current.image_url)
+        sender = discord_delivery.send if dest == "discord" else send
+        result, detail = sender(routes[dest], current.text, image_url=current.image_url)
         story["delivery"][dest] = result
         if result == "sent":
-            story.setdefault("receipts", {})[dest] = {
-                "message_id": detail, "sent_at": int(time.time())
-            }
+            receipt = detail if dest == "discord" else {"message_id": detail}
+            story.setdefault("receipts", {})[dest] = {**receipt, "sent_at": int(time.time())}
         if result == "sent" and list(story["delivery"].values()).count("sent") == 1:
             for field in ("category", "source"):
                 key = "recent_categories" if field == "category" else "recent_sources"
                 state[key] = [story[field], *state.get(key, [])][:18]
         if result == "pending":
-            for name in routes:
-                state["blocked"][name] = time.time() + detail
-            paused.update(routes)
+            scope = {"discord"} if dest == "discord" else set(routes).intersection(TELEGRAM_ROUTES)
+            blocked_until = time.time() + detail
+            for name in scope:
+                state["blocked"][name] = blocked_until
+            paused.update(scope)
         if result in ("failed", "ambiguous"):
             paused.add(dest)
         checkpoint(state)

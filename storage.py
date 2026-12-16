@@ -20,6 +20,8 @@ ALIAS_LIMIT = 64
 PUBLIC_LINK_LIMIT = 6
 HOLD_RETENTION = 30 * 86400
 STATUSES = {"pending", "reserved", "sent", "ambiguous", "failed"}
+TELEGRAM_ROUTES = ("community", "channel")
+DESTINATIONS = {*TELEGRAM_ROUTES, "discord"}
 
 
 def unique(pairs):
@@ -29,14 +31,23 @@ def unique(pairs):
     return obj
 
 
+def discord_id(value):
+    return type(value) is int and 10**16 <= value < 2**64
+
+
 def validate_delivery(record):
     for dest, status in record["delivery"].items():
-        if dest not in ("community", "channel") or status not in STATUSES:
+        if dest not in DESTINATIONS or status not in STATUSES:
             raise ValueError
     for dest, receipt in record.get("receipts", {}).items():
         if (record["delivery"].get(dest) != "sent" or type(receipt["message_id"]) is not int
                 or receipt["message_id"] <= 0 or type(receipt["sent_at"]) is not int
                 or receipt["sent_at"] <= 0):
+            raise ValueError
+        if dest == "discord" and (set(receipt) != {"message_id", "channel_id", "sent_at"}
+                                  or not discord_id(receipt["channel_id"])
+                                  or not discord_id(receipt["message_id"])
+                                  or receipt["channel_id"] == receipt["message_id"]):
             raise ValueError
 
 

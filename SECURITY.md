@@ -8,9 +8,10 @@ If a secret was exposed, revoke or rotate it immediately; deleting it from a lat
 
 ## Secrets
 
-- Real values for `TELEGRAM_BOT_TOKEN`, `GEMINI_API_KEY` and any shared-news signing secret must live only in GitHub Actions Secrets, Cloudflare secret bindings or a local untracked secret store.
+- Real values for `TELEGRAM_BOT_TOKEN`, `DISCORD_WEBHOOK_URL`, `GEMINI_API_KEY` and any shared-news signing secret must live only in GitHub Actions Secrets, Cloudflare secret bindings or a local untracked secret store.
 - `.env.example` contains variable names and safe placeholders only.
 - `.env`, `.env.*` (except `.env.example`), `.dev.vars` and `.dev.vars.*` must never be committed.
+- Treat the complete Discord webhook URL as a credential. Never share it or store it in Radar state. Rotate it if exposed.
 - Pull requests must not print secrets in logs, tests, fixtures or screenshots.
 
 ## Safety model
