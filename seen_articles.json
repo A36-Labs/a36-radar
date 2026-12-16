@@ -2,6 +2,36 @@
   "archive": {},
   "blocked": {},
   "health": {
+    "https://bitcoincore.org/en/rss.xml": {
+      "ETag": "\"6b0062d2-98a2c\"",
+      "Last-Modified": "Fri, 20 Nov 2026 15:10:10 GMT",
+      "failures": 0,
+      "latest": 0,
+      "minutes": 60,
+      "next": 1797463448,
+      "status": 200,
+      "success": 1797459848
+    },
+    "https://blog.python.org/feeds/posts/default": {
+      "ETag": "\"6b218451-5ef3\"",
+      "Last-Modified": "Tue, 15 Dec 2026 18:17:53 GMT",
+      "failures": 0,
+      "latest": 0,
+      "minutes": 60,
+      "next": 1797463447,
+      "status": 200,
+      "success": 1797459847
+    },
+    "https://blog.rust-lang.org/feed.xml": {
+      "ETag": "\"6b1b0ce3-28625\"",
+      "Last-Modified": "Thu, 10 Dec 2026 20:34:43 GMT",
+      "failures": 0,
+      "latest": 0,
+      "minutes": 60,
+      "next": 1797463447,
+      "status": 200,
+      "success": 1797459847
+    },
     "https://decrypt.co/feed": {
       "ETag": "",
       "Last-Modified": "Wed, 16 Dec 2026 20:45:58 GMT",
@@ -11,6 +41,26 @@
       "next": 1797454463,
       "status": 200,
       "success": 1797454043
+    },
+    "https://disruptafrica.com/feed/": {
+      "ETag": "\"e13d86b9449086401d9c6ed11540a14c\"",
+      "Last-Modified": "Wed, 16 Dec 2026 11:58:51 GMT",
+      "failures": 0,
+      "latest": 1797415314,
+      "minutes": 15,
+      "next": 1797460752,
+      "status": 200,
+      "success": 1797459852
+    },
+    "https://go.dev/blog/feed.atom": {
+      "ETag": "",
+      "Last-Modified": "",
+      "failures": 0,
+      "latest": 0,
+      "minutes": 60,
+      "next": 1797463448,
+      "status": 200,
+      "success": 1797459848
     },
     "https://huggingface.co/blog/feed.xml": {
       "ETag": "W/\"440cd-CHxesj1SMcbmWBbw6ljt1fL4MRE\"",
@@ -32,6 +82,16 @@
       "status": 200,
       "success": 1797454045
     },
+    "https://opensource.org/feed": {
+      "ETag": "W/\"4bf0087cf482b6d43107673800ba906e\"",
+      "Last-Modified": "Wed, 16 Dec 2026 18:46:00 GMT",
+      "failures": 0,
+      "latest": 0,
+      "minutes": 60,
+      "next": 1797463452,
+      "status": 200,
+      "success": 1797459852
+    },
     "https://research.google/blog/rss/": {
       "ETag": "",
       "Last-Modified": "Tue, 15 Dec 2026 20:59:02 GMT",
@@ -51,6 +111,26 @@
       "next": 1797457646,
       "status": 200,
       "success": 1797454046
+    },
+    "https://sifted.eu/feed": {
+      "ETag": "",
+      "Last-Modified": "Wed, 16 Dec 2026 22:19:45 GMT",
+      "failures": 0,
+      "latest": 1797436403,
+      "minutes": 15,
+      "next": 1797460752,
+      "status": 200,
+      "success": 1797459852
+    },
+    "https://siliconangle.com/feed/": {
+      "ETag": "\"a5fb852bc5b122fa5725647858422935\"",
+      "Last-Modified": "Wed, 16 Dec 2026 22:12:02 GMT",
+      "failures": 0,
+      "latest": 1797436859,
+      "minutes": 15,
+      "next": 1797460752,
+      "status": 200,
+      "success": 1797459852
     },
     "https://stackoverflow.blog/feed/": {
       "ETag": "\"3b60bd4a802166b9d7fdab6031153410-ssl\"",
@@ -80,19 +160,49 @@
       "next": 1797475642,
       "status": "deferred"
     },
+    "https://www.bis.org/doclist/cbspeeches.rss": {
+      "ETag": "W/\"1797442387-gzip\"",
+      "Last-Modified": "Wed, 16 Dec 2026 17:33:07 GMT",
+      "failures": 0,
+      "latest": 0,
+      "minutes": 60,
+      "next": 1797463450,
+      "status": 200,
+      "success": 1797459850
+    },
     "https://www.ecb.europa.eu/rss/press.html": {
       "next": 1797454049,
       "status": "deferred"
+    },
+    "https://www.federalreserve.gov/feeds/press_all.xml": {
+      "ETag": "\"9ee4cab48889dd1:0\"",
+      "Last-Modified": "Fri, 11 Dec 2026 16:00:13 GMT",
+      "failures": 0,
+      "latest": 0,
+      "minutes": 60,
+      "next": 1797463451,
+      "status": 200,
+      "success": 1797459851
+    },
+    "https://www.nasa.gov/news-release/feed/": {
+      "ETag": "\"dd077981b319ae0579c828399426a166\"",
+      "Last-Modified": "Wed, 16 Dec 2026 22:02:16 GMT",
+      "failures": 0,
+      "latest": 1797439501,
+      "minutes": 15,
+      "next": 1797460747,
+      "status": 200,
+      "success": 1797459847
     },
     "https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml": {
       "ETag": "\"1797437633\"",
       "Last-Modified": "Wed, 16 Dec 2026 16:13:53 GMT",
       "failures": 0,
       "latest": 1797422400,
-      "minutes": 15,
-      "next": 1797454942,
-      "status": 200,
-      "success": 1797454042
+      "minutes": 30,
+      "next": 1797461647,
+      "status": 304,
+      "success": 1797459847
     },
     "https://www.ycombinator.com/blog/rss": {
       "ETag": "W/\"d91092deaa4d947cdd2045bdeb02e7f1\"",
@@ -106,6 +216,28 @@
     }
   },
   "hosts": {
+    "bitcoincore.org": {
+      "expires": 1797481448,
+      "lines": [
+        "User-agent: *"
+      ],
+      "next": 1797459849
+    },
+    "blog.python.org": {
+      "expires": 1797481447,
+      "lines": [],
+      "next": 1797459848
+    },
+    "blog.rust-lang.org": {
+      "expires": 1797481447,
+      "lines": [
+        "User-agent: *",
+        "Disallow:",
+        "Allow: /",
+        "Sitemap: https://blog.rust-lang.org/sitemap.xml"
+      ],
+      "next": 1797459848
+    },
     "decrypt.co": {
       "expires": 1797475643,
       "lines": [
@@ -118,6 +250,24 @@
         ""
       ],
       "next": 1797454044
+    },
+    "disruptafrica.com": {
+      "expires": 1797481452,
+      "lines": [
+        "User-agent: *",
+        "Disallow:",
+        "",
+        "Sitemap: https://disruptafrica.com/sitemap_index.xml"
+      ],
+      "next": 1797459853
+    },
+    "go.dev": {
+      "expires": 1797481448,
+      "lines": [
+        "User-agent: *",
+        "Allow: /"
+      ],
+      "next": 1797459849
     },
     "huggingface.co": {
       "expires": 1797475644,
@@ -138,6 +288,17 @@
       ],
       "next": 1797454046
     },
+    "opensource.org": {
+      "expires": 1797481452,
+      "lines": [
+        "Sitemap: https://opensource.org/sitemap.xml",
+        "Sitemap: https://opensource.org/news-sitemap.xml",
+        "User-agent: *",
+        "Disallow: /wp-admin/",
+        "Allow: /wp-admin/admin-ajax.php"
+      ],
+      "next": 1797459853
+    },
     "research.google": {
       "expires": 1797475645,
       "lines": [
@@ -157,6 +318,39 @@
         "Sitemap: https://seedcamp.com/sitemap_index.xml"
       ],
       "next": 1797454047
+    },
+    "sifted.eu": {
+      "expires": 1797481452,
+      "lines": [
+        "User-agent: Google-Extended",
+        "User-agent: Applebot-Extended",
+        "User-agent: GPTBot",
+        "User-agent: ClaudeBot",
+        "User-agent: CCBot",
+        "User-agent: PerplexityBot",
+        "User-agent: Bytespider",
+        "User-agent: meta-externalagent",
+        "Disallow: /",
+        "",
+        "User-agent: *",
+        "Disallow: /inorganic",
+        "Disallow: /members/connect",
+        "",
+        "Sitemap: https://sifted.eu/server-sitemap.xml",
+        "Sitemap: https://sifted.eu/news-sitemap.xml",
+        "Sitemap: https://sifted.eu/content-ui-sitemap-0.xml"
+      ],
+      "next": 1797459853
+    },
+    "siliconangle.com": {
+      "expires": 1797481452,
+      "lines": [
+        "User-agent: *",
+        "Disallow:",
+        "",
+        "Sitemap: https://siliconangle.com/sitemap_index.xml"
+      ],
+      "next": 1797459853
     },
     "stackoverflow.blog": {
       "expires": 1797475643,
@@ -210,6 +404,70 @@
         "disallow: /"
       ]
     },
+    "www.bis.org": {
+      "expires": 1797481450,
+      "lines": [
+        "User-agent: *",
+        "Allow: /core/*.css$",
+        "Allow: /core/*.css?",
+        "Allow: /core/*.js$",
+        "Allow: /core/*.js?",
+        "Allow: /core/*.gif",
+        "Allow: /core/*.jpg",
+        "Allow: /core/*.jpeg",
+        "Allow: /core/*.png",
+        "Allow: /core/*.svg",
+        "Allow: /profiles/*.css$",
+        "Allow: /profiles/*.css?",
+        "Allow: /profiles/*.js$",
+        "Allow: /profiles/*.js?",
+        "Allow: /profiles/*.gif",
+        "Allow: /profiles/*.jpg",
+        "Allow: /profiles/*.jpeg",
+        "Allow: /profiles/*.png",
+        "Allow: /profiles/*.svg",
+        "Disallow: /core/",
+        "Disallow: /profiles/",
+        "Disallow: /README.md",
+        "Disallow: /composer/Metapackage/README.txt",
+        "Disallow: /composer/Plugin/ProjectMessage/README.md",
+        "Disallow: /composer/Plugin/Scaffold/README.md",
+        "Disallow: /composer/Plugin/VendorHardening/README.txt",
+        "Disallow: /composer/Template/README.txt",
+        "Disallow: /modules/README.txt",
+        "Disallow: /sites/README.txt",
+        "Disallow: /themes/README.txt",
+        "Disallow: /admin/",
+        "Disallow: /comment/reply/",
+        "Disallow: /filter/tips",
+        "Disallow: /node/add/",
+        "Disallow: /search/",
+        "Disallow: /user/register",
+        "Disallow: /user/password",
+        "Disallow: /user/login",
+        "Disallow: /user/logout",
+        "Disallow: /media/oembed",
+        "Disallow: /*/media/oembed",
+        "Disallow: /index.php/admin/",
+        "Disallow: /index.php/comment/reply/",
+        "Disallow: /index.php/filter/tips",
+        "Disallow: /index.php/node/add/",
+        "Disallow: /index.php/search/",
+        "Disallow: /index.php/user/password",
+        "Disallow: /index.php/user/register",
+        "Disallow: /index.php/user/login",
+        "Disallow: /index.php/user/logout",
+        "Disallow: /index.php/media/oembed",
+        "Disallow: /index.php/*/media/oembed",
+        "Disallow: /p/",
+        "Disallow: /sites/default/files/",
+        "Disallow: /committees/bcbs/basel-framework/standard/*/$",
+        "Disallow: /committees/bcbs/basel-framework/standard/*/?",
+        "Disallow: /committees/bcbs/basel-consolidated-guidelines/module/*/$",
+        "Disallow: /committees/bcbs/basel-consolidated-guidelines/module/*/?"
+      ],
+      "next": 1797459851
+    },
     "www.ecb.europa.eu": {
       "expires": 1797475644,
       "lines": [
@@ -251,10 +509,27 @@
       ],
       "next": 1797454049
     },
+    "www.federalreserve.gov": {
+      "expires": 1797481451,
+      "lines": [],
+      "next": 1797459852
+    },
+    "www.nasa.gov": {
+      "expires": 1797481447,
+      "lines": [
+        "User-agent: usasearch",
+        "Crawl-delay: 1",
+        "Allow: /",
+        "",
+        "User-agent: *",
+        "Allow: /"
+      ],
+      "next": 1797459848
+    },
     "www.ncsc.gov.uk": {
       "expires": 1797475642,
       "lines": [],
-      "next": 1797454043
+      "next": 1797459848
     },
     "www.ycombinator.com": {
       "expires": 1797475642,
@@ -631,6 +906,7 @@
     "47cff51dbeacf154db47b2078e0e2c9594922149e49cdb108fa41eaf440829ec": 1794729379.9367487,
     "4800f0a769adc19efa4664297fbda72e45ccc304d42ae10c8affdfe066ec9090": 1795220503.971402,
     "495b585a752db231d0d8c970e95efdea7c15dd2a6399fb31ca902950276f5bb9": 1794148181.5241337,
+    "4b390e17d5122486a1d91fd95ac2b629c8a5898d5452b21ec6fac77060c1e14c": 1797459853,
     "4c6281725ed0ba0cda7673e8ec345ecb2e301bddf0ca739a67914dc25a776d6d": 1795839600.7400699,
     "4d2976d1f24b89a9f65d46dc6a0d3cd9d1cca5734b02b47297d4bb0ca3d565ec": 1795639364.0805013,
     "50de2e5d7b9a6d24b6edcb9948c7a8a8c2c6aa03c57818140931fbfd4eb85feb": 1795473884.0890334,
@@ -639,6 +915,7 @@
     "557e419a89a9306e1b9fbda114768c446ab2c5a88014d7d5c2761a32f49dc760": 1795095064.4450512,
     "586de11ade1da6ecf961cb4729cc74a44eab108e27d533845fc4fc354b40327a": 1795731324.2004461,
     "5c4853bf857192cb033251e969b9c471befc56c889095b3bb882e011c3616197": 1796798531.9190104,
+    "5e748abb8ee57134817e859293caf9efd7e4f4f34998f66e4829f1db2f1e3fa4": 1797459853,
     "62413c010d1f8948d5d7e99873a91fe8fa24b8be22b7fd093be66ef6985a4fe9": 1794567034.4804716,
     "630c80963971f5d506148bcb39fa04fa9c1fbda0774b3ba33c33c4bb9ee1cf1d": 1795309999.321691,
     "691b59ebe9fad5bf2bb4068f7d9b2f98c8e2b565b13f11da0bf9abda25c11cc5": 1797178405.5704749,
@@ -648,6 +925,7 @@
     "74b3ccc8fe72670460e32b358cf291ae478b325ebf64a197e90a621279b95327": 1796426970.3917687,
     "779ac66419d089d60b2614fc36cf9bd7c320a9118c37a8a0c2c6fee410271a55": 1795753170.4975512,
     "79feb33d963499c4562a067fbdca1d08d57b5375bef475a5a6947b24d16369db": 1795544049.9012647,
+    "7a3e9b91da57b1a1eb3311601af85ad1c90aa35fd3ac3008804cfc1a85227fd9": 1797459853,
     "7ca26d08c4a4539986b7cd64a776c446772a20b058d995e4ca827ee2f87bc744": 1794420531.4425526,
     "7cd6d189841ef59dfbd9099ddb91bd11d2f82429e16709000faed00d6449ad16": 1795606967.476446,
     "7e178112431626b6ffd14bc5924255d79f593469ae68e4105a1d27f46856a50b": 1795020239.9798598,
@@ -671,6 +949,8 @@
     "9c5756ecf5ca70c7d2f0e8d3341c6768f5bdec35af29b335630a2a6577ce176d": 1796726962.3776112,
     "a11f20a8ba752af4aa6b53b77fb3d4a855e7c5cd6f4cf93297b411fdf9f378f0": 1795917679.2011712,
     "a140fe2d50951e95a3d46d92bc1bb02846398a41861a4ca2784c0a3be07b0939": 1793574108.4757452,
+    "a1c6b7e7abab86f65027b01269700737b3117658ecf35c3c3ab31951a2fccf31": 1797459853,
+    "a484452442de37ee1e993bd01c5114ada15879110859199c067b256e01d16a23": 1797459853,
     "a4e145970df7415baa1e3280bfb40ad766972b414d3ae5f9e0c0a199aaf8b078": 1794033094.4670005,
     "a534f6a0bda98896730d44f1ff202262044b43c183d9daa0479a5b3f2409a897": 1797018791.014217,
     "a61066cdea1534edc22f30461bb6775aab975894e38f28004be868ceeff52752": 1795574204.9317727,
@@ -698,6 +978,7 @@
     "d87adc1f93b07b39770c9c26993aae857b0d3defdc2104243bd4072f825f6f62": 1796478743.253414,
     "d9820c7847e89d6894615054ae6d6e325e83bcd4a1981e06344030c213d039f3": 1794960623.9675758,
     "db970abe59f32935ff57b681a844dbfad6f92fdd7a846066bb1d7ff74a7a12c6": 1794788399.0900428,
+    "dbc65b2d8c17f6d314b5d9a3d7f5c29cd85af3d079fc1f23957e15b0c520b8cf": 1797459853,
     "dc13f6ece9d9247f9b489b4f99ecefc801bbc58a2fde640319e93451bd067b7b": 1794500747.0360098,
     "e016f4900fba7cbaae4131cbafb3bf530fe8b5ca333fa4dbe671d19f4e023a81": 1796896823.819686,
     "e3cfd446acd3e457603685684be9c4ef77cc553ee1ff7b66f085363f27c166be": 1796299192.7415597,
@@ -712,6 +993,7 @@
     "f72632a453e14dc8ccdf82f5662523f7d3f2344d7a70b51952c6ab9dcbe25d7b": 1795432489.468079,
     "f7d83708d7c0d5631cc6767f4b3eab51f3754176eaaf57de5014ed6f810e9ea1": 1796687995.3487601,
     "fa45712d9d3eebe16f61b224edfb603e75bdd5da4b203b3b1a75bfed77adc9e5": 1795662822.124207,
+    "fc3e4bb2991544c3f4465a13d8e6cc8daa7bffa7d1420476f39cb587ec504ea4": 1797459853,
     "fda633a48690b5d14b213794640f209d3790b3f211d1c8d68551b59436cf0dde": 1794675575.2127373,
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d": 1794100790.5946603
   },
@@ -774,6 +1056,178 @@
       "trust": "primary",
       "update": null,
       "url": "https://www.ncsc.gov.uk/blogs/supporting-the-uk-through-the-migration-to-post-quantum-cryptography",
+      "verification": "single-source",
+      "version": 1
+    },
+    "4b390e17d5122486a1d91fd95ac2b629c8a5898d5452b21ec6fac77060c1e14c": {
+      "amount": null,
+      "category": "AI & Agents",
+      "company": "Eightfold AI",
+      "currency": null,
+      "delivery": {},
+      "discovered": 1797459852,
+      "feed": "https://siliconangle.com/feed/",
+      "headline": "Eightfold AI launches workforce intelligence that puts enterprise skill and talent knowledge to work",
+      "id": "4b390e17d5122486a1d91fd95ac2b629c8a5898d5452b21ec6fac77060c1e14c",
+      "importance": 30,
+      "investors": null,
+      "legacy_id": "6619ff013cb583352be1a3f88e3f68c5e8cc93311464248d612f89d142a19f27",
+      "published": 1797436859,
+      "related": [],
+      "source": "SiliconANGLE",
+      "stage": null,
+      "summary": "Eightfold AI Inc., the developer of an artificial intelligence-powered workforce talent management system, today announced the launch of Workforce Intelligence, the next iteration of its platform that brings together talent intelligence, AI agent profiles and embedded work design alongside…",
+      "trust": "journalism",
+      "update": null,
+      "url": "https://siliconangle.com/2026/12/16/eightfold-ai-launches-workforce-intelligence-that-puts-enterprise-skill-and-talent-knowledge-to-work",
+      "verification": "single-source",
+      "version": 1
+    },
+    "5e748abb8ee57134817e859293caf9efd7e4f4f34998f66e4829f1db2f1e3fa4": {
+      "amount": null,
+      "category": "Startups & Funding",
+      "company": null,
+      "currency": null,
+      "delivery": {},
+      "discovered": 1797459852,
+      "feed": "https://sifted.eu/feed",
+      "headline": "SpaceX alum raises $10m pre-seed to launch low-cost missions to Mars",
+      "id": "5e748abb8ee57134817e859293caf9efd7e4f4f34998f66e4829f1db2f1e3fa4",
+      "importance": 36,
+      "investors": null,
+      "legacy_id": "0fbe522dbee3ae9b55f6e6756682a6b01685eb054ff0f0735ceec3548b6e8340",
+      "published": 1797436403,
+      "related": [],
+      "source": "Sifted",
+      "stage": null,
+      "summary": "",
+      "trust": "journalism",
+      "update": null,
+      "url": "https://sifted.eu/articles/lore-space-spacex-alum-pre-seed-round",
+      "verification": "single-source",
+      "version": 1
+    },
+    "7a3e9b91da57b1a1eb3311601af85ad1c90aa35fd3ac3008804cfc1a85227fd9": {
+      "amount": "$10.35M",
+      "category": "Startups & Funding",
+      "company": "AmericanFortress",
+      "currency": null,
+      "delivery": {},
+      "discovered": 1797459852,
+      "feed": "https://siliconangle.com/feed/",
+      "headline": "AmericanFortress raises $10.35M in funding to prevent quantum attacks on bitcoin",
+      "id": "7a3e9b91da57b1a1eb3311601af85ad1c90aa35fd3ac3008804cfc1a85227fd9",
+      "importance": 36,
+      "investors": null,
+      "legacy_id": "a5510d754f6777250da2195891eddcf8d86229d9a055d588cab29b0954416616",
+      "published": 1797433218,
+      "related": [],
+      "source": "SiliconANGLE",
+      "stage": null,
+      "summary": "It has been a rough few weeks for the cryptocurrency industry, which has been rocked by fears that future quantum computers may soon be able to crack the complex encryption protocols it’s built on, but a startup called AmericanFortress is coming to the rescue after raising fresh funding at a…",
+      "trust": "journalism",
+      "update": null,
+      "url": "https://siliconangle.com/2026/12/16/americanfortress-raises-10-35m-in-funding-to-prevent-quantum-attacks-on-bitcoin",
+      "verification": "single-source",
+      "version": 1
+    },
+    "a1c6b7e7abab86f65027b01269700737b3117658ecf35c3c3ab31951a2fccf31": {
+      "amount": null,
+      "category": "Startups & Funding",
+      "company": null,
+      "currency": null,
+      "delivery": {},
+      "discovered": 1797459852,
+      "feed": "https://sifted.eu/feed",
+      "headline": "Credit card fintech Yonder raises £38m in fresh funding round as it eyes international expansion",
+      "id": "a1c6b7e7abab86f65027b01269700737b3117658ecf35c3c3ab31951a2fccf31",
+      "importance": 36,
+      "investors": null,
+      "legacy_id": "157a5bbb623eebaeb1246748dc053c81070a0792910633e3df16231dd266c008",
+      "published": 1797431109,
+      "related": [],
+      "source": "Sifted",
+      "stage": null,
+      "summary": "",
+      "trust": "journalism",
+      "update": null,
+      "url": "https://sifted.eu/articles/credit-card-fintech-yonder-raises-38m-in-fresh-funding-round-as-it-eyes-international-expansion",
+      "verification": "single-source",
+      "version": 1
+    },
+    "a484452442de37ee1e993bd01c5114ada15879110859199c067b256e01d16a23": {
+      "amount": null,
+      "category": "AI & Agents",
+      "company": "WitnessAI",
+      "currency": null,
+      "delivery": {},
+      "discovered": 1797459852,
+      "feed": "https://siliconangle.com/feed/",
+      "headline": "WitnessAI launches model to spot when people or AI agents break company policy",
+      "id": "a484452442de37ee1e993bd01c5114ada15879110859199c067b256e01d16a23",
+      "importance": 36,
+      "investors": null,
+      "legacy_id": "136fac412003983fedf5a27ff7266a891f2036f33f4c450f371bee4b1a02ebec",
+      "published": 1797429658,
+      "related": [],
+      "source": "SiliconANGLE",
+      "stage": null,
+      "summary": "Artificial intelligence security startup WitnessAI Inc.",
+      "trust": "journalism",
+      "update": null,
+      "url": "https://siliconangle.com/2026/12/16/witnessai-launches-model-to-spot-when-people-or-ai-agents-break-company-policy",
+      "verification": "single-source",
+      "version": 1
+    },
+    "dbc65b2d8c17f6d314b5d9a3d7f5c29cd85af3d079fc1f23957e15b0c520b8cf": {
+      "amount": null,
+      "category": "Frontier Tech",
+      "company": null,
+      "currency": null,
+      "delivery": {
+        "channel": "reserved",
+        "community": "reserved",
+        "discord": "reserved"
+      },
+      "discovered": 1797459847,
+      "feed": "https://www.nasa.gov/news-release/feed/",
+      "headline": "OSIRIS-APEX Sees Earth from a Distance",
+      "id": "dbc65b2d8c17f6d314b5d9a3d7f5c29cd85af3d079fc1f23957e15b0c520b8cf",
+      "importance": 38,
+      "investors": null,
+      "legacy_id": "9506978ff8b5082aa19cd01a48be90c2095af29550985268ea7c70986c1d57ee",
+      "published": 1797439501,
+      "related": [],
+      "source": "NASA News",
+      "stage": null,
+      "summary": "NASA’s OSIRIS-APEX imaged Earth on Sept. 23, 2025, as it passed about 2,100 miles above the planet’s surface.",
+      "trust": "primary",
+      "update": null,
+      "url": "https://www.nasa.gov/image-article/osiris-apex-sees-earth-from-a-distance",
+      "verification": "single-source",
+      "version": 1
+    },
+    "fc3e4bb2991544c3f4465a13d8e6cc8daa7bffa7d1420476f39cb587ec504ea4": {
+      "amount": null,
+      "category": "Startups & Funding",
+      "company": null,
+      "currency": null,
+      "delivery": {},
+      "discovered": 1797459852,
+      "feed": "https://disruptafrica.com/feed/",
+      "headline": "Egyptian Islamic fintech Bokra raises $7.4m pre-Series A round ahead of Nigeria launch",
+      "id": "fc3e4bb2991544c3f4465a13d8e6cc8daa7bffa7d1420476f39cb587ec504ea4",
+      "importance": 36,
+      "investors": null,
+      "legacy_id": "8afb7649e643b7b41ab02b382253787af702df90af50c983ecc411866a07e376",
+      "published": 1797415314,
+      "related": [],
+      "source": "Disrupt Africa",
+      "stage": null,
+      "summary": "Egyptian Islamic fintech startup Bokra has raised US$7.4 million in pre-Series A funding as it prepares to expand into Nigeria.",
+      "trust": "journalism",
+      "update": null,
+      "url": "https://disruptafrica.com/2026/12/16/egyptian-islamic-fintech-bokra-raises-7-4m-pre-series-a-round-ahead-of-nigeria-launch",
       "verification": "single-source",
       "version": 1
     }
