@@ -692,6 +692,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Frontier Tech",
     "Cybersecurity & Cloud",
     "Markets, IPOs & M&A",
     "AI & Agents",
@@ -708,10 +709,10 @@
     "Markets, IPOs & M&A",
     "VC & Accelerators",
     "Startups & Funding",
-    "Cybersecurity & Cloud",
-    "AI & Agents"
+    "Cybersecurity & Cloud"
   ],
   "recent_sources": [
+    "NASA News",
     "NCSC UK",
     "Insurance Business",
     "MLQ.ai",
@@ -728,8 +729,7 @@
     "Reuters",
     "ITWeb",
     "Crypto Briefing",
-    "Cybernews",
-    "Howl.Link"
+    "Cybernews"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -1185,9 +1185,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1797459847,
       "feed": "https://www.nasa.gov/news-release/feed/",
@@ -1197,6 +1197,21 @@
       "investors": null,
       "legacy_id": "9506978ff8b5082aa19cd01a48be90c2095af29550985268ea7c70986c1d57ee",
       "published": 1797439501,
+      "receipts": {
+        "channel": {
+          "message_id": 978,
+          "sent_at": 1797459861
+        },
+        "community": {
+          "message_id": 3028,
+          "sent_at": 1797459857
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1582886141604925521,
+          "sent_at": 1797459865
+        }
+      },
       "related": [],
       "source": "NASA News",
       "stage": null,
