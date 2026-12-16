@@ -417,6 +417,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Cybersecurity & Cloud",
     "Markets, IPOs & M&A",
     "AI & Agents",
     "Policy & Regulation",
@@ -433,10 +434,10 @@
     "VC & Accelerators",
     "Startups & Funding",
     "Cybersecurity & Cloud",
-    "AI & Agents",
-    "Startups & Funding"
+    "AI & Agents"
   ],
   "recent_sources": [
+    "NCSC UK",
     "Insurance Business",
     "MLQ.ai",
     "SEC Press Releases",
@@ -453,8 +454,7 @@
     "ITWeb",
     "Crypto Briefing",
     "Cybernews",
-    "Howl.Link",
-    "Instagram"
+    "Howl.Link"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -746,8 +746,8 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved"
+        "channel": "sent",
+        "community": "sent"
       },
       "discovered": 1797454042,
       "feed": "https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml",
@@ -757,6 +757,16 @@
       "investors": null,
       "legacy_id": "c62897199077d031a4452f453d5b21ef53b43888a392159660334b564927a372",
       "published": 1797422400,
+      "receipts": {
+        "channel": {
+          "message_id": 977,
+          "sent_at": 1797454052
+        },
+        "community": {
+          "message_id": 3027,
+          "sent_at": 1797454049
+        }
+      },
       "related": [],
       "source": "NCSC UK",
       "stage": null,
