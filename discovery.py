@@ -80,7 +80,11 @@ def parse_feed(data, source, now):
             date = next(node.findtext(tag) for tag in ("published", "pubDate", "date")
                         if node.findtext(tag))
             summary = clean(node.findtext("summary") or node.findtext("description") or "")
-            summary = re.split(r"(?<=[.!?])\s+", summary)[0]
+            for match in re.finditer(r"[.!?]\s+", summary):
+                word = summary[:match.start()].rsplit(" ", 1)[-1].casefold()
+                if word not in {"jan", "feb", "mar", "apr", "jun", "jul", "aug", "sep", "sept", "oct", "nov", "dec", "mr", "mrs", "ms", "dr", "prof", "sr", "jr", "st", "vs"} and not (len(word) == 1 and word.isalpha()):
+                    summary = summary[:match.start() + 1]
+                    break
             if len(summary) > 300:
                 summary = summary[:297].rsplit(" ", 1)[0] + "…"
             story = evaluate(title, summary, url, timestamp(date), source, now)
