@@ -1,6 +1,6 @@
 # Radar publisher acceptance proposal
 
-Local review dated 2026-12-16 against e047a80 and the existing discovery changes. No release flags are set. This is a shortlist for individually reviewed original reporting, never a feed-wide allowlist.
+The shortlist comes from the 2026-12-16 local review against e047a80 and the existing discovery changes. The current registry has 91 sources, with 70 enabled for discovery and 21 paused. Only NCSC UK (Crown material under OGL v3) and NASA News (factual first-party news) are publication-approved within their scoped rights. Articles from both sources were cleared and live-tested on Telegram and Discord on 2026-12-17. All other sources remain discovery-only.
 
 ## Coverage
 
@@ -20,7 +20,7 @@ Eleven feeds across seven of the eleven registry hints pass both the historical 
 | VC & Accelerators | No eligible feed |
 | Web3 & Digital Assets | Bitcoin Optech |
 
-## Release order
+## Original proposed release order
 
 1. Begin with one Board-authored Federal Reserve announcement. Check rights, factual accuracy, time and final article URL. Next consider unsigned ECB releases, factual NASA news and original Bitcoin Optech newsletters under their respective exclusions.
 2. Add UK NCSC Crown text with [OGL v3](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Add Go, Open Knowledge Foundation and European Digital Rights with [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Include authors, publisher, direct article and license links and an explicit change notice.
@@ -36,7 +36,7 @@ These are historical examples. Neither is fresh or eligible to send. Both Telegr
 
 ## Activation holds
 
-- No candidate source or individual article has been approved. Source flags alone cannot publish an item. The exact canonical story needs a current clearance record whose digest matches the original feed content. Recheck publisher terms and item-specific evidence before separately authorizing any review or live use.
+- Every article needs its own reviewed clearance record before sending, including articles from NCSC UK and NASA News. The current record must match the exact canonical story and original feed-content digest. All other candidates still require source approval and item review before publication. Rust Blog remains held pending support for required MIT notices.
 - Follow all [publisher exclusions](FEEDS.md). An item review must establish original Radar wording, factual accuracy, first-party provenance and applicable rights. Reject ambiguous provenance, third-party material, syndication, excluded formats, and any destination that cannot preserve the required notices.
 - Validate a disposable fixture on each intended destination before activation. Keep receiver policy synchronized with the producer and apply the shared-store migration in order. Verify that clients accept shorter expiries and retain attribution, links and share-alike notices.
 
@@ -44,8 +44,9 @@ These are historical examples. Neither is fresh or eligible to send. Both Telegr
 
 - Offline routing uses the owner-specified community and channel IDs with synthetic credentials. Topic 2973 applies only to the community. Eligibility is identical and destination receipts and holds are independent. Production secret bindings and channel permissions were not probed. Community canary success is owner-reported.
 - The full registry must pass both snapshot and worker checks even with zero approved items. The Google Open Source feed selector is recognized only for its exact registry URL. Article queries remain disallowed. Wire fields stay the same. Shared storage supports a shorter review expiry through migration 0004.
-- Milo checks three-hour slots from its hourly trigger, with read and briefing flags, reader binding, KV reservation and Telegram confirmation required. Local integration uses disposable bindings. Live synchronization, reader bindings and receipt are unverified. The shared v2 record remains transport-neutral for future Discord work. No Discord sender is configured here.
-- The public-repository five-minute cron remains commented. The only trigger is manual dispatch. Schedule and live gates remain separate. Gemini has zero workflow budget. Never infer production readiness from an offline pass.
+- Milo checks three-hour slots from its hourly trigger, with read and briefing flags, reader binding, KV reservation and Telegram confirmation required. Local integration uses disposable bindings. Live synchronization, reader bindings and receipt are unverified. The shared v2 record remains transport-neutral.
+- Radar implements Discord delivery in `discord_delivery.py` under the same article clearance gate as Telegram. `DISCORD_ENABLED` defaults to off.
+- The public-repository five-minute cron remains commented. The only trigger is manual dispatch. `RADAR_LIVE` and scheduling are off by default. Gemini has zero workflow budget. Never infer production readiness from an offline pass.
 
 ## Implemented clearance types
 

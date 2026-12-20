@@ -30,7 +30,7 @@
 
 Radar ranks recent public RSS and Atom entries and prepares concise updates for Telegram and optionally Discord. It also includes an authenticated shared-news pipeline (`news-worker/` and `news-reader/`) so A36 Milo can read approved stories without duplicating Radar's editorial rules.
 
-**Current status:** publication is fail-closed. No feed is approved for publication yet, so a live run must send nothing until an authorised reviewer clears a source and an individual article. Scheduling remains disabled.
+**Current status:** publication is fail-closed and clearance-gated. Two sources are publication-approved — NCSC UK (Crown material, OGL v3) and NASA News (factual first-party news) — and every article still needs its own reviewed clearance record before it can be sent. All other sources are discovery-only. Live sending (RADAR_LIVE) and scheduling are off by default and stay off until the owner enables them.
 
 No AI API is required. The core Radar job can run through GitHub Actions; the shared-news Workers are optional and must be deployed separately with their own isolated bindings.
 
@@ -114,7 +114,7 @@ For Discord, create or select the intended server channel and create an incoming
 
 Edit [sources.json](sources.json) to configure unique HTTPS feed URLs, names, category hints from editorial.py, priority (1–10), trust (primary or journalism), initial minutes (5–60) and optional enabled flag. An optional parent domain limits permitted publisher links to that domain and its subdomains. By default the feed host without www is used. Trust describes provenance only.
 
-See [feed checks and rights review](FEEDS.md) for 50 historically checked feeds, 41 currently enabled for discovery and 21 paused records. No source is approved for publication. Discovery and dry evaluation accept enabled sources. Live selection checks every story against the current registry, including previously stored stories. The enabled source must match the feed URL, name and publisher domain and have both `verified` and `publication_approved` explicitly set to JSON true. Only an authorized reviewer should change these flags after verifying feed identity, publisher terms and syndication rights. Revoking either flag blocks subsequent live selections. Neither flag verifies the facts in an article.
+The registry has 91 sources, with 70 enabled for discovery and 21 paused. Only NCSC UK and NASA News are approved for publication within their scoped rights. See the [historical feed checks and rights review](FEEDS.md). Discovery and dry evaluation accept enabled sources. Live selection checks every story against the current registry, including previously stored stories. The enabled source must match the feed URL, name and publisher domain and have both `verified` and `publication_approved` explicitly set to JSON true. Only an authorized reviewer should change these flags after verifying feed identity, publisher terms and syndication rights. Revoking either flag blocks subsequent live selections. Neither flag verifies the facts in an article.
 
 Google News searches were removed to avoid overlapping indirect links. Ars Technica and The Hacker News via feed hosts are paused pending direct URL checks, and Cointelegraph is paused for editorial review. Added candidate feeds include OpenAI, MIT News, Ethereum Foundation, Stripe, ECB and Cloudflare. The two TechCrunch categories share a host delay.
 
@@ -138,7 +138,7 @@ Google News searches were removed to avoid overlapping indirect links. Ars Techn
 
 ### Per-article clearance
 
-The current Federal Reserve rate-decision path renders a fixed template from verified numeric facts. The `reviewed-copy` type supports other scoped first-party articles listed in the [approval proposal](APPROVAL_PROPOSAL.md). No source or article has been approved by this implementation. Rust Blog remains held pending support for required MIT notices.
+The current Federal Reserve rate-decision path renders a fixed template from verified numeric facts. The `reviewed-copy` type supports scoped first-party articles listed in the [approval proposal](APPROVAL_PROPOSAL.md). NCSC UK and NASA News articles were cleared and live-tested on Telegram and Discord on 2026-12-17. Discord delivery is implemented in `discord_delivery.py`, uses the same clearance gate and is off by default through `DISCORD_ENABLED`. Rust Blog remains held pending support for required MIT notices.
 
 A reviewed-copy record binds the canonical story ID, exact feed-content digest and canonical URL to a current review with a bounded expiry. It also requires separately written headline and summary, author, publisher, approved rights, a licence link where required, and a plain-text description of changes. Radar formats the notice and required link itself. Feed prose, investor data, related material and logos stay outside the rendered copy. Each destination rechecks the current registry and exact prepared copy immediately before sending.
 

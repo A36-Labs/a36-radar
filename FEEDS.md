@@ -1,5 +1,7 @@
 # Radar feed checks
 
+Update 2026-12-17: the registry has since grown to 91 sources, and NCSC UK and NASA News are publication-approved within their scoped rights. The table below is the original 2026-12-16 register and is kept as history.
+
 One supervised discovery sample on 2026-12-16 UTC. Only the feed and robots policy were requested. Each listed endpoint passed the current access check and returned HTTP 200 with at least one same-domain, timezone-dated entry within 30 days. Counts cover up to 35 items per feed. Fresh means the ordinary 14-hour news window, before editorial filtering. A single observation cannot establish ongoing reliability.
 
 **No live approvals.** This register preserves the original discovery sample. Of 62 feeds, 50 passed that sample. Twelve were already paused. A further nine now have access holds, leaving 41 discovery-enabled. See the [offline approval proposal](APPROVAL_PROPOSAL.md).
