@@ -2911,6 +2911,7 @@
   "recent_categories": [
     "AI & Agents",
     "AI & Agents",
+    "AI & Agents",
     "Startups & Funding",
     "AI & Agents",
     "Startups & Funding",
@@ -2925,10 +2926,10 @@
     "Web3 & Digital Assets",
     "Fintech & Payments",
     "AI & Agents",
-    "Startups & Funding",
-    "Frontier Tech"
+    "Startups & Funding"
   ],
   "recent_sources": [
+    "SiliconANGLE",
     "Decrypt",
     "SiliconANGLE",
     "SiliconANGLE",
@@ -2945,8 +2946,7 @@
     "Decrypt",
     "TechCabal",
     "SiliconANGLE",
-    "TechCabal",
-    "NASA News"
+    "TechCabal"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -3588,9 +3588,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798146666,
       "feed": "https://siliconangle.com/feed/",
@@ -3599,7 +3599,30 @@
       "importance": 36,
       "investors": null,
       "legacy_id": "ee62f522c5a6e2ece06ccde1d7c51dcfa38b1ff188d18338c667a1feb7b8cac9",
+      "public_post": {
+        "digest": "2f31dc4afea24072b38c95f8741e470a05005db31650e2865db5395a53d4252b",
+        "headline": "OpenAI resumes use of experimental model that organized AI agent wedding",
+        "headline_link": true,
+        "score": 56,
+        "source": "SiliconANGLE",
+        "summary": "OpenAI Group PBC has resumed its use of a large language model that organized a virtual wedding and composed music without being asked to do so."
+      },
       "published": 1798146544,
+      "receipts": {
+        "channel": {
+          "message_id": 996,
+          "sent_at": 1798146684
+        },
+        "community": {
+          "message_id": 3082,
+          "sent_at": 1798146680
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1585766885373382778,
+          "sent_at": 1798146687
+        }
+      },
       "related": [],
       "source": "SiliconANGLE",
       "stage": null,
