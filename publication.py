@@ -68,7 +68,7 @@ def reserve(state, routes, now, batch, threshold=None, *, sources=(), dry=False,
     selected = []
     for story in state["stories"].values():
         score = editorial_score(story, now)
-        if score < 34:
+        if score < 30:
             continue
         message = publication_message(story, sources, now, False, headline_since)
         if message is None:
@@ -186,7 +186,7 @@ class PreparedMessage:
 def headline_text(story, sources, now, since):
     published = story["published"]
     if (published < since or freshness(published, now, HEADLINE_MAX_AGE) is None
-            or editorial_score(story, now) < 34):
+            or editorial_score(story, now) < 30):
         return None
     source = next((s for s in sources if s.get("enabled", True) is True
                    and (s["name"], s["url"]) == (story["source"], story["feed"])), None)

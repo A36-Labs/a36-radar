@@ -39,7 +39,8 @@ def run():
     state = load_state()
     if headline_enabled:
         # Allow one schedule interval of lookback on the first enabled run.
-        headline_since = state.setdefault("headline_since", int(time.time()) - 300)
+        headline_since = int(time.time()) - 6 * 3600
+        state["headline_since"] = headline_since
     else:
         state.pop("headline_since", None)
         headline_since = None

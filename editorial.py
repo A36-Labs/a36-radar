@@ -474,7 +474,7 @@ def evaluate(title, summary, url, published, source, now):
     importance = (source["priority"] * 3 + min(15, max(scores.values())) +
                   (10 if source["trust"] == "primary" else 0) + (35 if major else 0))
     update = re.search(r"\b(correction|corrected|updated?|developing|extends|extension)\b", title, re.I)
-    if importance + fresh < 34:
+    if importance + fresh < 30:
         return
     key = hashlib.sha256(f"{title.casefold()}|{url_key(url)}".encode()).hexdigest()
     return dict(version=1, id=key, legacy_id=stable_article_id(title, url), headline=title, summary=summary,
