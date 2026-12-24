@@ -2898,6 +2898,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Startups & Funding",
     "Frontier Tech",
     "Cybersecurity & Cloud",
     "Markets, IPOs & M&A",
@@ -2914,10 +2915,10 @@
     "Frontier Tech",
     "Markets, IPOs & M&A",
     "VC & Accelerators",
-    "Startups & Funding",
-    "Cybersecurity & Cloud"
+    "Startups & Funding"
   ],
   "recent_sources": [
+    "TechCabal",
     "NASA News",
     "NCSC UK",
     "Insurance Business",
@@ -2934,8 +2935,7 @@
     "FF News",
     "Reuters",
     "ITWeb",
-    "Crypto Briefing",
-    "Cybernews"
+    "Crypto Briefing"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -3213,9 +3213,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798114339,
       "feed": "https://techcabal.com/feed/",
@@ -3225,6 +3225,21 @@
       "investors": null,
       "legacy_id": "4719db26fbcd2b6932e1247064d4a16606945f6ac038d5fa1ae6b464c39e0a37",
       "published": 1798112302,
+      "receipts": {
+        "channel": {
+          "message_id": 979,
+          "sent_at": 1798114363
+        },
+        "community": {
+          "message_id": 3040,
+          "sent_at": 1798114358
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1585631320644653113,
+          "sent_at": 1798114366
+        }
+      },
       "related": [],
       "source": "TechCabal",
       "stage": null,
