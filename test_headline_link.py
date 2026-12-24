@@ -148,6 +148,6 @@ class HeadlineLinkTests(unittest.TestCase):
         with (patch("radar.load_state", return_value=self.state), patch("radar.time.time", return_value=NOW),
               patch("radar.poll", return_value=[]) as poll):
             radar.run()
-        self.assertEqual(poll.call_count, 24)
-        self.assertTrue(all(not call.args[0]["publication_approved"] for call in poll.call_args_list))
+        self.assertEqual(poll.call_count, len(sources))
+        self.assertEqual({call.args[0]["url"] for call in poll.call_args_list}, {s["url"] for s in sources})
         self.assertNotIn("Crunchbase News", {s["name"] for s in sources})

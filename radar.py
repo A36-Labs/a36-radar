@@ -35,7 +35,7 @@ def run():
     headline_enabled = flag("HEADLINE_LINK_ENABLED")
     routes = destinations(dry)
     batch = number("MAX_POSTS_PER_RUN", 3, 1, 10)
-    feed_limit = number("MAX_FEEDS_PER_RUN", 24, 1, 30)
+    feed_limit = number("MAX_FEEDS_PER_RUN", 91, 1, 91)
     state = load_state()
     if headline_enabled:
         # Allow one schedule interval of lookback on the first enabled run.
@@ -47,7 +47,8 @@ def run():
     candidates = []
     sources.sort(key=lambda s: state["health"].get(s["url"], {}).get("next", 0))
     started = time.monotonic()
-    due = (s for s in sources if state["health"].get(s["url"], {}).get("next", 0) <= time.time())
+    due = sources if feed_limit >= len(sources) else (
+        s for s in sources if state["health"].get(s["url"], {}).get("next", 0) <= time.time())
     for index, source in enumerate(due):
         if index >= feed_limit or time.monotonic() - started > 180:
             break
