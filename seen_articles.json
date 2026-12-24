@@ -2909,6 +2909,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Startups & Funding",
     "AI & Agents",
     "Startups & Funding",
     "AI & Agents",
@@ -2925,10 +2926,10 @@
     "Cybersecurity & Cloud",
     "Markets, IPOs & M&A",
     "AI & Agents",
-    "Policy & Regulation",
-    "Fintech & Payments"
+    "Policy & Regulation"
   ],
   "recent_sources": [
+    "SiliconANGLE",
     "SiliconANGLE",
     "SiliconANGLE",
     "Stack Overflow Blog",
@@ -2945,8 +2946,7 @@
     "NCSC UK",
     "Insurance Business",
     "MLQ.ai",
-    "SEC Press Releases",
-    "Africa Business Communities"
+    "SEC Press Releases"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -3413,9 +3413,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798130472,
       "feed": "https://siliconangle.com/feed/",
@@ -3424,7 +3424,30 @@
       "importance": 36,
       "investors": null,
       "legacy_id": "5e2affa5963a134f036ffed57bad798fad1a51d775847b552409408c18c17b62",
+      "public_post": {
+        "digest": "cb52b838a4241ff97270111f36f60e1c558c7e7f0b4117a607d6a6366fb3f437",
+        "headline": "Italian startup BionIT raises $7.2M to adapt its bionic hands for robotics",
+        "headline_link": true,
+        "score": 37,
+        "source": "SiliconANGLE",
+        "summary": "The linked coverage focuses on startup activity and financing."
+      },
       "published": 1798046104,
+      "receipts": {
+        "channel": {
+          "message_id": 991,
+          "sent_at": 1798131086
+        },
+        "community": {
+          "message_id": 3075,
+          "sent_at": 1798131082
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1585701463370506422,
+          "sent_at": 1798131089
+        }
+      },
       "related": [],
       "source": "SiliconANGLE",
       "stage": null,
