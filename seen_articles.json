@@ -2899,6 +2899,7 @@
   ],
   "recent_categories": [
     "Web3 & Digital Assets",
+    "Web3 & Digital Assets",
     "Fintech & Payments",
     "AI & Agents",
     "Startups & Funding",
@@ -2914,10 +2915,10 @@
     "Cybersecurity & Cloud",
     "Policy & Regulation",
     "Cybersecurity & Cloud",
-    "Startups & Funding",
-    "Frontier Tech"
+    "Startups & Funding"
   ],
   "recent_sources": [
+    "Decrypt",
     "Decrypt",
     "TechCabal",
     "SiliconANGLE",
@@ -2934,8 +2935,7 @@
     "The Register",
     "Blue Virginia",
     "BleepingComputer",
-    "TechCrunch Startups",
-    "FF News"
+    "TechCrunch Startups"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -3437,9 +3437,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798121164,
       "feed": "https://decrypt.co/feed",
@@ -3449,6 +3449,21 @@
       "investors": null,
       "legacy_id": "103383bbee36da760b35aed45e5a8617ce56e94431097247e80d21230289724c",
       "published": 1798120863,
+      "receipts": {
+        "channel": {
+          "message_id": 983,
+          "sent_at": 1798121184
+        },
+        "community": {
+          "message_id": 3048,
+          "sent_at": 1798121180
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1585659931720294431,
+          "sent_at": 1798121187
+        }
+      },
       "related": [],
       "source": "Decrypt",
       "stage": null,
