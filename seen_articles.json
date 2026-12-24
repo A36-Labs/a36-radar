@@ -2909,6 +2909,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Startups & Funding",
     "AI & Agents",
     "Startups & Funding",
     "AI & Agents",
@@ -2925,10 +2926,10 @@
     "Startups & Funding",
     "Frontier Tech",
     "Cybersecurity & Cloud",
-    "Markets, IPOs & M&A",
-    "AI & Agents"
+    "Markets, IPOs & M&A"
   ],
   "recent_sources": [
+    "SiliconANGLE",
     "SiliconANGLE",
     "SiliconANGLE",
     "SiliconANGLE",
@@ -2945,8 +2946,7 @@
     "TechCabal",
     "NASA News",
     "NCSC UK",
-    "Insurance Business",
-    "MLQ.ai"
+    "Insurance Business"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -3287,9 +3287,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798130472,
       "feed": "https://siliconangle.com/feed/",
@@ -3298,7 +3298,30 @@
       "importance": 26,
       "investors": null,
       "legacy_id": "57b14a134d917a6bfaabf51ff06239cbbbf3e442ccfeb67f139a2626182330c0",
+      "public_post": {
+        "digest": "8c140c60eff9390692ffafc01269c3a124a52a68f0bf47c9beeaefe919f6bd5d",
+        "headline": "SpaceX admits to throttling Ukraine’s access to Starlink over unauthorized drone attacks",
+        "headline_link": true,
+        "score": 35,
+        "source": "SiliconANGLE",
+        "summary": "Elon Musk’s Space Exploration Technologies Corp."
+      },
       "published": 1798081707,
+      "receipts": {
+        "channel": {
+          "message_id": 993,
+          "sent_at": 1798131685
+        },
+        "community": {
+          "message_id": 3077,
+          "sent_at": 1798131681
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1585703973921489079,
+          "sent_at": 1798131688
+        }
+      },
       "related": [],
       "source": "SiliconANGLE",
       "stage": null,
