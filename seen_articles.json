@@ -2910,6 +2910,7 @@
   ],
   "recent_categories": [
     "AI & Agents",
+    "AI & Agents",
     "Startups & Funding",
     "AI & Agents",
     "Startups & Funding",
@@ -2925,10 +2926,10 @@
     "Fintech & Payments",
     "AI & Agents",
     "Startups & Funding",
-    "Frontier Tech",
-    "Cybersecurity & Cloud"
+    "Frontier Tech"
   ],
   "recent_sources": [
+    "Decrypt",
     "SiliconANGLE",
     "SiliconANGLE",
     "SiliconANGLE",
@@ -2945,8 +2946,7 @@
     "TechCabal",
     "SiliconANGLE",
     "TechCabal",
-    "NASA News",
-    "NCSC UK"
+    "NASA News"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -3767,9 +3767,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798135561,
       "feed": "https://decrypt.co/feed",
@@ -3778,7 +3778,30 @@
       "importance": 28,
       "investors": null,
       "legacy_id": "f9809356894725e1e69063a55c2289b790beaff4a5980a9a14008eff6f0f4983",
+      "public_post": {
+        "digest": "34dd7d50cc810d64a736ce1a384241e6a3bf8902f0311cb1b571c08cecbdaa02",
+        "headline": "The Best AI Large Language Models of 2026",
+        "headline_link": true,
+        "score": 48,
+        "source": "Decrypt",
+        "summary": "From building apps with natural language to writing fiction and running autonomous agents, these are our favorite AI models of 2026, including affordable and uncensored alternatives to the industry giants."
+      },
       "published": 1798135263,
+      "receipts": {
+        "channel": {
+          "message_id": 995,
+          "sent_at": 1798135583
+        },
+        "community": {
+          "message_id": 3079,
+          "sent_at": 1798135579
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1585720323624534136,
+          "sent_at": 1798135586
+        }
+      },
       "related": [],
       "source": "Decrypt",
       "stage": null,
