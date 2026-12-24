@@ -2909,6 +2909,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "AI & Agents",
     "Startups & Funding",
     "AI & Agents",
     "Web3 & Digital Assets",
@@ -2925,10 +2926,10 @@
     "Markets, IPOs & M&A",
     "AI & Agents",
     "Policy & Regulation",
-    "Fintech & Payments",
-    "Startups & Funding"
+    "Fintech & Payments"
   ],
   "recent_sources": [
+    "SiliconANGLE",
     "SiliconANGLE",
     "Stack Overflow Blog",
     "Decrypt",
@@ -2945,8 +2946,7 @@
     "Insurance Business",
     "MLQ.ai",
     "SEC Press Releases",
-    "Africa Business Communities",
-    "Wowtale"
+    "Africa Business Communities"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -3236,9 +3236,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798130472,
       "feed": "https://siliconangle.com/feed/",
@@ -3247,7 +3247,30 @@
       "importance": 33,
       "investors": null,
       "legacy_id": "be4145d2f8a077ffc18ecc6d7333697ac94a58e7d25feb1249d44bb1d3f72775",
+      "public_post": {
+        "digest": "075c100201bdd049e670030c0a2a5a758ea3790c1e71958c35dfd3e16bc11a99",
+        "headline": "ChatGPT, Gemini and Claude took 86% of new AI tool web visits, OneLittleWeb finds",
+        "headline_link": true,
+        "score": 39,
+        "source": "SiliconANGLE",
+        "summary": "A new report from search engine optimization agency OneLittleWeb has found that three chatbots accounted for 86% of the growth in web visits to artificial intelligence tools over the past year."
+      },
       "published": 1798069100,
+      "receipts": {
+        "channel": {
+          "message_id": 990,
+          "sent_at": 1798130783
+        },
+        "community": {
+          "message_id": 3074,
+          "sent_at": 1798130779
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1585700194031374506,
+          "sent_at": 1798130787
+        }
+      },
       "related": [],
       "source": "SiliconANGLE",
       "stage": null,
