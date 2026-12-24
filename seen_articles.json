@@ -12,6 +12,26 @@
       "status": 200,
       "success": 1797459848
     },
+    "https://bitcoinops.org/feed.xml": {
+      "ETag": "\"bf017c4716652c958503bfebd2387db7-ssl\"",
+      "Last-Modified": "",
+      "failures": 0,
+      "latest": 0,
+      "minutes": 60,
+      "next": 1798110779,
+      "status": 200,
+      "success": 1798107179
+    },
+    "https://blog.okfn.org/feed/": {
+      "ETag": "\"fd906fbb1cf9e679d19bc51b5da8b797\"",
+      "Last-Modified": "Tue, 22 Dec 2026 20:11:46 GMT",
+      "failures": 0,
+      "latest": 0,
+      "minutes": 60,
+      "next": 1798110775,
+      "status": 200,
+      "success": 1798107175
+    },
     "https://blog.python.org/feeds/posts/default": {
       "ETag": "\"6b218451-5ef3\"",
       "Last-Modified": "Tue, 15 Dec 2026 18:17:53 GMT",
@@ -41,6 +61,16 @@
       "next": 1797454463,
       "status": 200,
       "success": 1797454043
+    },
+    "https://diff.wikimedia.org/feed/": {
+      "ETag": "\"c8c525de4eb2e6f9de876849f2ad8340\"",
+      "Last-Modified": "Thu, 24 Dec 2026 09:00:15 GMT",
+      "failures": 0,
+      "latest": 0,
+      "minutes": 60,
+      "next": 1798110776,
+      "status": 200,
+      "success": 1798107176
     },
     "https://disruptafrica.com/feed/": {
       "ETag": "\"e13d86b9449086401d9c6ed11540a14c\"",
@@ -81,6 +111,26 @@
       "next": 1797457645,
       "status": 200,
       "success": 1797454045
+    },
+    "https://nodejs.org/en/feed/blog.xml": {
+      "ETag": "",
+      "Last-Modified": "",
+      "failures": 0,
+      "latest": 0,
+      "minutes": 60,
+      "next": 1798110775,
+      "status": 200,
+      "success": 1798107175
+    },
+    "https://opensource.googleblog.com/feeds/posts/default?alt=rss": {
+      "ETag": "",
+      "Last-Modified": "Wed, 23 Dec 2026 22:24:58 GMT",
+      "failures": 0,
+      "latest": 0,
+      "minutes": 60,
+      "next": 1798110777,
+      "status": 200,
+      "success": 1798107177
     },
     "https://opensource.org/feed": {
       "ETag": "W/\"4bf0087cf482b6d43107673800ba906e\"",
@@ -132,6 +182,16 @@
       "status": 200,
       "success": 1797459852
     },
+    "https://spacenews.com/feed/": {
+      "ETag": "\"33719476d8ef7c145db0f0c6cc871906\"",
+      "Last-Modified": "Wed, 23 Dec 2026 18:21:31 GMT",
+      "failures": 0,
+      "latest": 0,
+      "minutes": 60,
+      "next": 1798110780,
+      "status": 200,
+      "success": 1798107180
+    },
     "https://stackoverflow.blog/feed/": {
       "ETag": "\"3b60bd4a802166b9d7fdab6031153410-ssl\"",
       "Last-Modified": "",
@@ -170,6 +230,16 @@
       "status": 200,
       "success": 1797459850
     },
+    "https://www.djangoproject.com/rss/weblog/": {
+      "ETag": "",
+      "Last-Modified": "Tue, 22 Dec 2026 20:24:39 GMT",
+      "failures": 0,
+      "latest": 0,
+      "minutes": 60,
+      "next": 1798110776,
+      "status": 200,
+      "success": 1798107176
+    },
     "https://www.ecb.europa.eu/rss/press.html": {
       "next": 1797454049,
       "status": "deferred"
@@ -185,24 +255,44 @@
       "success": 1797459851
     },
     "https://www.nasa.gov/news-release/feed/": {
-      "ETag": "\"dd077981b319ae0579c828399426a166\"",
-      "Last-Modified": "Wed, 16 Dec 2026 22:02:16 GMT",
+      "ETag": "\"757e2b1bddf61aa777aff40f2987da4b\"",
+      "Last-Modified": "Thu, 24 Dec 2026 05:40:13 GMT",
       "failures": 0,
       "latest": 1797439501,
-      "minutes": 15,
-      "next": 1797460747,
+      "minutes": 30,
+      "next": 1798108975,
       "status": 200,
-      "success": 1797459847
+      "success": 1798107175
     },
     "https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml": {
-      "ETag": "\"1797437633\"",
-      "Last-Modified": "Wed, 16 Dec 2026 16:13:53 GMT",
+      "ETag": "\"1797848047\"",
+      "Last-Modified": "Mon, 21 Dec 2026 10:14:07 GMT",
       "failures": 0,
       "latest": 1797422400,
-      "minutes": 30,
-      "next": 1797461647,
-      "status": 304,
-      "success": 1797459847
+      "minutes": 60,
+      "next": 1798110775,
+      "status": 200,
+      "success": 1798107175
+    },
+    "https://www.postgresql.org/news.rss": {
+      "ETag": "",
+      "Last-Modified": "Wed, 23 Dec 2026 00:00:00 GMT",
+      "failures": 0,
+      "latest": 0,
+      "minutes": 60,
+      "next": 1798110777,
+      "status": 200,
+      "success": 1798107177
+    },
+    "https://www.schneier.com/feed/atom/": {
+      "ETag": "\"f71ac43c6d9c237856ff2162d2ead675\"",
+      "Last-Modified": "Wed, 23 Dec 2026 12:01:42 GMT",
+      "failures": 0,
+      "latest": 0,
+      "minutes": 60,
+      "next": 1798110779,
+      "status": 200,
+      "success": 1798107179
     },
     "https://www.ycombinator.com/blog/rss": {
       "ETag": "W/\"d91092deaa4d947cdd2045bdeb02e7f1\"",
@@ -213,6 +303,16 @@
       "next": 1797455842,
       "status": 200,
       "success": 1797454042
+    },
+    "https://zfnd.org/feed/": {
+      "ETag": "\"6b2c0b1d-3024\"",
+      "Last-Modified": "Wed, 23 Dec 2026 17:55:41 GMT",
+      "failures": 0,
+      "latest": 0,
+      "minutes": 60,
+      "next": 1798110778,
+      "status": 200,
+      "success": 1798107178
     }
   },
   "hosts": {
@@ -222,6 +322,23 @@
         "User-agent: *"
       ],
       "next": 1797459849
+    },
+    "bitcoinops.org": {
+      "expires": 1798128779,
+      "lines": [],
+      "next": 1798107180
+    },
+    "blog.okfn.org": {
+      "expires": 1798128775,
+      "lines": [
+        "User-agent: *",
+        "Disallow: /wp-admin/",
+        "Allow: /wp-admin/admin-ajax.php",
+        "",
+        "Sitemap: https://blog.okfn.org/sitemap.xml",
+        "Sitemap: https://blog.okfn.org/sitemap.rss"
+      ],
+      "next": 1798107176
     },
     "blog.python.org": {
       "expires": 1797481447,
@@ -250,6 +367,17 @@
         ""
       ],
       "next": 1797454044
+    },
+    "diff.wikimedia.org": {
+      "expires": 1798128776,
+      "lines": [
+        "Sitemap: https://diff.wikimedia.org/sitemap.xml",
+        "Sitemap: https://diff.wikimedia.org/news-sitemap.xml",
+        "User-agent: *",
+        "Disallow: /wp-admin/",
+        "Allow: /wp-admin/admin-ajax.php"
+      ],
+      "next": 1798107177
     },
     "disruptafrica.com": {
       "expires": 1797481452,
@@ -287,6 +415,26 @@
         "Disallow: /wp-admin/"
       ],
       "next": 1797454046
+    },
+    "nodejs.org": {
+      "expires": 1798128775,
+      "lines": [
+        "User-Agent: *",
+        "Allow: /dist/latest/",
+        "Allow: /dist/latest/docs/api/",
+        "Allow: /api/",
+        "Disallow: /dist/",
+        "Disallow: /docs/",
+        "",
+        "Sitemap: https://nodejs.org/sitemap.xml",
+        "Sitemap: https://nodejs.org/learn/sitemap.xml"
+      ],
+      "next": 1798107176
+    },
+    "opensource.googleblog.com": {
+      "expires": 1798128777,
+      "lines": [],
+      "next": 1798107178
     },
     "opensource.org": {
       "expires": 1797481452,
@@ -351,6 +499,71 @@
         "Sitemap: https://siliconangle.com/sitemap_index.xml"
       ],
       "next": 1797459853
+    },
+    "spacenews.com": {
+      "expires": 1798128780,
+      "lines": [
+        "User-agent: PerplexityBot",
+        "Disallow: /",
+        "",
+        "User-agent: GPTBot",
+        "Disallow: /",
+        "",
+        "User-agent: ChatGPT-User",
+        "Disallow: /",
+        "",
+        "User-agent: CCBot",
+        "Disallow: /",
+        "",
+        "User-agent: Google-Extended",
+        "Disallow: /",
+        "",
+        "User-agent: GoogleOther",
+        "Disallow: /",
+        "",
+        "User-agent: YandexBot",
+        "Disallow: /",
+        "",
+        "User-agent: Baiduspider",
+        "Disallow: /",
+        "",
+        "User-agent: Go-http-client",
+        "Disallow: /",
+        "",
+        "User-agent: python-requests",
+        "Disallow: /",
+        "",
+        "User-agent: Python",
+        "Disallow: /",
+        "",
+        "User-agent: AhrefsBot",
+        "Disallow: /",
+        "",
+        "User-agent: Jetty",
+        "Disallow: /",
+        "",
+        "User-agent: ClaudeBot",
+        "Disallow: /",
+        "",
+        "User-agent: Claude-User",
+        "Disallow: /",
+        "",
+        "User-agent: Claude-SearchBot",
+        "Disallow: /",
+        "",
+        "User-agent: Bytespider",
+        "Disallow: /",
+        "",
+        "User-agent: Meta-ExternalAgent",
+        "Disallow: /",
+        "",
+        "User-agent: OAI-SearchBot",
+        "Disallow: /",
+        "",
+        "User-agent: __usage_ai-training",
+        "Disallow: /"
+      ],
+      "next": 1798107181
     },
     "stackoverflow.blog": {
       "expires": 1797475643,
@@ -468,6 +681,15 @@
       ],
       "next": 1797459851
     },
+    "www.djangoproject.com": {
+      "expires": 1798128776,
+      "lines": [
+        "User-agent: *",
+        "Disallow: /admin",
+        "Disallow: /checklists"
+      ],
+      "next": 1798107177
+    },
     "www.ecb.europa.eu": {
       "expires": 1797475644,
       "lines": [
@@ -515,7 +737,7 @@
       "next": 1797459852
     },
     "www.nasa.gov": {
-      "expires": 1797481447,
+      "expires": 1798128775,
       "lines": [
         "User-agent: usasearch",
         "Crawl-delay: 1",
@@ -524,12 +746,52 @@
         "User-agent: *",
         "Allow: /"
       ],
-      "next": 1797459848
+      "next": 1798107176
     },
     "www.ncsc.gov.uk": {
-      "expires": 1797475642,
+      "expires": 1798128775,
       "lines": [],
-      "next": 1797459848
+      "next": 1798107176
+    },
+    "www.postgresql.org": {
+      "expires": 1798128777,
+      "lines": [
+        "User-agent: *",
+        "Disallow: /admin/",
+        "Disallow: /account/",
+        "Disallow: /docs/devel/",
+        "Disallow: /list/",
+        "Disallow: /search/",
+        "Disallow: /message-id/raw/",
+        "Disallow: /message-id/flat/",
+        "Disallow: /message-id/resend/",
+        "Disallow: /message-id/mbox/",
+        "",
+        "Sitemap: https://www.postgresql.org/sitemap.xml"
+      ],
+      "next": 1798107178
+    },
+    "www.schneier.com": {
+      "expires": 1798128779,
+      "lines": [
+        "User-agent: *",
+        "Disallow: /wp-content/uploads/wc-logs/",
+        "Disallow: /wp-content/uploads/woocommerce_transient_files/",
+        "Disallow: /wp-content/uploads/woocommerce_uploads/",
+        "Disallow: /*?add-to-cart=",
+        "Disallow: /*?*add-to-cart=",
+        "Disallow: /wp-admin/",
+        "Allow: /wp-admin/admin-ajax.php",
+        "",
+        "User-agent: *",
+        "Disallow: /wp-content/uploads/wpforms/",
+        "",
+        "User-agent: *",
+        "Disallow:",
+        "",
+        "Sitemap: https://www.schneier.com/sitemap_index.xml"
+      ],
+      "next": 1798107180
     },
     "www.ycombinator.com": {
       "expires": 1797475642,
@@ -552,6 +814,16 @@
         "Allow: /verify/*"
       ],
       "next": 1797454043
+    },
+    "zfnd.org": {
+      "expires": 1798128778,
+      "lines": [
+        "User-agent: *",
+        "Allow: /",
+        "",
+        "Sitemap: https://zfnd.org/sitemap.xml"
+      ],
+      "next": 1798107179
     }
   },
   "last_post_at": 1797414804.895449,
@@ -997,255 +1269,6 @@
     "fda633a48690b5d14b213794640f209d3790b3f211d1c8d68551b59436cf0dde": 1794675575.2127373,
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d": 1794100790.5946603
   },
-  "stories": {
-    "24eee0d0d9d08a6e7bb562f21d4c47560a73094bb73fb512b1ed274578e9d1aa": {
-      "amount": null,
-      "category": "Web3 & Digital Assets",
-      "company": null,
-      "currency": null,
-      "delivery": {},
-      "discovered": 1797454043,
-      "feed": "https://decrypt.co/feed",
-      "headline": "Chinese Researcher Uses OpenAI to Attack Bitcoin's Cryptography—Should Holders Be Worried?",
-      "id": "24eee0d0d9d08a6e7bb562f21d4c47560a73094bb73fb512b1ed274578e9d1aa",
-      "importance": 33,
-      "investors": null,
-      "legacy_id": "d4eaca697bb2fb752422484592dfe74877134f8416a9f7f93e1f6821f17f9922",
-      "published": 1797453363,
-      "related": [],
-      "source": "Decrypt",
-      "stage": null,
-      "summary": "A Tsinghua researcher says GPT-6.3 Astra found a new way to attack the mathematics behind Bitcoin's signatures without quantum computers.",
-      "trust": "journalism",
-      "update": null,
-      "url": "https://decrypt.co/385258/chinese-researcher-uses-openai-attack-bitcoin-cryptography",
-      "verification": "single-source",
-      "version": 1
-    },
-    "3d5b2376629759674a8092d94b2e70e4826be8572e2635af6da4ae3ff3a13a00": {
-      "amount": null,
-      "category": "Cybersecurity & Cloud",
-      "company": null,
-      "currency": null,
-      "delivery": {
-        "channel": "sent",
-        "community": "sent"
-      },
-      "discovered": 1797454042,
-      "feed": "https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml",
-      "headline": "Supporting the UK through the migration to post-quantum cryptography",
-      "id": "3d5b2376629759674a8092d94b2e70e4826be8572e2635af6da4ae3ff3a13a00",
-      "importance": 43,
-      "investors": null,
-      "legacy_id": "c62897199077d031a4452f453d5b21ef53b43888a392159660334b564927a372",
-      "published": 1797422400,
-      "receipts": {
-        "channel": {
-          "message_id": 977,
-          "sent_at": 1797454052
-        },
-        "community": {
-          "message_id": 3027,
-          "sent_at": 1797454049
-        }
-      },
-      "related": [],
-      "source": "NCSC UK",
-      "stage": null,
-      "summary": "How the NCSC will help organisations renew focus on PQC migration.",
-      "trust": "primary",
-      "update": null,
-      "url": "https://www.ncsc.gov.uk/blogs/supporting-the-uk-through-the-migration-to-post-quantum-cryptography",
-      "verification": "single-source",
-      "version": 1
-    },
-    "4b390e17d5122486a1d91fd95ac2b629c8a5898d5452b21ec6fac77060c1e14c": {
-      "amount": null,
-      "category": "AI & Agents",
-      "company": "Eightfold AI",
-      "currency": null,
-      "delivery": {},
-      "discovered": 1797459852,
-      "feed": "https://siliconangle.com/feed/",
-      "headline": "Eightfold AI launches workforce intelligence that puts enterprise skill and talent knowledge to work",
-      "id": "4b390e17d5122486a1d91fd95ac2b629c8a5898d5452b21ec6fac77060c1e14c",
-      "importance": 30,
-      "investors": null,
-      "legacy_id": "6619ff013cb583352be1a3f88e3f68c5e8cc93311464248d612f89d142a19f27",
-      "published": 1797436859,
-      "related": [],
-      "source": "SiliconANGLE",
-      "stage": null,
-      "summary": "Eightfold AI Inc., the developer of an artificial intelligence-powered workforce talent management system, today announced the launch of Workforce Intelligence, the next iteration of its platform that brings together talent intelligence, AI agent profiles and embedded work design alongside…",
-      "trust": "journalism",
-      "update": null,
-      "url": "https://siliconangle.com/2026/12/16/eightfold-ai-launches-workforce-intelligence-that-puts-enterprise-skill-and-talent-knowledge-to-work",
-      "verification": "single-source",
-      "version": 1
-    },
-    "5e748abb8ee57134817e859293caf9efd7e4f4f34998f66e4829f1db2f1e3fa4": {
-      "amount": null,
-      "category": "Startups & Funding",
-      "company": null,
-      "currency": null,
-      "delivery": {},
-      "discovered": 1797459852,
-      "feed": "https://sifted.eu/feed",
-      "headline": "SpaceX alum raises $10m pre-seed to launch low-cost missions to Mars",
-      "id": "5e748abb8ee57134817e859293caf9efd7e4f4f34998f66e4829f1db2f1e3fa4",
-      "importance": 36,
-      "investors": null,
-      "legacy_id": "0fbe522dbee3ae9b55f6e6756682a6b01685eb054ff0f0735ceec3548b6e8340",
-      "published": 1797436403,
-      "related": [],
-      "source": "Sifted",
-      "stage": null,
-      "summary": "",
-      "trust": "journalism",
-      "update": null,
-      "url": "https://sifted.eu/articles/lore-space-spacex-alum-pre-seed-round",
-      "verification": "single-source",
-      "version": 1
-    },
-    "7a3e9b91da57b1a1eb3311601af85ad1c90aa35fd3ac3008804cfc1a85227fd9": {
-      "amount": "$10.35M",
-      "category": "Startups & Funding",
-      "company": "AmericanFortress",
-      "currency": null,
-      "delivery": {},
-      "discovered": 1797459852,
-      "feed": "https://siliconangle.com/feed/",
-      "headline": "AmericanFortress raises $10.35M in funding to prevent quantum attacks on bitcoin",
-      "id": "7a3e9b91da57b1a1eb3311601af85ad1c90aa35fd3ac3008804cfc1a85227fd9",
-      "importance": 36,
-      "investors": null,
-      "legacy_id": "a5510d754f6777250da2195891eddcf8d86229d9a055d588cab29b0954416616",
-      "published": 1797433218,
-      "related": [],
-      "source": "SiliconANGLE",
-      "stage": null,
-      "summary": "It has been a rough few weeks for the cryptocurrency industry, which has been rocked by fears that future quantum computers may soon be able to crack the complex encryption protocols it’s built on, but a startup called AmericanFortress is coming to the rescue after raising fresh funding at a…",
-      "trust": "journalism",
-      "update": null,
-      "url": "https://siliconangle.com/2026/12/16/americanfortress-raises-10-35m-in-funding-to-prevent-quantum-attacks-on-bitcoin",
-      "verification": "single-source",
-      "version": 1
-    },
-    "a1c6b7e7abab86f65027b01269700737b3117658ecf35c3c3ab31951a2fccf31": {
-      "amount": null,
-      "category": "Startups & Funding",
-      "company": null,
-      "currency": null,
-      "delivery": {},
-      "discovered": 1797459852,
-      "feed": "https://sifted.eu/feed",
-      "headline": "Credit card fintech Yonder raises £38m in fresh funding round as it eyes international expansion",
-      "id": "a1c6b7e7abab86f65027b01269700737b3117658ecf35c3c3ab31951a2fccf31",
-      "importance": 36,
-      "investors": null,
-      "legacy_id": "157a5bbb623eebaeb1246748dc053c81070a0792910633e3df16231dd266c008",
-      "published": 1797431109,
-      "related": [],
-      "source": "Sifted",
-      "stage": null,
-      "summary": "",
-      "trust": "journalism",
-      "update": null,
-      "url": "https://sifted.eu/articles/credit-card-fintech-yonder-raises-38m-in-fresh-funding-round-as-it-eyes-international-expansion",
-      "verification": "single-source",
-      "version": 1
-    },
-    "a484452442de37ee1e993bd01c5114ada15879110859199c067b256e01d16a23": {
-      "amount": null,
-      "category": "AI & Agents",
-      "company": "WitnessAI",
-      "currency": null,
-      "delivery": {},
-      "discovered": 1797459852,
-      "feed": "https://siliconangle.com/feed/",
-      "headline": "WitnessAI launches model to spot when people or AI agents break company policy",
-      "id": "a484452442de37ee1e993bd01c5114ada15879110859199c067b256e01d16a23",
-      "importance": 36,
-      "investors": null,
-      "legacy_id": "136fac412003983fedf5a27ff7266a891f2036f33f4c450f371bee4b1a02ebec",
-      "published": 1797429658,
-      "related": [],
-      "source": "SiliconANGLE",
-      "stage": null,
-      "summary": "Artificial intelligence security startup WitnessAI Inc.",
-      "trust": "journalism",
-      "update": null,
-      "url": "https://siliconangle.com/2026/12/16/witnessai-launches-model-to-spot-when-people-or-ai-agents-break-company-policy",
-      "verification": "single-source",
-      "version": 1
-    },
-    "dbc65b2d8c17f6d314b5d9a3d7f5c29cd85af3d079fc1f23957e15b0c520b8cf": {
-      "amount": null,
-      "category": "Frontier Tech",
-      "company": null,
-      "currency": null,
-      "delivery": {
-        "channel": "sent",
-        "community": "sent",
-        "discord": "sent"
-      },
-      "discovered": 1797459847,
-      "feed": "https://www.nasa.gov/news-release/feed/",
-      "headline": "OSIRIS-APEX Sees Earth from a Distance",
-      "id": "dbc65b2d8c17f6d314b5d9a3d7f5c29cd85af3d079fc1f23957e15b0c520b8cf",
-      "importance": 38,
-      "investors": null,
-      "legacy_id": "9506978ff8b5082aa19cd01a48be90c2095af29550985268ea7c70986c1d57ee",
-      "published": 1797439501,
-      "receipts": {
-        "channel": {
-          "message_id": 978,
-          "sent_at": 1797459861
-        },
-        "community": {
-          "message_id": 3028,
-          "sent_at": 1797459857
-        },
-        "discord": {
-          "channel_id": 1582876216514576395,
-          "message_id": 1582886141604925521,
-          "sent_at": 1797459865
-        }
-      },
-      "related": [],
-      "source": "NASA News",
-      "stage": null,
-      "summary": "NASA’s OSIRIS-APEX imaged Earth on Sept. 23, 2025, as it passed about 2,100 miles above the planet’s surface.",
-      "trust": "primary",
-      "update": null,
-      "url": "https://www.nasa.gov/image-article/osiris-apex-sees-earth-from-a-distance",
-      "verification": "single-source",
-      "version": 1
-    },
-    "fc3e4bb2991544c3f4465a13d8e6cc8daa7bffa7d1420476f39cb587ec504ea4": {
-      "amount": null,
-      "category": "Startups & Funding",
-      "company": null,
-      "currency": null,
-      "delivery": {},
-      "discovered": 1797459852,
-      "feed": "https://disruptafrica.com/feed/",
-      "headline": "Egyptian Islamic fintech Bokra raises $7.4m pre-Series A round ahead of Nigeria launch",
-      "id": "fc3e4bb2991544c3f4465a13d8e6cc8daa7bffa7d1420476f39cb587ec504ea4",
-      "importance": 36,
-      "investors": null,
-      "legacy_id": "8afb7649e643b7b41ab02b382253787af702df90af50c983ecc411866a07e376",
-      "published": 1797415314,
-      "related": [],
-      "source": "Disrupt Africa",
-      "stage": null,
-      "summary": "Egyptian Islamic fintech startup Bokra has raised US$7.4 million in pre-Series A funding as it prepares to expand into Nigeria.",
-      "trust": "journalism",
-      "update": null,
-      "url": "https://disruptafrica.com/2026/12/16/egyptian-islamic-fintech-bokra-raises-7-4m-pre-series-a-round-ahead-of-nigeria-launch",
-      "verification": "single-source",
-      "version": 1
-    }
-  },
+  "stories": {},
   "version": 2
 }
