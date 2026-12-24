@@ -2909,6 +2909,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "AI & Agents",
     "Web3 & Digital Assets",
     "Web3 & Digital Assets",
     "Web3 & Digital Assets",
@@ -2925,10 +2926,10 @@
     "Policy & Regulation",
     "Fintech & Payments",
     "Startups & Funding",
-    "Web3 & Digital Assets",
-    "Markets, IPOs & M&A"
+    "Web3 & Digital Assets"
   ],
   "recent_sources": [
+    "Stack Overflow Blog",
     "Decrypt",
     "Decrypt",
     "Decrypt",
@@ -2945,8 +2946,7 @@
     "SEC Press Releases",
     "Africa Business Communities",
     "Wowtale",
-    "Bitcoin News",
-    "The Defiant"
+    "Bitcoin News"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -3231,9 +3231,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798129591,
       "feed": "https://stackoverflow.blog/feed/",
@@ -3242,7 +3242,30 @@
       "importance": 41,
       "investors": null,
       "legacy_id": "57332573570708a5934c9a8b1ff9e4b94b98fd0bb2b02ced192feec965f76da5",
+      "public_post": {
+        "digest": "c6453cb316151eb945bc698405fc4ba749f63be9a2c2c8d5068a9b81e9cb0aa9",
+        "headline": "Agents on a leash: Agentic AI remains mostly single-agent and monitored at work",
+        "headline_link": true,
+        "score": 61,
+        "source": "Stack Overflow Blog",
+        "summary": "AI’s impact on software engineering continues, and more and more of that AI is packaged as agents as results from our newest pulse survey show agentic usage has almost doubled (59%) since we last asked about it in our annual Developer Survey."
+      },
       "published": 1798129218,
+      "receipts": {
+        "channel": {
+          "message_id": 988,
+          "sent_at": 1798129603
+        },
+        "community": {
+          "message_id": 3072,
+          "sent_at": 1798129599
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1585695244585013298,
+          "sent_at": 1798129607
+        }
+      },
       "related": [],
       "source": "Stack Overflow Blog",
       "stage": null,
