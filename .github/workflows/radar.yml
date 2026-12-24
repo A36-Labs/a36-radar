@@ -55,6 +55,7 @@ jobs:
           RSS_USER_AGENT: ${{ vars.RSS_USER_AGENT }}
           MAX_POSTS_PER_RUN: ${{ vars.MAX_POSTS_PER_RUN }}
           MAX_FEEDS_PER_RUN: ${{ vars.MAX_FEEDS_PER_RUN }}
+          HEADLINE_LINK_ENABLED: ${{ vars.HEADLINE_LINK_ENABLED }}
           GEMINI_ENABLED: "false"
           GEMINI_BUDGET: "0"
         run: python radar.py

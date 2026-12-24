@@ -1,15 +1,22 @@
 """Destination selection and service calls. Never log provider data or errors."""
+import html
 import json
 import os
 import re
 import time
 from dataclasses import dataclass
+from datetime import datetime, timezone
+from urllib.parse import parse_qsl
 
 import discord_delivery
-from editorial import MAX_CAPTION_LENGTH, approved_copy, content_digest, editorial_score, render_message
+from editorial import (MAX_CAPTION_LENGTH, approved_copy, content_digest, editorial_score, freshness,
+                       render_message, url_key)
 from snapshot import load_registry
 from storage import TELEGRAM_ROUTES
-from transport import request, retry_after
+from transport import checked_url, request, retry_after
+
+HEADLINE_MAX_AGE = 3600
+PRIVATE_QUERY_KEYS = {"token", "key", "signature", "auth", "access_token", "api_key"}
 
 
 def flag(key, default="false"):
@@ -55,24 +62,23 @@ def destinations(dry):
     return routes
 
 
-def reserve(state, routes, now, batch, threshold=None, *, sources=(), dry=False):
+def reserve(state, routes, now, batch, threshold=None, *, sources=(), dry=False, headline_since=None):
     # Legacy threshold is accepted for existing callers. All routes use the same score.
     sources = tuple(sources)
     selected = []
     for story in state["stories"].values():
-        copy = approved_copy(story, sources, now)
-        if copy is None:
-            continue
         score = editorial_score(story, now)
         if score < 34:
             continue
+        message = publication_message(story, sources, now, False, headline_since)
+        if message is None:
+            continue
         eligible = set(routes)
-        text = render_message(story, copy, check_caption=False)
-        if "image_url" in copy and len(text) > MAX_CAPTION_LENGTH:
+        if message.image_url is not None and len(message.text) > MAX_CAPTION_LENGTH:
             eligible.difference_update(TELEGRAM_ROUTES)
         if "discord" in eligible:
             try:
-                discord_delivery.render(text)
+                discord_delivery.render(message.text)
             except ValueError:
                 eligible.remove("discord")
         if story["category"] in state.get("recent_categories", [])[:3]:
@@ -174,17 +180,57 @@ class PreparedMessage:
     digest: str
     text: str
     image_url: str | None = None
+    headline_link: bool = False
 
 
-def prepare_message(story, sources, now, *, check_caption=True):
+def headline_text(story, sources, now, since):
+    published = story["published"]
+    if (published < since or freshness(published, now, HEADLINE_MAX_AGE) is None
+            or editorial_score(story, now) < 34):
+        return None
+    source = next((s for s in sources if s.get("enabled", True) is True
+                   and (s["name"], s["url"]) == (story["source"], story["feed"])), None)
+    if source is None:
+        return None
+    try:
+        url = story["url"]
+        parts = checked_url(url)
+        domain = source.get("domain") or checked_url(source["url"]).hostname.removeprefix("www.")
+        if (not (parts.hostname == domain or parts.hostname.endswith("." + domain))
+                or url != url_key(url) or url == url_key(source["url"]) or "@" in url
+                or any(key.lower() in PRIVATE_QUERY_KEYS for key, _ in parse_qsl(parts.query))):
+            return None
+        stamp = datetime.fromtimestamp(published, timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    except (ValueError, OverflowError, OSError):
+        return None
+    headline = " ".join(story["headline"].split())
+    if not 8 <= len(headline) <= 220:
+        return None
+    return (f'<b>{html.escape(headline)}</b>\n\n{html.escape(story["category"])}\n\n'
+            f'<a href="{html.escape(url)}">{html.escape(source["name"])} · {stamp}</a>')
+
+
+def publication_message(story, sources, now, check_caption, headline_since):
+    sources = tuple(sources)
     copy = approved_copy(story, sources, now)
-    if copy is None:
+    if copy is not None:
+        text = render_message(story, copy, check_caption=check_caption)
+        return PreparedMessage(content_digest(story), text, copy.get("image_url"))
+    if headline_since is not None:
+        text = headline_text(story, sources, now, headline_since)
+        if text is not None:
+            return PreparedMessage(content_digest(story), text, headline_link=True)
+    return None
+
+
+def prepare_message(story, sources, now, *, check_caption=True, headline_since=None):
+    message = publication_message(story, sources, now, check_caption, headline_since)
+    if message is None:
         raise ValueError("Article clearance required")
-    text = render_message(story, copy, check_caption=check_caption)
-    return PreparedMessage(content_digest(story), text, copy.get("image_url"))
+    return message
 
 
-def deliver(state, plan, routes, messages, checkpoint):
+def deliver(state, plan, routes, messages, checkpoint, *, headline_since=None):
     paused = set()
     for index, (story, dest) in enumerate(plan):
         if story["delivery"].get(dest) != "reserved" or dest in story.get("receipts", {}):
@@ -197,11 +243,15 @@ def deliver(state, plan, routes, messages, checkpoint):
             time.sleep(3.2)
         prepared = messages[story["id"]]
         sources = load_registry()
-        current = prepare_message(story, sources, time.time(), check_caption=False)
+        current = prepare_message(story, sources, time.time(), check_caption=False,
+                                  headline_since=headline_since)
         if current != prepared:
             raise ValueError("Reserved article changed")
-        sender = discord_delivery.send if dest == "discord" else send
-        result, detail = sender(routes[dest], current.text, image_url=current.image_url)
+        if dest == "discord":
+            result, detail = discord_delivery.send(routes[dest], current.text, image_url=current.image_url,
+                                                   suppress_embeds=current.headline_link)
+        else:
+            result, detail = send(routes[dest], current.text, image_url=current.image_url)
         story["delivery"][dest] = result
         if result == "sent":
             receipt = detail if dest == "discord" else {"message_id": detail}

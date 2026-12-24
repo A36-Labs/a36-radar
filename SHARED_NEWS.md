@@ -116,7 +116,7 @@ Bind bounded limits. Page using the ordering timestamp plus ID or read all 256 r
 
 ## Resource envelope
 
-The unchanged 15-minute schedule gives up to 96 scheduled opportunities per day or 2,880 per 30 days. Synchronization is not wired into that schedule. The following estimates assume one successful snapshot per opportunity and exclude retries, authentication, consumer traffic and provider-specific accounting.
+These estimates model a hypothetical 15-minute synchronization interval with up to 96 opportunities per day or 2,880 per 30 days. Radar's five-minute bot schedule does not invoke synchronization. The estimates assume one successful snapshot per opportunity and exclude retries, authentication, consumer traffic and provider-specific accounting.
 
 | Synthetic eligible rows | Wire bytes | Local SQLite allocated KiB | Initial changed rows |
 | ---: | ---: | ---: | ---: |

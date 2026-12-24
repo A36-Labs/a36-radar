@@ -1,6 +1,6 @@
 # Radar publisher acceptance proposal
 
-The shortlist comes from the 2026-12-16 local review against e047a80 and the existing discovery changes. The current registry has 91 sources, with 70 enabled for discovery and 21 paused. Only NCSC UK (Crown material under OGL v3) and NASA News (factual first-party news) are publication-approved within their scoped rights. Articles from both sources were cleared and live-tested on Telegram and Discord on 2026-12-17. All other sources remain discovery-only.
+The shortlist comes from the 2026-12-16 local review against e047a80 and the existing discovery changes. The current registry has 91 sources, with 70 enabled for discovery and 21 paused. Only NCSC UK (Crown material under OGL v3) and NASA News (factual first-party news) are publication-approved within their scoped rights. Articles from both sources were cleared and live-tested on Telegram and Discord on 2026-12-17. The shortlist below governs cleared copy. A separate default-off bot mode, `HEADLINE_LINK_ENABLED`, uses only category, headline, source, publication time and canonical link for enabled sources. It confers no permission to republish article copy or media and does not apply to shared news.
 
 ## Coverage
 
@@ -36,7 +36,7 @@ These are historical examples. Neither is fresh or eligible to send. Both Telegr
 
 ## Activation holds
 
-- Every article needs its own reviewed clearance record before sending, including articles from NCSC UK and NASA News. The current record must match the exact canonical story and original feed-content digest. All other candidates still require source approval and item review before publication. Rust Blog remains held pending support for required MIT notices.
+- Every cleared-copy post needs its own reviewed clearance record before sending, including articles from NCSC UK and NASA News. The current record must match the exact canonical story and original feed-content digest. All other candidates still require source approval and item review for cleared copy. Rust Blog remains held pending support for required MIT notices.
 - Follow all [publisher exclusions](FEEDS.md). An item review must establish original Radar wording, factual accuracy, first-party provenance and applicable rights. Reject ambiguous provenance, third-party material, syndication, excluded formats, and any destination that cannot preserve the required notices.
 - Validate a disposable fixture on each intended destination before activation. Keep receiver policy synchronized with the producer and apply the shared-store migration in order. Verify that clients accept shorter expiries and retain attribution, links and share-alike notices.
 
@@ -45,8 +45,8 @@ These are historical examples. Neither is fresh or eligible to send. Both Telegr
 - Offline routing uses the owner-specified community and channel IDs with synthetic credentials. Topic 2973 applies only to the community. Eligibility is identical and destination receipts and holds are independent. Production secret bindings and channel permissions were not probed. Community canary success is owner-reported.
 - The full registry must pass both snapshot and worker checks even with zero approved items. The Google Open Source feed selector is recognized only for its exact registry URL. Article queries remain disallowed. Wire fields stay the same. Shared storage supports a shorter review expiry through migration 0004.
 - Milo checks three-hour slots from its hourly trigger, with read and briefing flags, reader binding, KV reservation and Telegram confirmation required. Local integration uses disposable bindings. Live synchronization, reader bindings and receipt are unverified. The shared v2 record remains transport-neutral.
-- Radar implements Discord delivery in `discord_delivery.py` under the same article clearance gate as Telegram. `DISCORD_ENABLED` defaults to off.
-- The public-repository five-minute cron remains commented. The only trigger is manual dispatch. `RADAR_LIVE` and scheduling are off by default. Gemini has zero workflow budget. Never infer production readiness from an offline pass.
+- Radar implements Discord delivery in `discord_delivery.py` with the same mode checks as Telegram. `DISCORD_ENABLED` defaults to off.
+- The public-repository workflow defines a five-minute cron gated by `RADAR_SCHEDULE_ENABLED` and `RADAR_LIVE`. Manual dispatch defaults to dry. Gemini has zero workflow budget.
 
 ## Implemented clearance types
 

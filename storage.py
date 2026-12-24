@@ -65,6 +65,9 @@ def load_state(path=STATE):
     if state["version"] != 2 or not all(isinstance(state[key], dict)
                                         for key in ("seen", "stories", "health", "hosts", "blocked")):
         raise ValueError
+    if "headline_since" in state and (type(state["headline_since"]) is not int
+                                      or state["headline_since"] <= 0):
+        raise ValueError
     if not all(isinstance(t, (float, int)) and math.isfinite(t) for t in state["seen"].values()):
         raise ValueError
     if not isinstance(state["recent_titles"], list) or not all(

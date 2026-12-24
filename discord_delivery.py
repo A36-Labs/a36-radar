@@ -1,4 +1,4 @@
-"""Discord webhook delivery for already-cleared Radar messages."""
+"""Discord webhook delivery for prepared Radar messages."""
 import html
 import json
 import os
@@ -13,6 +13,7 @@ MESSAGE = re.compile(
     r'<b>([^<>]+)</b>\n\n([^<>]+)\n\n<a href="([^"<>]+)">([^<>]+)</a>([^<>]*)'
 )
 DISCORD_MAX_CONTENT = 2000
+SUPPRESS_EMBEDS = 1 << 2
 INERT_CHARACTERS = str.maketrans({"@": "＠", "<": "＜", ">": "＞"})
 
 
@@ -59,11 +60,13 @@ def response_id(value):
     return None
 
 
-def send(route, message, *, image_url=None):
+def send(route, message, *, image_url=None, suppress_embeds=False):
     url, webhook_id = webhook()
     if route["webhook_id"] != webhook_id:
         raise ValueError("Reserved Discord webhook changed")
     payload = {"content": render(message), "allowed_mentions": {"parse": []}}
+    if suppress_embeds:
+        payload["flags"] = SUPPRESS_EMBEDS
     if image_url is not None:
         payload["embeds"] = [{"image": {"url": image_url}}]
     try:

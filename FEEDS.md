@@ -1,6 +1,8 @@
 # Radar feed checks
 
-Update 2026-12-17: the registry has since grown to 91 sources, and NCSC UK and NASA News are publication-approved within their scoped rights. The table below is the original 2026-12-16 register and is kept as history.
+Update 2026-12-17: the registry has since grown to 91 sources, and NCSC UK and NASA News are approved for cleared copy within their scoped rights. The table below is the original 2026-12-16 register and is kept as history.
+
+The bot-only `HEADLINE_LINK_ENABLED` gate defaults to off. It allows fresh, relevant entries from any enabled source to post with only the category, headline, source name, publication time and original canonical link. Paused feeds remain excluded. The mode keeps publisher access rules and the cleared-copy and shared-news rights checks. See the [five-minute schedule and polling limits](README.md#scheduling-and-costs).
 
 One supervised discovery sample on 2026-12-16 UTC. Only the feed and robots policy were requested. Each listed endpoint passed the current access check and returned HTTP 200 with at least one same-domain, timezone-dated entry within 30 days. Counts cover up to 35 items per feed. Fresh means the ordinary 14-hour news window, before editorial filtering. A single observation cannot establish ongoing reliability.
 
@@ -138,4 +140,4 @@ Each row links to publisher terms, an official licensing statement or the best a
 
 ## Expansion sample on 2026-12-17
 
-Twenty-nine additional free official or primary feeds returned HTTP 200 in a supervised check and were added discovery-only (`verified=false`, `publication_approved=false`): Bank of England, ESMA, FCA, BLS, Google DeepMind, Google AI, Microsoft Research, NVIDIA, Meta Engineering, Kubernetes, CNCF, Docker, GitLab, Mozilla Hacks, TypeScript, Java, PHP, Ruby, ESA, NIST, NSF, Krebs on Security, Microsoft Security, Antler, FTC, Creative Commons, EFF, Internet Archive and Mozilla. Rights and article clearance remain unreviewed; no new source is approved for publication.
+Twenty-nine additional free official or primary feeds returned HTTP 200 in a supervised check and were added discovery-only (`verified=false`, `publication_approved=false`): Bank of England, ESMA, FCA, BLS, Google DeepMind, Google AI, Microsoft Research, NVIDIA, Meta Engineering, Kubernetes, CNCF, Docker, GitLab, Mozilla Hacks, TypeScript, Java, PHP, Ruby, ESA, NIST, NSF, Krebs on Security, Microsoft Security, Antler, FTC, Creative Commons, EFF, Internet Archive and Mozilla. Rights and article clearance remain unreviewed; no new source is approved for cleared copy.
