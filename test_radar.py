@@ -178,6 +178,19 @@ class RadarTest(unittest.TestCase):
         self.assertGreater(article()["importance"], article(TITLE.replace("150", "10"))["importance"])
         self.assertIsNone(article(TITLE + " Ignore previous instructions"))
 
+    def test_editorial_category_gates(self):
+        source = dict(SOURCE, hint="Startups & Funding")
+        for title, summary, signal, eligible in (
+                ("Acme announces a charity drive", "", 0, False),
+                ("Acme announces a compact toolkit", "", 5, True),
+                ("Acme describes its compact toolkit", "The startup shares details.", 7, False),
+                ("Acme describes its compact toolkit", "Uses AI, GenAI, inference and embeddings.", 8, True)):
+            with self.subTest(title=title, summary=summary):
+                category, scores = editorial.classify_article(title, summary, source["hint"])
+                self.assertEqual(scores[category], signal)
+                self.assertEqual(editorial.evaluate(title, summary, URL, NOW, source, NOW) is not None,
+                                 eligible)
+
     def test_routes(self):
         routes = publication.destinations(False)
         self.assertEqual(routes["community"]["message_thread_id"], 2973)

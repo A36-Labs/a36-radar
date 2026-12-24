@@ -34,8 +34,10 @@ class DiscoveryTests(unittest.TestCase):
         for stamp in ("soon", "2025-01-02T12:00+00:90", "2025-02-30T12:00Z", "2025-01-10", "2025-01-01T00:00Z",
                       "2025-08-01T00:00Z", "2025-01-02T00:00Z canceled",
                       "2025-01-02T00:00Z Application deadline: 2025-01-01T01:00Z"):
-            self.assertIsNone(announcement("Event starts", stamp=stamp))
-        self.assertIsNone(announcement("Event starts", source=dict(PRIMARY, trust="journalism")))
+            self.assertIsNone(announcement("Event starts", age=DAY + 1, stamp=stamp))
+        self.assertIsNone(announcement("Event starts", age=DAY + 1,
+                                       source=dict(PRIMARY, trust="journalism")))
+        self.assertIsNotNone(announcement("Event starts", age=DAY, stamp="soon"))
         self.assertIsNone(announcement("Event starts", age=-301))
         self.assertIsNone(announcement("Event starts", stamp="2025-01-02T00:00Z sponsored"))
 

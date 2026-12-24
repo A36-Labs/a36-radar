@@ -1,8 +1,10 @@
 """Offline headline + link coverage through selection and the bot payloads."""
 import html
+import io
 import os
 import tempfile
 import unittest
+from email.utils import formatdate
 from pathlib import Path
 from unittest.mock import Mock, patch
 
@@ -124,7 +126,8 @@ class HeadlineLinkTests(unittest.TestCase):
 
     def test_gate_first_run_backlog_and_state_reset(self):
         recent = article("Ember raises US$75 million in Series B", URL + "/ember")
-        self.story["published"] = NOW - 301
+        self.story["published"] = NOW - 23 * 3600
+        self.state["headline_since"] = NOW - 6 * 3600
         with (patch("radar.registry", return_value=[SOURCE]), patch("radar.time.time", return_value=NOW),
               patch("radar.poll", return_value=[recent]), patch("radar.report_holds"),
               patch("radar.save_state") as save, patch("radar.deliver") as deliver,
@@ -135,14 +138,15 @@ class HeadlineLinkTests(unittest.TestCase):
             self.assertFalse(recent["delivery"])
             save.assert_not_called()
             deliver.assert_not_called()
+            self.state["headline_since"] = NOW - 6 * 3600
             os.environ.update(HEADLINE_LINK_ENABLED="true", DRY_RUN="false")
             radar.run()
-            self.assertEqual(self.state["headline_since"], NOW - 21600)
+            self.assertEqual(self.state["headline_since"], NOW - 86400)
             self.assertEqual(self.story["delivery"], {"channel": "reserved"})
             self.assertEqual(recent["delivery"], {"channel": "reserved"})
             deliver.assert_called_once()
             storage.save_state(self.state, self.path)
-            self.assertEqual(storage.load_state(self.path)["headline_since"], NOW - 21600)
+            self.assertEqual(storage.load_state(self.path)["headline_since"], NOW - 86400)
             os.environ["HEADLINE_LINK_ENABLED"] = "false"
             radar.run()
             self.assertNotIn("headline_since", self.state)
@@ -152,19 +156,59 @@ class HeadlineLinkTests(unittest.TestCase):
                 radar.run()
 
     def test_freshness_and_existing_dedup_and_holds(self):
-        self.story["published"] = NOW - 21601
+        self.story["published"] = NOW - 86401
         self.assertFalse(publication.reserve(self.state, ROUTES, NOW, 1, sources=[SOURCE],
-                                             headline_since=NOW - 25200))
+                                             headline_since=NOW - 90000))
         self.story["published"] += 1
         self.assertEqual(publication.reserve(self.state, ROUTES, NOW, 1, sources=[SOURCE],
-                                             headline_since=NOW - 25200), [(self.story, "channel")])
+                                             headline_since=NOW - 90000), [(self.story, "channel")])
         self.story["delivery"]["channel"] = "ambiguous"
         duplicate = article(TITLE, URL + "?utm_source=other")
         storage.ingest(self.state, [duplicate], NOW)
         self.assertEqual(len(self.state["stories"]), 1)
         self.assertFalse(publication.reserve(self.state, ROUTES, NOW, 1, sources=[SOURCE],
-                                             headline_since=NOW - 25200))
+                                             headline_since=NOW - 90000))
         self.assertFalse(list(storage.qualified_since(self.state, 0, sources=[SOURCE], now=NOW)))
+
+    def test_publication_score_floor(self):
+        self.story.update(published=NOW - 15 * 3600, importance=16)
+        options = dict(sources=[SOURCE], now=NOW, headline_since=NOW - 86400)
+        self.assertIsNone(publication.publication_message(self.story, check_caption=False, **options))
+        self.assertFalse(publication.reserve(self.state, ROUTES, batch=1, **options))
+        self.story["importance"] = 17
+        self.assertTrue(publication.prepare_message(self.story, **options).headline_link)
+        self.assertEqual(publication.reserve(self.state, ROUTES, batch=1, **options),
+                         [(self.story, "channel")])
+
+    def test_mocked_dry_run_selects_day_old_and_lower_scoring_news(self):
+        source = dict(SOURCE, priority=4, trust="journalism", hint="Open Source & DevTools")
+        toolkit = "Ember announces a compact toolkit"
+        items = (
+            (toolkit, "/toolkit", 15 * 3600),
+            (toolkit, "/toolkit?utm_source=feed", 15 * 3600),
+            ("Acme releases a Rust compiler for Linux", "/compiler", 24 * 3600),
+            ("Birch announces a compact toolkit", "/low-score", 16 * 3600),
+            ("Orchid releases a Python framework for Linux", "/stale", 24 * 3600 + 1),
+            ("Elm announces a sponsored toolkit", "/sponsored", 0),
+        )
+        feed = "".join(f"<item><title>{title}</title><link>{URL}{path}</link>"
+                       f"<pubDate>{formatdate(NOW - age, usegmt=True)}</pubDate></item>"
+                       for title, path, age in items)
+        responses = [(404, {}, b""), (200, {}, f"<rss><channel>{feed}</channel></rss>".encode())]
+        self.path.write_text('{"seen":[]}')
+        state = storage.load_state(self.path)
+        with (patch.dict(os.environ, {"HEADLINE_LINK_ENABLED": "true", "TELEGRAM_CHANNEL_ENABLED": "true"}),
+              patch("radar.registry", return_value=[source]),
+              patch("radar.load_state", return_value=state),
+              patch("radar.time.time", return_value=NOW),
+              patch("discovery.request", side_effect=responses),
+              patch("radar.save_state") as save, patch("radar.deliver") as deliver,
+              patch("sys.stdout", new_callable=io.StringIO) as log):
+            radar.run()
+        self.assertEqual(log.getvalue(), "Candidates 3, selected 2, unhealthy feeds 0\n")
+        self.assertEqual({story["headline"] for story in state["stories"].values()}, {toolkit, items[2][0]})
+        save.assert_not_called()
+        deliver.assert_not_called()
 
     def test_reviewed_copy_takes_precedence_and_mode_changes_stop_delivery(self):
         source, story, record = fixture("Go Blog", GO_URL)

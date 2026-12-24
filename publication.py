@@ -8,13 +8,13 @@ from dataclasses import dataclass
 from urllib.parse import parse_qsl
 
 import discord_delivery
-from editorial import (MAX_CAPTION_LENGTH, approved_copy, content_digest, editorial_score, freshness,
-                       render_message, url_key)
+from editorial import (MAX_CAPTION_LENGTH, SELECTION_MAX_AGE, SELECTION_MIN_SCORE, approved_copy,
+                       content_digest, editorial_score, freshness, render_message, url_key)
 from snapshot import load_registry
 from storage import TELEGRAM_ROUTES
 from transport import checked_url, request, retry_after
 
-HEADLINE_MAX_AGE = 6 * 3600
+HEADLINE_MAX_AGE = SELECTION_MAX_AGE
 HEADLINE_SUMMARY_LIMIT = 300
 PRIVATE_QUERY_KEYS = {"token", "key", "signature", "auth", "access_token", "api_key"}
 
@@ -161,8 +161,8 @@ def reserve(state, routes, now, batch, threshold=None, *, sources=(), dry=False,
     sources = tuple(sources)
     selected = []
     for story in state["stories"].values():
-        score = editorial_score(story, now)
-        if score < 30:
+        score = editorial_score(story, now, window=SELECTION_MAX_AGE)
+        if score < SELECTION_MIN_SCORE:
             continue
         message = publication_message(story, sources, now, False, headline_since)
         if message is None:
@@ -280,7 +280,7 @@ class PreparedMessage:
 def headline_text(story, sources, now, since):
     published = story["published"]
     if (published < since or freshness(published, now, HEADLINE_MAX_AGE) is None
-            or editorial_score(story, now) < 30):
+            or editorial_score(story, now, window=SELECTION_MAX_AGE) < SELECTION_MIN_SCORE):
         return None
     source = next((s for s in sources if s.get("enabled", True) is True
                    and (s["name"], s["url"]) == (story["source"], story["feed"])), None)

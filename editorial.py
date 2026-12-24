@@ -231,7 +231,9 @@ def classify_article(title: str, summary: str, hint: str) -> tuple[str, dict[str
     return category, scores
 
 
-MAX_AGE = 14 * 3600
+MAX_AGE = 14 * 3600  # Shared-news and clearance expiry contract.
+SELECTION_MAX_AGE = 24 * 3600
+SELECTION_MIN_SCORE = 25
 TRACKING = {"mc_cid", "mc_eid", "msclkid", "igshid", "dclid", "ref_src"}
 
 
@@ -324,9 +326,9 @@ def freshness(published, now, window=MAX_AGE):
     return None
 
 
-def story_freshness(published, now, title, summary, trust):
+def story_freshness(published, now, title, summary, trust, *, window=MAX_AGE):
     """Only explicit primary-source dates can extend ordinary news eligibility."""
-    ordinary = freshness(published, now)
+    ordinary = freshness(published, now, window)
     if trust != "primary":
         return ordinary
     text = title + " " + summary
@@ -450,14 +452,14 @@ def approved(story, sources, *, now=None):
     return approved_copy(story, sources, time.time() if now is None else now) is not None
 
 
-def editorial_score(story, now):
+def editorial_score(story, now, *, window=MAX_AGE):
     fresh = story_freshness(story["published"], now, story.get("headline", ""),
-                            story.get("summary", ""), story.get("trust"))
+                            story.get("summary", ""), story.get("trust"), window=window)
     return 0 if fresh is None else story["importance"] + fresh
 
 
 def evaluate(title, summary, url, published, source, now):
-    fresh = story_freshness(published, now, title, summary, source["trust"])
+    fresh = story_freshness(published, now, title, summary, source["trust"], window=SELECTION_MAX_AGE)
     text = (title + " " + summary).lower()
     if (fresh is None or contains_any(text, BLOCKED_KEYWORDS)
             or re.search(r"ignore (?:all |the )?(?:previous|prior)|system prompt|"
@@ -465,16 +467,17 @@ def evaluate(title, summary, url, published, source, now):
                          r"last year|throwback|year in review", text)):
         return
     category, scores = classify_article(title, summary, source["hint"])
-    if max(scores.values()) < 7 or not (contains_any(text, EVENT_KEYWORDS | HIGH_SIGNAL_KEYWORDS) or max(scores.values()) >= 10):
+    signal = scores[category]
+    if signal < 5 or (signal < 8 and not contains_any(text, EVENT_KEYWORDS | HIGH_SIGNAL_KEYWORDS)):
         return
     facts = funding(title, summary)
     major = contains_any(title.lower(), URGENT_KEYWORDS - {"breaking"})
     if facts["amount"]:
         major = major or amount_value(facts["amount"]) >= 100_000_000
-    importance = (source["priority"] * 3 + min(15, max(scores.values())) +
+    importance = (source["priority"] * 3 + min(15, signal) +
                   (10 if source["trust"] == "primary" else 0) + (35 if major else 0))
     update = re.search(r"\b(correction|corrected|updated?|developing|extends|extension)\b", title, re.I)
-    if importance + fresh < 30:
+    if importance + fresh < SELECTION_MIN_SCORE:
         return
     key = hashlib.sha256(f"{title.casefold()}|{url_key(url)}".encode()).hexdigest()
     return dict(version=1, id=key, legacy_id=stable_article_id(title, url), headline=title, summary=summary,

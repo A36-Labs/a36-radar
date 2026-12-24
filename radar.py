@@ -8,7 +8,7 @@ from pathlib import Path
 
 from discovery import poll
 from editorial import CATEGORY_RULES
-from publication import deliver, destinations, flag, number, prepare_message, reserve
+from publication import HEADLINE_MAX_AGE, deliver, destinations, flag, number, prepare_message, reserve
 from storage import load_state, save_state, ingest, report_holds
 from transport import checked_url
 
@@ -38,8 +38,7 @@ def run():
     feed_limit = number("MAX_FEEDS_PER_RUN", 91, 1, 91)
     state = load_state()
     if headline_enabled:
-        # Allow one schedule interval of lookback on the first enabled run.
-        headline_since = int(time.time()) - 6 * 3600
+        headline_since = int(time.time()) - HEADLINE_MAX_AGE
         state["headline_since"] = headline_since
     else:
         state.pop("headline_since", None)
