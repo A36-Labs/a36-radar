@@ -144,7 +144,7 @@ const within = (host, domain) => host === domain || host.endsWith("." + domain);
 
 export function publisherPolicy(sources) {
   check(Array.isArray(sources) && sources.length > 0 && sources.length <= 128);
-  const feeds = new Set(), names = new Set(), publishers = new Map();
+  const feeds = new Set(), names = new Set(), publishers = new Map(), headlinePublishers = new Map();
   for (const s of sources) {
     text(s.name, 100);
     // Match Python's feed identity for the reviewed Blogger RSS selector.
@@ -162,15 +162,19 @@ export function publisherPolicy(sources) {
       && typeof s.verified === "boolean" && typeof s.publication_approved === "boolean"
       && (!s.publication_approved || s.verified));
     if (s.enabled !== false && s.publication_approved) publishers.set(s.name, domain);
+    if (s.enabled !== false) headlinePublishers.set(s.name, domain);
     names.add(s.name);
     feeds.add(host + path);
   }
   const domains = [...publishers.values()];
-  return (url, publisher) => {
+  return (url, publisher, headline = false) => {
     const [host, path] = address(url);
     check(!feeds.has(host + path));
     if (publisher === undefined) check(domains.some(d => within(host, d)));
-    else check(publishers.has(publisher) && within(host, publishers.get(publisher)));
+    else {
+      const allowed = headline ? headlinePublishers : publishers;
+      check(allowed.has(publisher) && within(host, allowed.get(publisher)));
+    }
   };
 }
 
@@ -194,19 +198,26 @@ function funding(r) {
 
 function validateRow(r, generated, link) {
   exactFields(r, fields);
-  check(r.version === 2 && typeof r.id === "string" && /^[0-9a-f]{64}$/.test(r.id));
+  check([2, 3].includes(r.version) && typeof r.id === "string" && /^[0-9a-f]{64}$/.test(r.id));
   integer(r.published);
   integer(r.expires_at);
   integer(r.discovered, 1, generated);
   integer(r.importance, 0, 100);
   const age = generated - r.published;
-  check(age >= -300 && age <= 50400
-    && r.importance + 20 - Math.floor(Math.max(0, age) / 2520) >= 34);
+  const headline = r.version === 3;
+  check(age >= -300 && (headline ? age <= 86400 && r.importance >= 25 :
+    age <= 50400 && r.importance + 20 - Math.floor(Math.max(0, age) / 2520) >= 34));
   check(r.approved === true && r.publication_eligible === true && r.stale === false
     && r.independently_verified === false && categories.has(r.category)
     && ["single-source", "multiple reports, independence unknown"].includes(r.verification)
     && updates.has(r.update) && r.correction === ["correction", "corrected"].includes(r.update));
-  if (reviewedSummary(r.source, r.summary)) {
+  if (headline) {
+    check(r.expires_at === r.published + 86400 && Array.isArray(r.related) && r.related.length === 0
+      && [r.company, r.amount, r.currency, r.stage, r.investors].every(field => field === null));
+    text(r.headline, 220, true);
+    text(r.summary, 300, true);
+    check(!r.summary.includes(" | Credit: "));
+  } else if (reviewedSummary(r.source, r.summary)) {
     originalText(r.headline, 220);
     check(r.published <= generated && generated <= r.expires_at && r.expires_at <= r.published + 50400
       && Array.isArray(r.related) && r.related.length === 0
@@ -217,7 +228,7 @@ function validateRow(r, generated, link) {
     text(r.summary, 320, true, true);
   }
   text(r.source, 100);
-  link(r.url, r.source);
+  link(r.url, r.source, headline);
   check(Array.isArray(r.related) && r.related.length <= 6);
   for (const [index, url] of r.related.entries()) {
     link(url);

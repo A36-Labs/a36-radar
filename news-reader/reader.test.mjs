@@ -272,3 +272,25 @@ test("reviewed copy retains its licence notice and disappears at the review cuto
   advance(1);
   assert.equal((await get()).stories.length,0);
 });
+
+test("recent and search serve the same confirmed headline link past 14 hours", async t=>{
+  const {env,db,insert,commit,get,advance}=fixture(t);
+  env.ASK_RADAR_ENABLED="true";
+  env.PUBLISHERS=[{...source,verified:false,publication_approved:false}];
+  insert(1,now-86400);
+  db.exec("UPDATE news_story SET headline_link=1, importance=25");
+  commit();
+  const expected=await get();
+  assert.equal(expected.stories.length,1);
+  assert.equal(expected.stories[0].expires_at,now);
+  const response=await reader.fetch(new Request("https://a36-news-reader/v1/news/search",{
+    method:"POST", headers:{"Content-Type":"application/json"}, body:'{"terms":["headline"]}',
+  }),env);
+  assert.equal(response.status,200);
+  assert.deepEqual(await response.json(),expected);
+  env.PUBLISHERS[0].enabled=false;
+  await get(503);
+  env.PUBLISHERS[0].enabled=true;
+  advance(1);
+  assert.deepEqual((await get()).stories,[]);
+});

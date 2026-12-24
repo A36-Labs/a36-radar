@@ -1,5 +1,14 @@
 # Shared public news · Phase 20.2.1
 
+The existing offline discovery export uses protocol 1, row version 2. The
+default-off Actions producer uses the same envelope with confirmed posts
+only. A headline-link row uses version 3 and carries the public headline,
+short summary, category, source and article URL alongside eligibility
+metadata. Its importance field holds the score at publication, capped at
+100. Version 3 allows enabled headline-link publishers and has a 24-hour
+cutoff. Version 2 retains the reviewed-copy rules. See the
+[owner runbook](NEWS_RUNBOOK.md) for configuration and rollback.
+
 Radar owns editorial decisions, stable IDs, source approval, deduplication and Telegram delivery. Its JSON file remains authoritative. The SQL store is a rebuildable view of currently eligible public news. Milo would have read access through a dedicated query interface only. No workflow, Worker, cloud database or Milo integration is enabled here.
 
 ## Offline example

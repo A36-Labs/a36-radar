@@ -22,7 +22,10 @@ def checked_url(url):
     return parts
 
 
-def request(url, headers=None, payload=None, limit=1_500_000):
+def request(url, headers=None, payload=None, limit=1_500_000, *, raw_json=None):
+    if raw_json is not None and (payload is not None or type(raw_json) is not bytes
+                                 or not 0 < len(raw_json) <= 524288):
+        raise ValueError
     parts = checked_url(url)
     host = parts.hostname
     addresses = [ipaddress.ip_address(row[4][0])
@@ -40,6 +43,9 @@ def request(url, headers=None, payload=None, limit=1_500_000):
         fields["Content-Type"] = "application/json"
         body = json.dumps(payload).encode()
         limit = 65536
+    elif raw_json is not None:
+        fields["Content-Type"] = "application/json"
+        body = raw_json
     target = parts.path or "/"
     if parts.query:
         target += "?" + parts.query

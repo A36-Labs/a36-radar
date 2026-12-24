@@ -1,9 +1,19 @@
 name = "a36-news-ingest"
-main = "worker.mjs"
+main = "configured.mjs"
 compatibility_date = "2025-06-01"
-workers_dev = false
+workers_dev = true
 preview_urls = false
+# Endpoint: https://a36-news-ingest.a36labs.workers.dev/v1/news/snapshot
+
+# [[d1_databases]]
+# binding = "NEWS_DB"
+# database_name = "a36-shared-news"
+# database_id = "<D1_DATABASE_ID>"
+# migrations_dir = "../migrations"
+
+# Required Worker secret name: INGEST_KEYS
 
 [vars]
 INGEST_ENABLED = "false"
-# Intentionally no routes, DB binding, key material, audience or publisher policy.
+INGEST_AUDIENCE = "a36-news-ingest"
+# The publisher policy is bundled from the repository's sources.json.

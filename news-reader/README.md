@@ -5,9 +5,10 @@ Service Binding granted to Milo. The binding is the access boundary. There is
 no caller token check, so never add an Internet route, preview or workers.dev
 URL. Keep logs free of bodies and publisher settings.
 
-A future reviewed configuration would give the reader the complete trusted
-`PUBLISHERS` array, primary `NEWS_DB` binding used by ingestion and the string
-`NEWS_READ_ENABLED="true"`. It needs no signing key. The application issues
+The owner configuration gives the reader the same primary `NEWS_DB` binding
+used by ingestion. Both Workers bundle the trusted `sources.json` array from
+the release checkout. Enable reads with `NEWS_READ_ENABLED="true"` only after
+approval. The reader needs no signing key. The application issues
 one fixed prepared SELECT per request. **A D1 binding can still write.** SELECT-only
 behavior is an application restriction. Review changes to this service as
 privileged database code. Milo receives only the service binding.
@@ -33,7 +34,9 @@ forward the incoming Telegram request. All responses use `Cache-Control: no-stor
 One primary read joins `news_sync` to `current_news` using a single database
 clock. Generation age must be 0–2,699 seconds. The view enforces score and
 inclusive expiry. At most three stories are selected by publication time
-descending, then canonical ID ascending. Only the selected stories are
+descending, then canonical ID ascending. Headline links can remain eligible
+for 24 hours after publication. Reviewed rows retain their original expiry
+and score checks. Only the selected stories are
 projected. The full registry is validated on each invocation. If any selected
 source or URL fails current policy, reject the whole response. Never reuse
 a response across requests. Keep the reader registry current on revocation.

@@ -5,7 +5,8 @@ import sys
 
 HERE = Path(__file__).resolve()
 sys.path[:0] = [str(HERE.parents[1]), str(HERE.parents[2])]
-from editorial import MAX_AGE, content_digest, evaluate
+from editorial import MAX_AGE, SELECTION_MAX_AGE, content_digest, editorial_score, evaluate
+from publication import prepare_message
 from signing import sign_request
 from snapshot import MAX_BYTES, MAX_RECORDS, PROTOCOL, build_snapshot, canonical, decode_snapshot, digest
 
@@ -81,6 +82,23 @@ def real_clearance():
     return dict(vector(body), source=source)
 
 
+def confirmed_headline():
+    source = dict(SOURCE, verified=False, publication_approved=False)
+    published = NOW - 23 * 3600
+    story = evaluate("Acme launches open source developer tools", "The tools support local software development.",
+                     "https://journal.example/toolkit", published, source, NOW)
+    story["importance"] = 24
+    score = editorial_score(story, NOW, window=SELECTION_MAX_AGE)
+    assert score == 25
+    message = prepare_message(story, [source], NOW, headline_since=NOW - 86400)
+    story.update(delivery={"channel": "sent"}, receipts={"channel": {"message_id": 1, "sent_at": NOW}},
+                 public_post=dict(message.public_copy, score=score, digest=message.digest, headline_link=True))
+    body = build_snapshot({"version": 2, "stories": {story["id"]: story}}, [source],
+                          generated_at=NOW, published_only=True)
+    assert decode_snapshot(body, [source], now=NOW)["count"] == 1
+    return dict(vector(body), source=source)
+
+
 if __name__ == "__main__":
     unicode_row = dict(reviewed_row(1), headline="🚀"*220,
                        summary='中文 café e\u0301 "quoted" \\ @acme/sdk <news>',
@@ -91,4 +109,5 @@ if __name__ == "__main__":
     empty = build_snapshot(dict(version=2, stories={}), [SOURCE], generated_at=NOW)
     assert decode_snapshot(empty, [SOURCE], now=NOW)["count"] == 0
     print(json.dumps(dict(now=NOW, source=SOURCE, empty=vector(empty), sample=vector(sample),
-                          maximum=maximum(), clearance=real_clearance(), key=KEY.hex()), ensure_ascii=False))
+                          maximum=maximum(), clearance=real_clearance(), headline=confirmed_headline(),
+                          key=KEY.hex()), ensure_ascii=False))

@@ -275,9 +275,10 @@ class PreparedMessage:
     text: str
     image_url: str | None = None
     headline_link: bool = False
+    public_copy: dict | None = None
 
 
-def headline_text(story, sources, now, since):
+def headline_copy(story, sources, now, since):
     published = story["published"]
     if (published < since or freshness(published, now, HEADLINE_MAX_AGE) is None
             or editorial_score(story, now, window=SELECTION_MAX_AGE) < SELECTION_MIN_SCORE):
@@ -300,13 +301,25 @@ def headline_text(story, sources, now, since):
     if not 8 <= len(headline) <= 220:
         return None
     category = story["category"]
-    fallback, significance = HEADLINE_CONTEXT[category]
+    fallback, _ = HEADLINE_CONTEXT[category]
     summary = headline_summary(story, headline, fallback)
     headline = LINK_TEXT.sub("[link removed]", headline_line(headline))
     name = LINK_TEXT.sub("[link removed]", headline_line(source["name"]))
+    return dict(headline=headline, summary=summary, source=name)
+
+
+def render_headline(story, copy):
+    category = story["category"]
+    _, significance = HEADLINE_CONTEXT[category]
+    headline, summary, name = (copy[k] for k in ("headline", "summary", "source"))
     escape = html.escape
     return (f"<b>{escape(headline)}</b>\n\n{escape(category)}\n\n{escape(summary)}\n\n"
-            f"Why it matters: {escape(significance)}\n\nSource: {escape(name)}\n{escape(url)}")
+            f"Why it matters: {escape(significance)}\n\nSource: {escape(name)}\n{escape(story['url'])}")
+
+
+def headline_text(story, sources, now, since):
+    copy = headline_copy(story, sources, now, since)
+    return render_headline(story, copy) if copy is not None else None
 
 
 def publication_message(story, sources, now, check_caption, headline_since):
@@ -314,11 +327,13 @@ def publication_message(story, sources, now, check_caption, headline_since):
     copy = approved_copy(story, sources, now)
     if copy is not None:
         text = render_message(story, copy, check_caption=check_caption)
-        return PreparedMessage(content_digest(story), text, copy.get("image_url"))
+        public = dict(headline=copy["headline"], summary=copy["summary"], source=story["source"])
+        return PreparedMessage(content_digest(story), text, copy.get("image_url"), public_copy=public)
     if headline_since is not None:
-        text = headline_text(story, sources, now, headline_since)
-        if text is not None:
-            return PreparedMessage(content_digest(story), text, headline_link=True)
+        copy = headline_copy(story, sources, now, headline_since)
+        if copy is not None:
+            return PreparedMessage(content_digest(story), render_headline(story, copy),
+                                   headline_link=True, public_copy=copy)
     return None
 
 
@@ -342,10 +357,12 @@ def deliver(state, plan, routes, messages, checkpoint, *, headline_since=None):
             time.sleep(3.2)
         prepared = messages[story["id"]]
         sources = load_registry()
-        current = prepare_message(story, sources, time.time(), check_caption=False,
+        checked_at = time.time()
+        current = prepare_message(story, sources, checked_at, check_caption=False,
                                   headline_since=headline_since)
         if current != prepared:
             raise ValueError("Reserved article changed")
+        score = editorial_score(story, checked_at, window=SELECTION_MAX_AGE)
         if dest == "discord":
             result, detail = discord_delivery.send(routes[dest], current.text, image_url=current.image_url)
         else:
@@ -355,6 +372,8 @@ def deliver(state, plan, routes, messages, checkpoint, *, headline_since=None):
         if result == "sent":
             receipt = detail if dest == "discord" else {"message_id": detail}
             story.setdefault("receipts", {})[dest] = {**receipt, "sent_at": int(time.time())}
+            story.setdefault("public_post", dict(current.public_copy, headline_link=current.headline_link,
+                                                 score=min(100, score), digest=current.digest))
         if result == "sent" and list(story["delivery"].values()).count("sent") == 1:
             for field in ("category", "source"):
                 key = "recent_categories" if field == "category" else "recent_sources"

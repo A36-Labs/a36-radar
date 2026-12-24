@@ -1,14 +1,16 @@
 # Shared News ingestion · Phase 20.3.4
 
-This disabled Worker receives complete [protocol 1 snapshots](../SHARED_NEWS.md).
-Radar's local JSON remains authoritative. Only the derived public projection and
-short-lived nonce claims belong here. No producer job, read route, administration
-route, outbound fetch or Milo integration is included.
+This default-off Worker receives complete [protocol 1 snapshots](../SHARED_NEWS.md).
+Radar's local JSON remains authoritative. The optional Actions producer sends
+confirmed public posts after final state persistence. See the
+[owner runbook](../NEWS_RUNBOOK.md).
 
 ## Configuration boundary
 
-The checked-in configuration has no routes, binding, audience or credentials.
-Before any future activation, an operator must independently review these settings.
+The checked-in template sets the ingress endpoint to
+`https://a36-news-ingest.a36labs.workers.dev/v1/news/snapshot` with preview URLs
+disabled and no custom route. The owner configures the database in the private
+copy. The Worker bundles the publisher registry from the release checkout.
 
 - Apply `../migrations/0001_public_news.sql`, `0002_immutable_discovery.sql`,
   `0003_ingest_nonce.sql`, then `0004_review_expiry.sql` once each in order. Bind one
@@ -16,16 +18,17 @@ Before any future activation, an operator must independently review these settin
   primary reads and a single authorized writer service. Never restore an older
   nonce set with active keys. Rotate keys or wait out all outstanding signatures
   before resuming after loss of replay state.
-- Supply `PUBLISHERS` as a trusted JSON **array** matching the entire reviewed
-  sources.json, including disabled entries. Require canonical HTTPS feed URLs
-  without queries or fragments. A publisher needs verification, approval and
-  enabled status. The current registry authorizes no articles. Refresh config
+- `PUBLISHERS` is the trusted, bundled `sources.json` array, including disabled
+  entries. Version 2 needs verification, approval and enabled status.
+  Version 3 needs an enabled headline-link publisher. Refresh the release
   on revocation and publish a newer full snapshot immediately. Policy rejection
   leaves the existing generation untouched. Previously stored rows can remain
   readable until replacement or the 45-minute freshness cutoff. Block readers
   during urgent revocations. Approval never establishes independent verification.
-- Set `INGEST_AUDIENCE` to an environment-specific token matching
-  `[a-z0-9-]{1,64}`. Never share keys across audiences or operations.
+- Use `a36-news-ingest` for both `INGEST_AUDIENCE` and the sender's
+  `NEWS_INGEST_AUDIENCE`. The signing contract accepts tokens matching
+  `[a-z0-9-]{1,64}`. Set the dotted hostname in `NEWS_INGEST_HOST`.
+  Never share keys across audiences or operations.
   Store `INGEST_KEYS` as a managed secret containing a JSON string encoding
   an array of one to four pairs `[key_id,hex_key]`. IDs are unique and match
   `[a-z0-9-]{1,32}`. Generate each 32-byte key with a CSPRNG such as

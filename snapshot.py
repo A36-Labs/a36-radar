@@ -6,8 +6,8 @@ import re
 from pathlib import Path
 from urllib.parse import unquote
 
-from editorial import (CATEGORY_RULES, MAX_AGE, STAGE, TRACKING, approved, editorial_score, freshness,
-                       valid_clearance_record)
+from editorial import (CATEGORY_RULES, MAX_AGE, SELECTION_MAX_AGE, SELECTION_MIN_SCORE, STAGE,
+                       TRACKING, approved, content_digest, editorial_score, freshness, valid_clearance_record)
 from storage import EXPORT_FIELDS, qualified_since, unique
 from transport import checked_url
 import reviewed_copy
@@ -87,7 +87,7 @@ def load_registry(path=Path("sources.json")):
 def registry_policy(sources):
     """Use the full registry, including disabled feeds, for every evaluation."""
     require(isinstance(sources, (tuple, list)) and 1 <= len(sources) <= 128)
-    feeds, names, publishers, copy_terms = set(), set(), {}, {}
+    feeds, names, publishers, copy_terms, headline_publishers = set(), set(), {}, {}, {}
     for source in sources:
         require(isinstance(source, dict))
         name, url = source.get("name"), source.get("url")
@@ -106,6 +106,8 @@ def registry_policy(sources):
                 and type(source.get("verified")) is bool
                 and type(source.get("publication_approved")) is bool)
         require(not source["publication_approved"] or source["verified"])
+        if source.get("enabled", True):
+            headline_publishers[name] = domain
         if source.get("enabled", True) and source["publication_approved"]:
             publishers[name] = domain
             copy_terms[name] = reviewed_copy.policy_for(source)
@@ -119,27 +121,29 @@ def registry_policy(sources):
         feed = (host, unquote(parts.path, errors="strict").rstrip("/"))
         require(feed not in feeds)
         feeds.add(feed)
-    return publishers, feeds, copy_terms
+    return publishers, feeds, copy_terms, headline_publishers
 
 
-def publisher_allows(host, path, policy, publisher):
-    publishers, feeds, _ = policy
+def publisher_allows(host, path, policy, publisher, *, headline=False):
+    publishers, feeds, _, headline_publishers = policy
+    if headline:
+        publishers = headline_publishers
     domains = publishers.values() if publisher is None else [publishers.get(publisher)]
     return (host, path) not in feeds and any(
         domain and (host == domain or host.endswith("." + domain)) for domain in domains)
 
 
-def permitted_link(url, policy, publisher=None):
+def permitted_link(url, policy, publisher=None, *, headline=False):
     host, path = public_url(url)
-    return publisher_allows(host, path, policy, publisher)
+    return publisher_allows(host, path, policy, publisher, headline=headline)
 
 
-def project_link(value, policy, publisher=None):
+def project_link(value, policy, publisher=None, *, headline=False):
     """None means policy exclusion. Invalid input must still abort the build."""
     parts, path = checked_path(value)
     if not shareable_path(path) or parts.fragment:
         return None
-    if not publisher_allows(parts.hostname, path.rstrip("/"), policy, publisher):
+    if not publisher_allows(parts.hostname, path.rstrip("/"), policy, publisher, headline=headline):
         return None
     if parts.query:
         for pair in parts.query.split("&"):
@@ -152,7 +156,7 @@ def project_link(value, policy, publisher=None):
 
 def validate_content(row, generated, policy):
     require(isinstance(row, dict) and set(row) == FIELDS)
-    integer(row["version"], 2, 2)
+    integer(row["version"], 2, 3)
     require(isinstance(row["id"], str) and re.fullmatch("[0-9a-f]{64}", row["id"]))
     for field in ("published", "discovered", "expires_at"):
         integer(row[field])
@@ -164,7 +168,16 @@ def validate_content(row, generated, policy):
             and row["update"] in UPDATES
             and row["correction"] is (row["update"] in ("correction", "corrected")))
     summary = row["summary"]
-    if isinstance(summary, str) and reviewed_copy.ARTICLE_MARKER in summary:
+    if row["version"] == 3:
+        require(row["expires_at"] == row["published"] + SELECTION_MAX_AGE
+                and freshness(row["published"], generated, SELECTION_MAX_AGE) is not None
+                and row["importance"] >= SELECTION_MIN_SCORE
+                and row["related"] == []
+                and all(row[field] is None for field in ("company", "amount", "currency", "stage", "investors")))
+        text(row["headline"], 220, packages=True)
+        text(summary, 300, packages=True)
+        require(reviewed_copy.ARTICLE_MARKER not in summary)
+    elif isinstance(summary, str) and reviewed_copy.ARTICLE_MARKER in summary:
         fresh = freshness(row["published"], generated)
         require(len(summary) <= 320 and reviewed_copy.plain(row["headline"], 220)
                 and reviewed_copy.valid_attribution(summary, policy[2].get(row["source"]), row["source"])
@@ -203,7 +216,7 @@ def validate_content(row, generated, policy):
 
 def validate_row(row, generated, policy):
     validate_content(row, generated, policy)
-    require(permitted_link(row["url"], policy, row["source"]))
+    require(permitted_link(row["url"], policy, row["source"], headline=row["version"] == 3))
     links = row["related"]
     require(type(links) is list and len(links) <= 6 and links == sorted(links))
     require(all(permitted_link(link, policy) for link in links) and len(set(links)) == len(links))
@@ -239,21 +252,78 @@ def validate_story(key, story, generated_at):
             and all(isinstance(name, str) and name.strip() for name in investors))
 
 
-def build_snapshot(state, sources, *, generated_at):
+def confirmed_copy(story, generated_at):
+    post = story.get("public_post")
+    if post is None:
+        return None
+    require(type(post) is dict and set(post) == {
+        "headline", "summary", "source", "headline_link", "score", "digest"})
+    require(type(post["headline_link"]) is bool)
+    integer(post["score"], 0, 100)
+    if post["digest"] != content_digest(story):
+        return None
+    if not any(story["delivery"].get(dest) == "sent" and receipt["sent_at"] <= generated_at
+               for dest, receipt in story.get("receipts", {}).items()):
+        return None
+    return post
+
+
+def headline_row(story, post, link, generated_at):
+    if (link is None or story["source"] != post["source"] or post["score"] < SELECTION_MIN_SCORE
+            or freshness(story["published"], generated_at, SELECTION_MAX_AGE) is None):
+        return None
+    try:
+        text(post["headline"], 220, packages=True)
+        text(post["summary"], 300, packages=True)
+    except ValueError:
+        return None
+    if reviewed_copy.ARTICLE_MARKER in post["summary"]:
+        return None
+    row = {field: story[field] for field in EXPORT_FIELDS}
+    row.update(headline=post["headline"], summary=post["summary"], url=link,
+               version=3, approved=True, stale=False, expires_at=story["published"] + SELECTION_MAX_AGE,
+               importance=post["score"], verification="single-source",
+               publication_eligible=True, independently_verified=False,
+               correction=story["update"] in ("correction", "corrected"),
+               company=None, amount=None, currency=None, stage=None, investors=None, related=[])
+    if row["update"] == "funding change":
+        row["update"] = None
+    return row
+
+
+def build_snapshot(state, sources, *, generated_at, published_only=False):
     """Return complete canonical bytes or raise. Never return a partial page."""
     integer(generated_at)
     policy = registry_policy(sources)
     require(isinstance(state, dict) and state.get("version") == 2 and type(state.get("stories")) is dict)
     stories = state["stories"]
     require(len(stories) <= MAX_STORIES)
+    enabled_feeds = {(source["name"], source["url"]) for source in sources if source.get("enabled", True)}
     records = []
     excluded_articles = excluded_links = 0
     ids = list(stories)
     for offset in range(0, len(ids), 200):
         chunk = {key: stories[key] for key in ids[offset:offset + 200]}
         links = {}
-        for key, story in chunk.items():
+        posts = {}
+        for key, story in list(chunk.items()):
             validate_story(key, story, generated_at)
+            if published_only:
+                post = confirmed_copy(story, generated_at)
+                if post is None or post["headline_link"]:
+                    del chunk[key]
+                    if post is None or (story["source"], story["feed"]) not in enabled_feeds:
+                        continue
+                    link = project_link(story["url"], policy, story["source"], headline=True)
+                    row = headline_row(story, post, link, generated_at)
+                    if row is not None:
+                        require(len(records) < MAX_RECORDS)
+                        validate_row(row, generated_at, policy)
+                        records.append(row)
+                    elif link is None:
+                        excluded_articles += 1
+                    continue
+                posts[key] = post
             # The v2 discovery export strips queries before returning its rows.
             # Decide representability from Radar's original normalized links.
             links[key] = (project_link(story["url"], policy, story["source"]),
@@ -265,6 +335,9 @@ def build_snapshot(state, sources, *, generated_at):
             remaining.remove(row["id"])
             if row["publication_eligible"]:
                 primary, related = links[row["id"]]
+                if published_only and any(row[k] != posts[row["id"]][k]
+                                          for k in ("headline", "summary", "source")):
+                    continue
                 if primary is None:
                     validate_content(row, generated_at, policy)
                     excluded_articles += 1
@@ -273,6 +346,8 @@ def build_snapshot(state, sources, *, generated_at):
                 require(row["url"] == primary)
                 excluded_links += related.count(None)
                 row["related"] = sorted({url for url in related if url is not None and url in row["related"]})
+                if published_only:
+                    row.update(related=[], company=None, amount=None, currency=None, stage=None, investors=None)
                 validate_row(row, generated_at, policy)
                 records.append(row)
         require(not remaining)

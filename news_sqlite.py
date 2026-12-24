@@ -5,7 +5,8 @@ from pathlib import Path
 from editorial import MAX_AGE
 from snapshot import canonical, decode_snapshot, digest, require
 
-MIGRATIONS = ("0001_public_news.sql", "0002_immutable_discovery.sql", "0004_review_expiry.sql")
+MIGRATIONS = ("0001_public_news.sql", "0002_immutable_discovery.sql",
+              "0003_ingest_nonce.sql", "0004_review_expiry.sql")
 
 
 def initialize():
@@ -22,7 +23,7 @@ COLUMNS = (
     "published", "discovered", "expires_at", "company", "amount", "currency",
     "stage", "investors", "related", "importance", "verification",
     "independently_verified", "update_kind", "correction", "approved",
-    "publication_eligible", "changed_at", "row_digest", "review_expires_at",
+    "publication_eligible", "changed_at", "row_digest", "review_expires_at", "headline_link",
 )
 UPSERT = f"""
     INSERT INTO news_story ({','.join(COLUMNS)})
@@ -44,7 +45,9 @@ ADVANCE = """
 def parameters(row, generated):
     fields = dict(row, changed_at=generated, row_digest=digest(row))
     fields["update_kind"] = fields.pop("update")
-    fields["review_expires_at"] = fields["expires_at"]
+    fields["headline_link"] = row["version"] == 3
+    fields["version"] = 2
+    fields["review_expires_at"] = None if fields["headline_link"] else row["expires_at"]
     fields["expires_at"] = row["published"] + MAX_AGE
     for name in ("related", "investors"):
         if fields[name] is not None:

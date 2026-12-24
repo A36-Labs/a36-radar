@@ -60,5 +60,17 @@ jobs:
           GEMINI_BUDGET: "0"
         run: python radar.py
       - name: Persist results even after a partial delivery
+        id: persist
         if: always() && (steps.radar.outcome == 'success' || steps.radar.outcome == 'failure') && vars.RADAR_LIVE == 'true' && !(github.event_name == 'workflow_dispatch' && inputs.dry_run)
         run: bash .github/save-state.sh
+      - name: Sync confirmed Radar posts to Shared News
+        if: ${{ !cancelled() && steps.persist.outcome == 'success' && vars.NEWS_INGEST_ENABLED == 'true' }}
+        continue-on-error: true
+        timeout-minutes: 1
+        env:
+          NEWS_INGEST_ENABLED: ${{ vars.NEWS_INGEST_ENABLED }}
+          NEWS_INGEST_HOST: ${{ vars.NEWS_INGEST_HOST }}
+          NEWS_INGEST_AUDIENCE: ${{ vars.NEWS_INGEST_AUDIENCE }}
+          NEWS_INGEST_KEY_ID: ${{ vars.NEWS_INGEST_KEY_ID }}
+          NEWS_INGEST_SIGNING_KEY: ${{ secrets.NEWS_INGEST_SIGNING_KEY }}
+        run: PYTHONPATH=. python news-worker/sync_posted.py

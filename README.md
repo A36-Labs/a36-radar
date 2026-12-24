@@ -28,7 +28,7 @@
 
 **A36 Radar** is an open-source news automation system built by [A36 Labs](https://a36labs.com).
 
-Radar ranks recent public RSS and Atom entries and prepares concise updates for Telegram and optionally Discord. It also includes an authenticated shared-news pipeline (`news-worker/` and `news-reader/`) so A36 Milo can read approved stories without duplicating Radar's editorial rules.
+Radar ranks recent public RSS and Atom entries and prepares concise updates for Telegram and optionally Discord. A default-off authenticated pipeline can share confirmed Radar stories with A36 Milo. See the [owner runbook](NEWS_RUNBOOK.md).
 
 Radar prefers valid per-article cleared copy. NCSC UK (Crown material, OGL v3) and NASA News (factual first-party news) have scoped approval for that mode. The separate, default-off headline + link mode can use any enabled source for the Telegram community Radar topic, @A36Labs and Discord #radar through the existing destination switches.
 
@@ -140,7 +140,7 @@ Google News searches were removed to avoid overlapping indirect links. Ars Techn
 
 ### Headline + link posts
 
-When this fallback is enabled, eligible bot posts contain only the category, feed headline, source name, UTC publication time and original publisher link after URL canonicalization. Discovery requires a valid publication date. Feed excerpts can inform editorial scoring and deduplication, but the post excludes summaries, body text, images, bylines and related links. Telegram disables link previews and Discord suppresses embeds. The mode grants no rights to reuse publisher copy or media. Publisher access rules and source pauses still apply. Shared-news exports remain clearance-gated.
+When this fallback is enabled, eligible bot posts include the feed headline, category, a short summary, category context, source and canonical publisher link. Discovery requires a valid publication date. Publisher access rules and source pauses still apply. The optional Shared News sync can carry the confirmed headline, category, short summary, source and publisher link to Milo.
 
 The fallback uses a rolling 24-hour publication window, with a five-minute tolerance for publisher clocks ahead. Each enabled run computes a fresh cutoff, and live runs record it in state. A live run with the gate off clears it. Dry runs simulate selection without writing state. Copies with valid clearance take precedence for the same story. Both modes use the same deduplication history, destination holds and batch cap.
 

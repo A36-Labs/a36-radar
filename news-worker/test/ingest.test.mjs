@@ -17,7 +17,7 @@ test.before(async () => {
   v = JSON.parse(stdout);
   sample = v.sample.body;
 });
-const origin = "https://worker.example";
+const origin = "https://a36-news-ingest.a36labs.workers.dev";
 const sha = data => createHash("sha256").update(data).digest("hex");
 const nonce = () => randomBytes(16).toString("hex");
 
@@ -91,10 +91,51 @@ test("Python HMAC, canonical bytes, Unicode scalar ordering, nulls and row hashe
   assert.equal(rows[0].independently_verified,0);
 });
 
+test("workers.dev ingress authenticates the configured audience and rejects nonce reuse", async t => {
+  const {env,db} = setup(t);
+  env.INGEST_AUDIENCE = "a36-news-ingest";
+  const request = sign(sample, {audience:env.INGEST_AUDIENCE});
+  assert.deepEqual(await send({...env, INGEST_AUDIENCE:new URL(origin).hostname}), [503,"rejected"]);
+  assert.deepEqual(await send(env), [401,"rejected"]);
+  assert.equal(db.nonces(),0);
+  assert.deepEqual(await send(env, request), [200,"committed"]);
+  assert.deepEqual(await send(env, request), [409,"rejected"]);
+  assert.equal(db.nonces(),1);
+});
+
 test("signed empty Python fixture", async t => {
   const {env,db} = setup(t);
   assert.deepEqual(await send(env,v.empty),[200,"committed"]);
   assert.equal(db.head().record_count,0);
+});
+
+test("confirmed headline-link snapshot admits an enabled unapproved source at score 25", async t => {
+  const {env,db,clock} = setup(t);
+  const {source,body} = v.headline;
+  env.PUBLISHERS = [source];
+  for (const change of [
+    {importance:24}, {version:2}, {expires_at:v.now+1}, {company:"Acme"},
+    {related:["https://journal.example/other"]}, {url:"https://other.example/article"},
+    {summary:"Example | Credit: Invalid"}, {url:"https://journal.example/toolkit?token=fixture"},
+  ]) {
+    assert.deepEqual(await send(env,sign(seal(s=>Object.assign(s.records[0],change),body))),
+      [400,"rejected"]);
+  }
+  assert.equal(db.head(),undefined);
+  assert.deepEqual(await send(env, v.headline), [200,"committed"]);
+  const [story] = db.rows();
+  assert.equal(story.version,3);
+  assert.equal(story.importance,25);
+  assert.equal(story.expires_at,story.published+86400);
+  env.PUBLISHERS = [{...source,enabled:false}];
+  assert.deepEqual(await send(env,sign(body)),[400,"rejected"]);
+  env.PUBLISHERS = [source];
+  clock.now = story.expires_at;
+  assert.deepEqual(await send(env,sign(seal(s=>{s.generated_at=clock.now;},body),{ts:clock.now})),
+    [200,"committed"]);
+  assert.equal(db.rows().length,1);
+  clock.now++;
+  assert.equal(db.rows().length,0);
 });
 
 test("method, exact path, encoding and media type", async t => {

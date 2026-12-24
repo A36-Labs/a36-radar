@@ -3,7 +3,7 @@ import { publisherPolicy, reviewedSummary } from "../news-worker/contract.mjs";
 // The outer join preserves one metadata row for a fresh, empty view.
 // Both the eligibility view and the generation guard use the same SQLite clock.
 const projection = `
-  SELECT s.generated_at, s.record_count, n.id, n.changed_at, n.published,
+  SELECT s.generated_at, s.record_count, n.id, n.version, n.changed_at, n.published,
          n.expires_at, n.headline, n.summary, n.category, n.source, n.url,
          n.verification, n.independently_verified, n.update_kind, n.correction
     FROM news_sync AS s`;
@@ -66,13 +66,15 @@ function reply(status, value) {
 function project(row, allow) {
   const {id, changed_at, published, expires_at, headline, summary, category,
     source, url, verification, update_kind, correction} = row;
-  allow(url, source);
+  const headlineLink = row.version === 3;
+  allow(url, source, headlineLink);
   if (typeof source !== "string" || row.independently_verified !== 0 ||
       ![0,1].includes(correction) || !Number.isSafeInteger(changed_at) ||
       changed_at < 1 || changed_at > row.generated_at ||
       !Number.isSafeInteger(published) || published < 1 || !Number.isSafeInteger(expires_at) ||
-      expires_at > published + 50400 ||
-      (reviewedSummary(source, summary) ? expires_at < row.generated_at : expires_at !== published + 50400) ||
+      (headlineLink ? expires_at !== published + 86400 || reviewedSummary(source, summary) :
+        row.version !== 2 || expires_at > published + 50400 ||
+        (reviewedSummary(source, summary) ? expires_at < row.generated_at : expires_at !== published + 50400)) ||
       !/^[a-f0-9]{64}$/.test(id) ||
       ![headline,summary,category].every(value => typeof value === "string")) {
     throw new Error("Invalid public row");

@@ -31,10 +31,13 @@ const columns = [
   "discovered", "expires_at", "company", "amount", "currency", "stage", "investors",
   "related", "importance", "verification", "independently_verified", "update_kind",
   "correction", "approved", "publication_eligible", "changed_at", "row_digest", "review_expires_at",
+  "headline_link",
 ];
 const select = columns.map(c => {
   if (c === "expires_at") return "json_extract(value, '$.published') + 50400";
-  if (c === "review_expires_at") return "json_extract(value, '$.expires_at')";
+  if (c === "version") return "2";
+  if (c === "headline_link") return "json_extract(value, '$.version') = 3";
+  if (c === "review_expires_at") return "CASE WHEN json_extract(value, '$.version') = 2 THEN json_extract(value, '$.expires_at') END";
   return "json_extract(value, '$." + (c === "update_kind" ? "update" : c) + "')";
 });
 const assignments = columns.slice(1).map(c => c + "=excluded." + c);

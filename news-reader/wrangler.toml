@@ -1,10 +1,16 @@
 name = "a36-news-reader"
-main = "worker.mjs"
+main = "configured.mjs"
 compatibility_date = "2025-06-01"
 workers_dev = false
 preview_urls = false
+routes = []
+
+# [[d1_databases]]
+# binding = "NEWS_DB"
+# database_name = "a36-shared-news"
+# database_id = "<D1_DATABASE_ID>"
 
 [vars]
 NEWS_READ_ENABLED = "false"
 ASK_RADAR_ENABLED = "false"
-# No routes, database binding or publisher configuration.
+# The publisher policy is bundled from the repository's sources.json. No secrets required.

@@ -2,12 +2,13 @@
 import json
 import sqlite3
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 from xml.sax.saxutils import escape
 
 import discovery
 import editorial
 import news_sqlite
+import publication
 import snapshot
 import storage
 from test_reviewed_copy import reviewed_copy
@@ -80,6 +81,43 @@ class SnapshotTests(unittest.TestCase):
         self.assertEqual(json.loads(row["investors"]), ["Alpha Ventures"])
         self.assertEqual(row["independently_verified"], 0)
         self.assertEqual(self.db.execute("SELECT record_count FROM news_sync").fetchone()[0], 1)
+
+    def test_posted_headline_link_retains_confirmed_copy_only_at_score_25(self):
+        source = dict(SOURCE, verified=False, publication_approved=False)
+        row = story(source=source)
+        row.update(published=NOW - 23 * 3600, importance=24, delivery={})
+        routes = {"channel": {}}
+        state = {"version": 2, "stories": {row["id"]: row}, "blocked": {}}
+        since = NOW - editorial.SELECTION_MAX_AGE
+        plan = publication.reserve(state, routes, NOW, 1, sources=[source], headline_since=since)
+        message = publication.prepare_message(row, [source], NOW, headline_since=since)
+
+        def posted(sources=(source,)):
+            return snapshot.build_snapshot(state, list(sources), generated_at=NOW, published_only=True)
+
+        self.assertEqual(json.loads(posted())["records"], [])
+        with (patch("publication.load_registry", return_value=[source]),
+              patch("publication.time.time", return_value=NOW),
+              patch("publication.send", return_value=("sent", 42)) as send):
+            publication.deliver(state, plan, routes, {row["id"]: message}, Mock(), headline_since=since)
+        send.assert_called_once_with({}, message.text, image_url=None, headline_link=True)
+        projected, = json.loads(posted())["records"]
+        self.assertEqual((projected["version"], projected["importance"]), (3, 25))
+        for field in ("headline", "summary", "source"):
+            self.assertEqual(projected[field], message.public_copy[field])
+        self.assertEqual(projected["url"], row["url"])
+        self.assertEqual((projected["company"], projected["related"]), (None, []))
+        self.sync(posted(), [source])
+        self.now += 3600
+        # Refresh generation separately from story expiry.
+        wire = snapshot.build_snapshot(state, [source], generated_at=self.now, published_only=True)
+        self.sync(wire, [source])
+        self.assertEqual(len(self.current()), 1)
+        self.now += 1
+        self.assertFalse(self.current())
+        self.assertEqual(json.loads(posted([dict(source, enabled=False)]))["records"], [])
+        del row["public_post"]
+        self.assertEqual(json.loads(posted())["records"], [])
 
     def test_deterministic_and_replay(self):
         self.assertEqual(payload([story(2), story(1)]), payload([story(1), story(2)]))
