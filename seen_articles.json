@@ -2909,6 +2909,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Startups & Funding",
     "AI & Agents",
     "AI & Agents",
     "AI & Agents",
@@ -2925,10 +2926,10 @@
     "Web3 & Digital Assets",
     "Web3 & Digital Assets",
     "Fintech & Payments",
-    "AI & Agents",
-    "Startups & Funding"
+    "AI & Agents"
   ],
   "recent_sources": [
+    "SiliconANGLE",
     "SiliconANGLE",
     "Decrypt",
     "SiliconANGLE",
@@ -2945,8 +2946,7 @@
     "Decrypt",
     "Decrypt",
     "TechCabal",
-    "SiliconANGLE",
-    "TechCabal"
+    "SiliconANGLE"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -3495,9 +3495,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798152969,
       "feed": "https://siliconangle.com/feed/",
@@ -3506,7 +3506,30 @@
       "importance": 26,
       "investors": null,
       "legacy_id": "5b1ad23e60cf99a5cfd598a3ec4621e292cecc309c8dad72ccb1f9c2ba334c57",
+      "public_post": {
+        "digest": "8b8861d04c00a75378c7ee383ee8ac54a41643558f89ac9f8fdda2aac7d72836",
+        "headline": "ARTEX agents posed as an Air Force colonel in attacks on US government organizations",
+        "headline_link": true,
+        "score": 46,
+        "source": "SiliconANGLE",
+        "summary": "A new report released Wednesday by extended threat intelligence company SOCRadar Cyber Intelligence Inc."
+      },
       "published": 1798152873,
+      "receipts": {
+        "channel": {
+          "message_id": 997,
+          "sent_at": 1798152987
+        },
+        "community": {
+          "message_id": 3083,
+          "sent_at": 1798152983
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1585793322931458100,
+          "sent_at": 1798152990
+        }
+      },
       "related": [],
       "source": "SiliconANGLE",
       "stage": null,
