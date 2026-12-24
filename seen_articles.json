@@ -2909,6 +2909,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "AI & Agents",
     "Startups & Funding",
     "AI & Agents",
     "Startups & Funding",
@@ -2925,10 +2926,10 @@
     "Frontier Tech",
     "Cybersecurity & Cloud",
     "Markets, IPOs & M&A",
-    "AI & Agents",
-    "Policy & Regulation"
+    "AI & Agents"
   ],
   "recent_sources": [
+    "SiliconANGLE",
     "SiliconANGLE",
     "SiliconANGLE",
     "SiliconANGLE",
@@ -2945,8 +2946,7 @@
     "NASA News",
     "NCSC UK",
     "Insurance Business",
-    "MLQ.ai",
-    "SEC Press Releases"
+    "MLQ.ai"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -3859,9 +3859,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798130472,
       "feed": "https://siliconangle.com/feed/",
@@ -3870,7 +3870,30 @@
       "importance": 31,
       "investors": null,
       "legacy_id": "343de79929a44f88cb29b431b9421d9b53fb9cf1a7e296d461edb6d682765371",
+      "public_post": {
+        "digest": "ffa48b3222e43346608c5722fcecfeaabbc47df02859a1a24c6a543bc4197a9f",
+        "headline": "OpenAI CEO Sam Altman wants US government to create federal agency to regulate AI systems",
+        "headline_link": true,
+        "score": 37,
+        "source": "SiliconANGLE",
+        "summary": "OpenAI co-founder and Chief Executive Sam Altman has called for the creation of a new U.S."
+      },
       "published": 1798068255,
+      "receipts": {
+        "channel": {
+          "message_id": 992,
+          "sent_at": 1798131384
+        },
+        "community": {
+          "message_id": 3076,
+          "sent_at": 1798131380
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1585702713985994946,
+          "sent_at": 1798131388
+        }
+      },
       "related": [],
       "source": "SiliconANGLE",
       "stage": null,
