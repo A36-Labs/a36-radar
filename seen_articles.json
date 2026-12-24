@@ -2898,6 +2898,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Open Source & DevTools",
     "Web3 & Digital Assets",
     "Web3 & Digital Assets",
     "Fintech & Payments",
@@ -2914,10 +2915,10 @@
     "Markets, IPOs & M&A",
     "Cybersecurity & Cloud",
     "Policy & Regulation",
-    "Cybersecurity & Cloud",
-    "Startups & Funding"
+    "Cybersecurity & Cloud"
   ],
   "recent_sources": [
+    "Rust Blog",
     "Decrypt",
     "Decrypt",
     "TechCabal",
@@ -2934,8 +2935,7 @@
     "The Defiant",
     "The Register",
     "Blue Virginia",
-    "BleepingComputer",
-    "TechCrunch Startups"
+    "BleepingComputer"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -3347,9 +3347,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798121475,
       "feed": "https://blog.rust-lang.org/feed.xml",
@@ -3359,6 +3359,21 @@
       "investors": null,
       "legacy_id": "7194a5d5c8fa1da57a5a471912478eac73b410b0c9f02baafd4dcbee54a36ead",
       "published": 1798070400,
+      "receipts": {
+        "channel": {
+          "message_id": 984,
+          "sent_at": 1798121487
+        },
+        "community": {
+          "message_id": 3049,
+          "sent_at": 1798121483
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1585661201017212929,
+          "sent_at": 1798121490
+        }
+      },
       "related": [],
       "source": "Rust Blog",
       "stage": null,
