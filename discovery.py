@@ -214,8 +214,8 @@ def permission(url, cache, now):
     return policy["next"] if refresh and delay else 0
 
 
-def poll(source, health, hosts, now):
-    if now < health.get("next", 0):
+def poll(source, health, hosts, now, force=False):
+    if not force and now < health.get("next", 0):
         return []
     retry = 0
     try:

@@ -53,7 +53,7 @@ def run():
         if index >= feed_limit or time.monotonic() - started > 180:
             break
         health = state["health"].setdefault(source["url"], {})
-        candidates.extend(poll(source, health, state["hosts"], int(time.time())))
+        candidates.extend(poll(source, health, state["hosts"], int(time.time()), force=feed_limit >= len(sources)))
     now = int(time.time())
     ingest(state, candidates, now, sources=sources)
     report_holds(state)
