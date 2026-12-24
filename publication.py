@@ -15,7 +15,7 @@ from snapshot import load_registry
 from storage import TELEGRAM_ROUTES
 from transport import checked_url, request, retry_after
 
-HEADLINE_MAX_AGE = 3600
+HEADLINE_MAX_AGE = 6 * 3600
 PRIVATE_QUERY_KEYS = {"token", "key", "signature", "auth", "access_token", "api_key"}
 
 

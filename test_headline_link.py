@@ -106,18 +106,18 @@ class HeadlineLinkTests(unittest.TestCase):
                 radar.run()
 
     def test_freshness_and_existing_dedup_and_holds(self):
-        self.story["published"] = NOW - 3601
+        self.story["published"] = NOW - 21601
         self.assertFalse(publication.reserve(self.state, ROUTES, NOW, 1, sources=[SOURCE],
-                                             headline_since=NOW - 7200))
+                                             headline_since=NOW - 25200))
         self.story["published"] += 1
         self.assertEqual(publication.reserve(self.state, ROUTES, NOW, 1, sources=[SOURCE],
-                                             headline_since=NOW - 7200), [(self.story, "channel")])
+                                             headline_since=NOW - 25200), [(self.story, "channel")])
         self.story["delivery"]["channel"] = "ambiguous"
         duplicate = article(TITLE, URL + "?utm_source=other")
         storage.ingest(self.state, [duplicate], NOW)
         self.assertEqual(len(self.state["stories"]), 1)
         self.assertFalse(publication.reserve(self.state, ROUTES, NOW, 1, sources=[SOURCE],
-                                             headline_since=NOW - 7200))
+                                             headline_since=NOW - 25200))
         self.assertFalse(list(storage.qualified_since(self.state, 0, sources=[SOURCE], now=NOW)))
 
     def test_reviewed_copy_takes_precedence_and_mode_changes_stop_delivery(self):
@@ -150,4 +150,4 @@ class HeadlineLinkTests(unittest.TestCase):
             radar.run()
         self.assertEqual(poll.call_count, len(sources))
         self.assertEqual({call.args[0]["url"] for call in poll.call_args_list}, {s["url"] for s in sources})
-        self.assertNotIn("Crunchbase News", {s["name"] for s in sources})
+        self.assertNotIn("VentureBeat AI", {s["name"] for s in sources})

@@ -29,7 +29,7 @@
     "publication_approved": false,
     "verified": false,
     "domain": "crunchbase.com",
-    "enabled": false
+    "enabled": true
   },
   {
     "name": "VentureBeat AI",
@@ -72,7 +72,7 @@
     "minutes": 15,
     "publication_approved": false,
     "verified": false,
-    "enabled": false
+    "enabled": true
   },
   {
     "name": "GitHub Blog",
@@ -169,7 +169,7 @@
     "minutes": 30,
     "publication_approved": false,
     "verified": false,
-    "enabled": false
+    "enabled": true
   },
   {
     "name": "MIT News",
@@ -256,7 +256,7 @@
     "minutes": 30,
     "publication_approved": false,
     "verified": false,
-    "enabled": false
+    "enabled": true
   },
   {
     "name": "Startup Daily",
@@ -267,7 +267,7 @@
     "minutes": 30,
     "publication_approved": false,
     "verified": false,
-    "enabled": false
+    "enabled": true
   },
   {
     "name": "LatAm List",
@@ -476,7 +476,7 @@
     "minutes": 30,
     "publication_approved": false,
     "verified": false,
-    "enabled": false
+    "enabled": true
   },
   {
     "name": "Django",
@@ -648,7 +648,7 @@
     "minutes": 30,
     "publication_approved": false,
     "verified": false,
-    "enabled": false
+    "enabled": true
   },
   {
     "name": "Elastic",
@@ -659,7 +659,7 @@
     "minutes": 30,
     "publication_approved": false,
     "verified": false,
-    "enabled": false
+    "enabled": true
   },
   {
     "name": "WebKit",
@@ -680,7 +680,7 @@
     "minutes": 30,
     "publication_approved": false,
     "verified": false,
-    "enabled": false
+    "enabled": true
   },
   {
     "name": "Bank of England",

@@ -465,7 +465,7 @@ def evaluate(title, summary, url, published, source, now):
                          r"last year|throwback|year in review", text)):
         return
     category, scores = classify_article(title, summary, source["hint"])
-    if max(scores.values()) < 7 or not contains_any(text, EVENT_KEYWORDS | HIGH_SIGNAL_KEYWORDS):
+    if max(scores.values()) < 7 or not (contains_any(text, EVENT_KEYWORDS | HIGH_SIGNAL_KEYWORDS) or max(scores.values()) >= 10):
         return
     facts = funding(title, summary)
     major = contains_any(title.lower(), URGENT_KEYWORDS - {"breaking"})
