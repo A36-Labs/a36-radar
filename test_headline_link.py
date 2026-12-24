@@ -1,4 +1,5 @@
 """Offline headline + link coverage through selection and the bot payloads."""
+import html
 import os
 import tempfile
 import unittest
@@ -13,6 +14,10 @@ from test_radar import NOW, SOURCE, TITLE, URL, article
 from test_reviewed_clearance import GO_URL, NOW as REVIEW_TIME, SUMMARY as REVIEW_SUMMARY, fixture
 
 ROUTES = {"channel": {}}
+FUNDING_CONTEXT = "The linked coverage focuses on startup activity and financing."
+FUNDING_SIGNIFICANCE = (
+    "Founders can use startup financing news to benchmark their fundraising plans against comparable companies."
+)
 
 
 class HeadlineLinkTests(unittest.TestCase):
@@ -28,11 +33,12 @@ class HeadlineLinkTests(unittest.TestCase):
     def tearDown(self):
         self.dns.assert_not_called()
 
-    def test_bot_payloads_escape_text_and_suppress_previews(self):
+    def test_bot_payloads_escape_text_and_enable_article_previews(self):
         source = dict(SOURCE, name="Publisher & Partners")
         self.story.update(headline="Acme raises <b>new</b> & *Series A* @everyone",
                           url=URL + "?a=2&b=3", source=source["name"],
-                          summary="feed excerpt", image_url=URL + "/media",
+                          summary="Blue Capital & Alpha Partners led the round. Acme will expand its platform.",
+                          image_url=URL + "/media",
                           author="feed author", related=[URL + "/related"])
         with patch.dict(os.environ, TELEGRAM | DISCORD):
             routes = publication.destinations(False)
@@ -42,7 +48,9 @@ class HeadlineLinkTests(unittest.TestCase):
             self.assertEqual(message.text,
                              '<b>Acme raises &lt;b&gt;new&lt;/b&gt; &amp; *Series A* @everyone</b>\n\n'
                              'Startups &amp; Funding\n\n'
-                             f'<a href="{URL}?a=2&amp;b=3">Publisher &amp; Partners · 2025-01-01 00:00 UTC</a>')
+                             'Blue Capital &amp; Alpha Partners led the round. Acme will expand its platform.\n\n'
+                             f'Why it matters: {FUNDING_SIGNIFICANCE}\n\n'
+                             f'Source: Publisher &amp; Partners\n{URL}?a=2&amp;b=3')
             with (patch("publication.load_registry", return_value=[source]),
                   patch("publication.time.time", return_value=NOW),
                   patch("publication.time.sleep"),
@@ -55,14 +63,52 @@ class HeadlineLinkTests(unittest.TestCase):
                     self.assertTrue(call.args[0].endswith("/sendMessage"))
                     self.assertEqual(call.kwargs["payload"],
                                      {**routes[dest], "parse_mode": "HTML", "disable_notification": True,
-                                      "text": message.text, "link_preview_options": {"is_disabled": True}})
+                                      "text": message.text, "link_preview_options": {"is_disabled": False}})
                 self.assertEqual(discord.call_args.kwargs["payload"], {
                     "content": "**Acme raises ＜b＞new＜/b＞ & \\*Series A\\* ＠everyone**\n\n"
                                "Startups & Funding\n\n"
-                               f"Publisher & Partners · 2025-01-01 00:00 UTC: <{URL}?a=2&b=3>",
-                    "allowed_mentions": {"parse": []}, "flags": 4,
+                               "Blue Capital & Alpha Partners led the round. Acme will expand its platform.\n\n"
+                               f"Why it matters: {FUNDING_SIGNIFICANCE}\n\n"
+                               f"Source: Publisher & Partners\n{URL}?a=2&b=3",
+                    "allowed_mentions": {"parse": []},
                 })
             self.assertEqual(self.story["delivery"], dict.fromkeys(routes, "sent"))
+
+    def test_public_copy_uses_only_the_article_url_and_filters_dated_sentences(self):
+        source = dict(SOURCE, name="Publisher example.org")
+        self.story.update(source=source["name"], headline="Acme raises Series A at https://example.org",
+                          summary="Acme announced the round on 2025-01-01 at 10:00 UTC. "
+                                  "Acme shared the news on Jan. 2, 2025. "
+                                  "The lead investor is listed at www.example.com. "
+                                  "Blue Capital and Alpha Partners led the round. "
+                                  "Acme will expand its platform. This third sentence should be omitted.")
+        text = publication.prepare_message(self.story, [source], NOW, headline_since=NOW).text
+        for rendered in (html.unescape(text), publication.discord_delivery.render(text)):
+            self.assertEqual(rendered.count("https://"), 1)
+            self.assertTrue(rendered.endswith("\n" + URL))
+            self.assertEqual(rendered.split("\n\n")[2],
+                             "Blue Capital and Alpha Partners led the round. Acme will expand its platform.")
+            for omitted in ("example.org", "www.example.com", "2025-01-01", "10:00 UTC"):
+                self.assertNotIn(omitted, rendered)
+
+    def test_missing_short_or_unusable_summary_uses_category_context(self):
+        for summary in ("", "Feed excerpt", TITLE, "Details are at https://example.org."):
+            with self.subTest(summary=summary):
+                self.story["summary"] = summary
+                text = publication.prepare_message(self.story, [SOURCE], NOW, headline_since=NOW).text
+                self.assertEqual(text.split("\n\n")[2], FUNDING_CONTEXT)
+        self.story["category"] = "AI & Agents"
+        text = publication.prepare_message(self.story, [SOURCE], NOW, headline_since=NOW).text
+        self.assertEqual(text.split("\n\n")[2], "The linked coverage focuses on artificial intelligence.")
+        self.assertIn("Why it matters: Builders can use AI coverage", text)
+
+    def test_summary_is_bounded_before_escaping(self):
+        self.story["summary"] = "The company will invest in " + "research & development and " * 20 + "hiring."
+        text = publication.prepare_message(self.story, [SOURCE], NOW, headline_since=NOW).text
+        summary = html.unescape(text.split("\n\n")[2])
+        self.assertLessEqual(len(summary), 300)
+        self.assertTrue(summary.startswith("The company will invest in "))
+        self.assertTrue(summary.endswith("…"))
 
     def test_current_source_and_canonical_publisher_link_required(self):
         paused = dict(SOURCE, enabled=False)

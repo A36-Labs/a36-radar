@@ -5,7 +5,6 @@ import os
 import re
 import time
 from dataclasses import dataclass
-from datetime import datetime, timezone
 from urllib.parse import parse_qsl
 
 import discord_delivery
@@ -16,7 +15,102 @@ from storage import TELEGRAM_ROUTES
 from transport import checked_url, request, retry_after
 
 HEADLINE_MAX_AGE = 6 * 3600
+HEADLINE_SUMMARY_LIMIT = 300
 PRIVATE_QUERY_KEYS = {"token", "key", "signature", "auth", "access_token", "api_key"}
+
+HEADLINE_CONTEXT = {
+    "AI & Agents": (
+        "The linked coverage focuses on artificial intelligence.",
+        "Builders can use AI coverage to decide which capabilities are worth testing in their own workflows.",
+    ),
+    "Startups & Funding": (
+        "The linked coverage focuses on startup activity and financing.",
+        "Founders can use startup financing news to benchmark their fundraising plans against comparable companies.",
+    ),
+    "VC & Accelerators": (
+        "The linked coverage focuses on venture investors and startup programs.",
+        "Founders can use changes in the venture landscape to refine their list of investors and accelerators.",
+    ),
+    "Open Source & DevTools": (
+        "The linked coverage focuses on open source software and developer tooling.",
+        "Developers can weigh changes in tooling against the maintenance cost of adopting it.",
+    ),
+    "Web3 & Digital Assets": (
+        "The linked coverage focuses on blockchain technology and digital assets.",
+        "Builders can use digital asset coverage to revisit the integration and custody assumptions behind their products.",
+    ),
+    "Cybersecurity & Cloud": (
+        "The linked coverage focuses on cybersecurity and cloud infrastructure.",
+        "Developers can use infrastructure and security coverage to review their own dependencies and controls.",
+    ),
+    "Frontier Tech": (
+        "The linked coverage focuses on emerging science and technology.",
+        "Investors can use frontier technology coverage to track what still needs to be proven before commercialization.",
+    ),
+    "Fintech & Payments": (
+        "The linked coverage focuses on financial technology and payments.",
+        "Builders can use payments coverage to evaluate where integration costs or settlement friction might affect their products.",
+    ),
+    "Markets, IPOs & M&A": (
+        "The linked coverage focuses on markets and corporate transactions.",
+        "Founders and investors can use market activity to reassess financing and exit assumptions.",
+    ),
+    "Policy & Regulation": (
+        "The linked coverage focuses on public policy and regulation.",
+        "Founders can track policy developments to identify compliance questions that could affect product decisions.",
+    ),
+    "Builder Ecosystem": (
+        "The linked coverage focuses on programs and communities for builders.",
+        "Builders can use ecosystem coverage to find communities, funding programs, and peers relevant to their work.",
+    ),
+}
+LINK_TEXT = re.compile(
+    r"""(?:[a-z][a-z0-9+.-]*://|mailto:|\bwww[.。．｡])[^\s<>"']+|"""
+    r"""(?<![\w.-])(?:[\w-]+[.。．｡])+(?!js\b)[^\W\d_]{2,63}\b(?:[/:?#][^\s<>"']*)?""",
+    re.I,
+)
+MONTH = (
+    r"jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|"
+    r"aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?"
+)
+SUMMARY_STAMP = re.compile(
+    r"\b(?:\d{1,4}[-/]\d{1,2}[-/]\d{1,4}(?=\b|T)|\d{1,2}:\d{2}|"
+    r"\d{1,2}\s*(?:a\.?m\.?|p\.?m\.?)\b|"
+    rf"(?:{MONTH})\.?\s+(?:\d{{4}}|\d{{1,2}}(?:st|nd|rd|th)?)\b|"
+    rf"\d{{1,2}}(?:st|nd|rd|th)?\s+(?:{MONTH})\b|"
+    r"(?:today|yesterday|tomorrow|noon|midnight)\b)", re.I,
+)
+SENTENCE_BREAK = re.compile(
+    r"(?<!\b[A-Z]\.)(?<!\b(?:Mr|Ms|Dr)\.)(?<!\b(?:Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\.)"
+    r"(?<!\bSept\.)(?<=[.!?])\s+"
+)
+UNSAFE_TEXT = re.compile(r"[\x00-\x08\x0e-\x1f\x7f\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]")
+
+
+def headline_line(text):
+    return " ".join(UNSAFE_TEXT.sub("", html.unescape(text[:4096])).split())
+
+
+def headline_summary(story, headline, fallback):
+    summary = headline_line(story.get("summary") or "")
+    if summary.rstrip(".!?").casefold() == headline.rstrip(".!?").casefold():
+        return fallback
+    sentences = SENTENCE_BREAK.split(summary)
+    usable = []
+    for sentence in sentences:
+        if (len(sentence) < 24 or len(re.findall(r"\b[^\W\d_]+\b", sentence)) < 4
+                or LINK_TEXT.search(sentence) or SUMMARY_STAMP.search(sentence)):
+            continue
+        if len(sentence) > HEADLINE_SUMMARY_LIMIT:
+            sentence = sentence[:HEADLINE_SUMMARY_LIMIT - 1].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+        elif not sentence.endswith((".", "!", "?", "…")):
+            sentence = sentence[:HEADLINE_SUMMARY_LIMIT - 1].rstrip() + "."
+        if sum(map(len, usable)) + len(usable) + len(sentence) > HEADLINE_SUMMARY_LIMIT:
+            break
+        usable.append(sentence)
+        if len(usable) == 2:
+            break
+    return " ".join(usable) or fallback
 
 
 def flag(key, default="false"):
@@ -134,11 +228,11 @@ class Editor:
         return text
 
 
-def send(route, message, *, image_url=None):
+def send(route, message, *, image_url=None, headline_link=False):
     payload = {**route, "parse_mode": "HTML", "disable_notification": True}
     if image_url is None:
         method = "sendMessage"
-        payload.update(text=message, link_preview_options={"is_disabled": True})
+        payload.update(text=message, link_preview_options={"is_disabled": not headline_link})
     else:
         if len(message) > MAX_CAPTION_LENGTH:
             raise ValueError("Photo caption exceeds 1024 characters")
@@ -200,14 +294,19 @@ def headline_text(story, sources, now, since):
                 or url != url_key(url) or url == url_key(source["url"]) or "@" in url
                 or any(key.lower() in PRIVATE_QUERY_KEYS for key, _ in parse_qsl(parts.query))):
             return None
-        stamp = datetime.fromtimestamp(published, timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     except (ValueError, OverflowError, OSError):
         return None
     headline = " ".join(story["headline"].split())
     if not 8 <= len(headline) <= 220:
         return None
-    return (f'<b>{html.escape(headline)}</b>\n\n{html.escape(story["category"])}\n\n'
-            f'<a href="{html.escape(url)}">{html.escape(source["name"])} · {stamp}</a>')
+    category = story["category"]
+    fallback, significance = HEADLINE_CONTEXT[category]
+    summary = headline_summary(story, headline, fallback)
+    headline = LINK_TEXT.sub("[link removed]", headline_line(headline))
+    name = LINK_TEXT.sub("[link removed]", headline_line(source["name"]))
+    escape = html.escape
+    return (f"<b>{escape(headline)}</b>\n\n{escape(category)}\n\n{escape(summary)}\n\n"
+            f"Why it matters: {escape(significance)}\n\nSource: {escape(name)}\n{escape(url)}")
 
 
 def publication_message(story, sources, now, check_caption, headline_since):
@@ -248,10 +347,10 @@ def deliver(state, plan, routes, messages, checkpoint, *, headline_since=None):
         if current != prepared:
             raise ValueError("Reserved article changed")
         if dest == "discord":
-            result, detail = discord_delivery.send(routes[dest], current.text, image_url=current.image_url,
-                                                   suppress_embeds=current.headline_link)
+            result, detail = discord_delivery.send(routes[dest], current.text, image_url=current.image_url)
         else:
-            result, detail = send(routes[dest], current.text, image_url=current.image_url)
+            result, detail = send(routes[dest], current.text, image_url=current.image_url,
+                                  headline_link=current.headline_link)
         story["delivery"][dest] = result
         if result == "sent":
             receipt = detail if dest == "discord" else {"message_id": detail}

@@ -12,8 +12,11 @@ WEBHOOK = re.compile(r"https://discord\.com/api/webhooks/([1-9][0-9]{16,19})/[A-
 MESSAGE = re.compile(
     r'<b>([^<>]+)</b>\n\n([^<>]+)\n\n<a href="([^"<>]+)">([^<>]+)</a>([^<>]*)'
 )
+HEADLINE_MESSAGE = re.compile(
+    r"<b>([^<>\n]+)</b>\n\n([^<>\n]+)\n\n([^<>\n]+)\n\n"
+    r"(Why it matters: [^<>\n]+)\n\n(Source: [^<>\n]+)\n([^<>\n]+)"
+)
 DISCORD_MAX_CONTENT = 2000
-SUPPRESS_EMBEDS = 1 << 2
 INERT_CHARACTERS = str.maketrans({"@": "＠", "<": "＜", ">": "＞"})
 
 
@@ -33,20 +36,26 @@ def markdown(value):
 
 
 def render(message):
-    match = MESSAGE.fullmatch(message)
-    if match is None:
-        raise ValueError("Unsupported prepared message for Discord")
-    headline, summary, article_url, source, footer = match.groups()
+    headline_match = HEADLINE_MESSAGE.fullmatch(message)
+    if headline_match:
+        headline, category, summary, significance, source, article_url = headline_match.groups()
+    else:
+        match = MESSAGE.fullmatch(message)
+        if match is None:
+            raise ValueError("Unsupported prepared message for Discord")
+        headline, summary, article_url, source, footer = match.groups()
     article_url = html.unescape(article_url)
     checked_url(article_url)
     if "@" in article_url:
         raise ValueError("Discord article URL contains a mention character")
-    # Discord's angle-bracket link syntax suppresses automatic site previews.
-    # The fixed licence links in the reviewed summary use the same syntax.
-    summary = markdown(summary)
-    summary = re.sub(r"https://[a-zA-Z0-9.-]+(?:/[a-zA-Z0-9./-]*)?", r"<\g<0>>", summary)
-    content = (f"**{markdown(headline)}**\n\n{summary}\n\n"
-               f"{markdown(source)}: <{article_url}>{markdown(footer)}")
+    if headline_match:
+        content = "\n\n".join((f"**{markdown(headline)}**", markdown(category), markdown(summary),
+                               markdown(significance), f"{markdown(source)}\n{article_url}"))
+    else:
+        # Wrap the article and licence links to suppress automatic previews.
+        summary = re.sub(r"https://[a-zA-Z0-9.-]+(?:/[a-zA-Z0-9./-]*)?", r"<\g<0>>", markdown(summary))
+        content = (f"**{markdown(headline)}**\n\n{summary}\n\n"
+                   f"{markdown(source)}: <{article_url}>{markdown(footer)}")
     if len(content.encode("utf-16-le")) // 2 > DISCORD_MAX_CONTENT:
         raise ValueError("Discord message exceeds 2000 characters")
     return content
@@ -60,13 +69,11 @@ def response_id(value):
     return None
 
 
-def send(route, message, *, image_url=None, suppress_embeds=False):
+def send(route, message, *, image_url=None):
     url, webhook_id = webhook()
     if route["webhook_id"] != webhook_id:
         raise ValueError("Reserved Discord webhook changed")
     payload = {"content": render(message), "allowed_mentions": {"parse": []}}
-    if suppress_embeds:
-        payload["flags"] = SUPPRESS_EMBEDS
     if image_url is not None:
         payload["embeds"] = [{"image": {"url": image_url}}]
     try:

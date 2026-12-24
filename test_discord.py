@@ -124,9 +124,9 @@ class DiscordTests(unittest.TestCase):
                 self.assertEqual(payload["allowed_mentions"], {"parse": []})
                 self.assertIn(review["original_headline"], payload["content"])
                 self.assertIn(review["original_summary"], payload["content"])
-                self.assertIn(review["licence_url"], payload["content"])
+                self.assertIn(f'<{review["licence_url"]}>', payload["content"])
                 self.assertIn(review["change_notice"], payload["content"])
-                self.assertIn(GO_URL, payload["content"])
+                self.assertIn(f"<{GO_URL}>", payload["content"])
                 if image:
                     self.assertEqual(payload["embeds"], [{"image": {"url": IMAGE_URL}}])
                     self.assertIn(IMAGE_CREDIT, payload["content"])

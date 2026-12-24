@@ -209,7 +209,8 @@ class ReviewedCopyTests(unittest.TestCase):
                       patch("publication.send", return_value=("sent", 10)) as send):
                     with self.assertRaises(ValueError):
                         publication.deliver(state, plan, routes, {story["id"]: prepared}, lambda _: None)
-                send.assert_called_once_with(routes["community"], prepared.text, image_url=None)
+                send.assert_called_once_with(routes["community"], prepared.text, image_url=None,
+                                             headline_link=False)
                 self.assertEqual(story["delivery"], {"community": "sent", "channel": "reserved"})
                 self.assertEqual(story["receipts"]["community"], {"message_id": 10, "sent_at": NOW})
 
