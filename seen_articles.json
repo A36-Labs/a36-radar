@@ -2900,6 +2900,7 @@
   "recent_categories": [
     "Web3 & Digital Assets",
     "Web3 & Digital Assets",
+    "Web3 & Digital Assets",
     "Open Source & DevTools",
     "Web3 & Digital Assets",
     "Web3 & Digital Assets",
@@ -2914,10 +2915,10 @@
     "Fintech & Payments",
     "Startups & Funding",
     "Web3 & Digital Assets",
-    "Markets, IPOs & M&A",
-    "Cybersecurity & Cloud"
+    "Markets, IPOs & M&A"
   ],
   "recent_sources": [
+    "Decrypt",
     "Decrypt",
     "Decrypt",
     "Rust Blog",
@@ -2934,8 +2935,7 @@
     "Africa Business Communities",
     "Wowtale",
     "Bitcoin News",
-    "The Defiant",
-    "The Register"
+    "The Defiant"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -3305,9 +3305,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798128378,
       "feed": "https://decrypt.co/feed",
@@ -3316,7 +3316,30 @@
       "importance": 30,
       "investors": null,
       "legacy_id": "ffcac41b4183fd2983a30006581c28910a711f7d8052e5edf97969c7a63aa111",
+      "public_post": {
+        "digest": "30267d92aa036f025633e15dd13fb68aede4ad8174e314aff6f6d12a1feb6a3e",
+        "headline": "Decrypt's Top 10 WTF Moments in Crypto and Tech 2026",
+        "headline_link": true,
+        "score": 50,
+        "source": "Decrypt",
+        "summary": "From an international affair scandal that shook Wall Street to AI agents finding religion and a $43 billion Bitcoin giveaway, 2026 was anything but a normal year in tech."
+      },
       "published": 1798128062,
+      "receipts": {
+        "channel": {
+          "message_id": 987,
+          "sent_at": 1798128394
+        },
+        "community": {
+          "message_id": 3069,
+          "sent_at": 1798128390
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1585690173155319869,
+          "sent_at": 1798128398
+        }
+      },
       "related": [],
       "source": "Decrypt",
       "stage": null,
