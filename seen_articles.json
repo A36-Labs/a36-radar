@@ -2909,6 +2909,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "AI & Agents",
     "Startups & Funding",
     "AI & Agents",
     "Startups & Funding",
@@ -2925,10 +2926,10 @@
     "AI & Agents",
     "Startups & Funding",
     "Frontier Tech",
-    "Cybersecurity & Cloud",
-    "Markets, IPOs & M&A"
+    "Cybersecurity & Cloud"
   ],
   "recent_sources": [
+    "SiliconANGLE",
     "SiliconANGLE",
     "SiliconANGLE",
     "SiliconANGLE",
@@ -2945,8 +2946,7 @@
     "SiliconANGLE",
     "TechCabal",
     "NASA News",
-    "NCSC UK",
-    "Insurance Business"
+    "NCSC UK"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -3288,9 +3288,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798133319,
       "feed": "https://siliconangle.com/feed/",
@@ -3299,7 +3299,30 @@
       "importance": 28,
       "investors": null,
       "legacy_id": "313e2dea4fe4107cab8cab09c8a248c68c164689647014faf3ebe54230799d55",
+      "public_post": {
+        "digest": "3e783161c19ed6c6d31b10e532a4010e89975935584a3cdd9785383a47c00768",
+        "headline": "AI-generated text detector Pangram releases improved system to catch newest frontier models",
+        "headline_link": true,
+        "score": 48,
+        "source": "SiliconANGLE",
+        "summary": "Pangram Labs Inc., an artificial intelligence research lab that develops AI detection software, released Pangram 4.2 on Wednesday, improving detection of frontier models, working with challenging writing types and reducing false reports."
+      },
       "published": 1798133155,
+      "receipts": {
+        "channel": {
+          "message_id": 994,
+          "sent_at": 1798133341
+        },
+        "community": {
+          "message_id": 3078,
+          "sent_at": 1798133337
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1585710924042600634,
+          "sent_at": 1798133345
+        }
+      },
       "related": [],
       "source": "SiliconANGLE",
       "stage": null,
