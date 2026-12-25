@@ -2888,26 +2888,27 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
-    "Open Source & DevTools",
-    "Startups & Funding",
-    "AI & Agents",
-    "AI & Agents",
-    "AI & Agents",
-    "Startups & Funding",
-    "AI & Agents",
-    "Startups & Funding",
-    "AI & Agents",
-    "Startups & Funding",
-    "AI & Agents",
-    "Web3 & Digital Assets",
-    "Web3 & Digital Assets",
     "Web3 & Digital Assets",
     "Open Source & DevTools",
+    "Startups & Funding",
+    "AI & Agents",
+    "AI & Agents",
+    "AI & Agents",
+    "Startups & Funding",
+    "AI & Agents",
+    "Startups & Funding",
+    "AI & Agents",
+    "Startups & Funding",
+    "AI & Agents",
     "Web3 & Digital Assets",
     "Web3 & Digital Assets",
-    "Fintech & Payments"
+    "Web3 & Digital Assets",
+    "Open Source & DevTools",
+    "Web3 & Digital Assets",
+    "Web3 & Digital Assets"
   ],
   "recent_sources": [
+    "Decrypt",
     "Ruby",
     "SiliconANGLE",
     "SiliconANGLE",
@@ -2924,8 +2925,7 @@
     "Decrypt",
     "Rust Blog",
     "Decrypt",
-    "Decrypt",
-    "TechCabal"
+    "Decrypt"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -3723,9 +3723,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798221964,
       "feed": "https://decrypt.co/feed",
@@ -3734,7 +3734,30 @@
       "importance": 30,
       "investors": null,
       "legacy_id": "fa9e4615fa9a841bb535a16dc4f24a49f40b469fd7c0017063f56ebf14cbb86f",
+      "public_post": {
+        "digest": "342ccf30463ab08b17c0f074424efd00ffb1da34d49e79da7f7c7e0b90ecc8c7",
+        "headline": "The 10 Most-Hyped Crypto Projects of 2026",
+        "headline_link": true,
+        "score": 50,
+        "source": "Decrypt",
+        "summary": "Crypto traders spent part of 2026 betting on oil, Wall Street got into prediction markets, and Robinhood built a blockchain for stocks that quickly became a playground for meme coins."
+      },
       "published": 1798221662,
+      "receipts": {
+        "channel": {
+          "message_id": 999,
+          "sent_at": 1798221984
+        },
+        "community": {
+          "message_id": 3091,
+          "sent_at": 1798221980
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1586082718725181680,
+          "sent_at": 1798221988
+        }
+      },
       "related": [],
       "source": "Decrypt",
       "stage": null,
