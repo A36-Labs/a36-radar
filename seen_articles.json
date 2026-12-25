@@ -2888,6 +2888,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Open Source & DevTools",
     "Startups & Funding",
     "AI & Agents",
     "AI & Agents",
@@ -2904,10 +2905,10 @@
     "Open Source & DevTools",
     "Web3 & Digital Assets",
     "Web3 & Digital Assets",
-    "Fintech & Payments",
-    "AI & Agents"
+    "Fintech & Payments"
   ],
   "recent_sources": [
+    "Ruby",
     "SiliconANGLE",
     "SiliconANGLE",
     "Decrypt",
@@ -2924,8 +2925,7 @@
     "Rust Blog",
     "Decrypt",
     "Decrypt",
-    "TechCabal",
-    "SiliconANGLE"
+    "TechCabal"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -3526,9 +3526,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798204273,
       "feed": "https://www.ruby-lang.org/en/feeds/news.rss",
@@ -3537,7 +3537,30 @@
       "importance": 41,
       "investors": null,
       "legacy_id": "e09e02555d974166d8d6691cf28accff83a12c609ea086a778cd868ed3dc3664",
+      "public_post": {
+        "digest": "fe7723678cca84720f014a31869c04b6104578eba6676627a7f49e2656c7d225",
+        "headline": "Ruby 4.1.0 Released",
+        "headline_link": true,
+        "score": 51,
+        "source": "Ruby",
+        "summary": "We are pleased to announce the release of Ruby 4.1.0."
+      },
       "published": 1798156800,
+      "receipts": {
+        "channel": {
+          "message_id": 998,
+          "sent_at": 1798204282
+        },
+        "community": {
+          "message_id": 3088,
+          "sent_at": 1798204278
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1586008469977436160,
+          "sent_at": 1798204286
+        }
+      },
       "related": [],
       "source": "Ruby",
       "stage": null,
