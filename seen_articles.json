@@ -2888,6 +2888,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Startups & Funding",
     "Web3 & Digital Assets",
     "Open Source & DevTools",
     "Startups & Funding",
@@ -2904,10 +2905,10 @@
     "Web3 & Digital Assets",
     "Web3 & Digital Assets",
     "Open Source & DevTools",
-    "Web3 & Digital Assets",
     "Web3 & Digital Assets"
   ],
   "recent_sources": [
+    "SiliconANGLE",
     "Decrypt",
     "Ruby",
     "SiliconANGLE",
@@ -2924,7 +2925,6 @@
     "Decrypt",
     "Decrypt",
     "Rust Blog",
-    "Decrypt",
     "Decrypt"
   ],
   "recent_titles": [
@@ -3955,9 +3955,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798309870,
       "feed": "https://siliconangle.com/feed/",
@@ -3966,7 +3966,30 @@
       "importance": 26,
       "investors": null,
       "legacy_id": "3a67600410a6a6acd799d76b29bb50baf32d05a0e7c9169e28c3065922b3e279",
+      "public_post": {
+        "digest": "5f3d84f80dc0514402cbd59c786a8a4808bb659e6ec2c14dc99f2f2304b1b3bb",
+        "headline": "Your security budget shouldn’t be set by the people who feel safest",
+        "headline_link": true,
+        "score": 44,
+        "source": "SiliconANGLE",
+        "summary": "Threat actors are launching artificial intelligence-enabled cyberattacks faster and more broadly than ever, and shadow AI is proliferating across the enterprise, but one of the most overlooked cybersecurity gaps lies between executives and cybersecurity practitioners."
+      },
       "published": 1798300847,
+      "receipts": {
+        "channel": {
+          "message_id": 1000,
+          "sent_at": 1798309888
+        },
+        "community": {
+          "message_id": 3094,
+          "sent_at": 1798309884
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1586451412064276480,
+          "sent_at": 1798309891
+        }
+      },
       "related": [],
       "source": "SiliconANGLE",
       "stage": null,
