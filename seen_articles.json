@@ -2899,6 +2899,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "AI & Agents",
     "Policy & Regulation",
     "AI & Agents",
     "Open Source & DevTools",
@@ -2915,10 +2916,10 @@
     "AI & Agents",
     "Startups & Funding",
     "AI & Agents",
-    "Web3 & Digital Assets",
     "Web3 & Digital Assets"
   ],
   "recent_sources": [
+    "SiliconANGLE",
     "Decrypt",
     "Google DeepMind",
     "Python Insider",
@@ -2935,7 +2936,6 @@
     "SiliconANGLE",
     "SiliconANGLE",
     "Stack Overflow Blog",
-    "Decrypt",
     "Decrypt"
   ],
   "recent_titles": [
@@ -4397,9 +4397,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798412763,
       "feed": "https://siliconangle.com/feed/",
@@ -4408,7 +4408,30 @@
       "importance": 28,
       "investors": null,
       "legacy_id": "c225c6509d1e3aa329a09c81a41b800256db362ea1af28abbf05e304c16f8c6c",
+      "public_post": {
+        "digest": "ee3008a18050176159479d0700baccab2e1515f03b5cc4ed5238368ff3143212",
+        "headline": "More than 50 Chinese payment firms targeted by hackers using AI tools",
+        "headline_link": true,
+        "score": 48,
+        "source": "SiliconANGLE",
+        "summary": "Hackers using artificial intelligence tools have targeted settlement accounts linked to more than 50 third-party payment firms in China in a series of attacks that have seen at least one company lose several million yuan, according to a report Saturday from Chinese financial news outlet Caixin."
+      },
       "published": 1798412541,
+      "receipts": {
+        "channel": {
+          "message_id": 1004,
+          "sent_at": 1798412780
+        },
+        "community": {
+          "message_id": 3101,
+          "sent_at": 1798412776
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1586882974283202710,
+          "sent_at": 1798412784
+        }
+      },
       "related": [],
       "source": "SiliconANGLE",
       "stage": null,
