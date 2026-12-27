@@ -2899,6 +2899,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "AI & Agents",
     "Open Source & DevTools",
     "Startups & Funding",
     "Web3 & Digital Assets",
@@ -2915,10 +2916,10 @@
     "AI & Agents",
     "Web3 & Digital Assets",
     "Web3 & Digital Assets",
-    "Web3 & Digital Assets",
-    "Open Source & DevTools"
+    "Web3 & Digital Assets"
   ],
   "recent_sources": [
+    "Google DeepMind",
     "Python Insider",
     "SiliconANGLE",
     "Decrypt",
@@ -2935,8 +2936,7 @@
     "Stack Overflow Blog",
     "Decrypt",
     "Decrypt",
-    "Decrypt",
-    "Rust Blog"
+    "Decrypt"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -3490,9 +3490,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798383070,
       "feed": "https://deepmind.google/blog/rss.xml",
@@ -3501,7 +3501,30 @@
       "importance": 47,
       "investors": null,
       "legacy_id": "feb509339877b91fd789f212db55f63c276648e40860989b4a8a9f3c1d956a21",
+      "public_post": {
+        "digest": "c7f0ff3fa6e1a7d9a809b0fb24f5b2e36c025e5f891102ea9a12b2d9dfa219c2",
+        "headline": "Dedicated cryptanalysis safeguards for Gemini",
+        "headline_link": true,
+        "score": 67,
+        "source": "Google DeepMind",
+        "summary": "The linked coverage focuses on artificial intelligence."
+      },
       "published": 1798383031,
+      "receipts": {
+        "channel": {
+          "message_id": 1002,
+          "sent_at": 1798383079
+        },
+        "community": {
+          "message_id": 3098,
+          "sent_at": 1798383075
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1586758399570214955,
+          "sent_at": 1798383083
+        }
+      },
       "related": [],
       "source": "Google DeepMind",
       "stage": null,
