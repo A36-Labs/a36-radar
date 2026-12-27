@@ -2899,6 +2899,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Policy & Regulation",
     "AI & Agents",
     "Open Source & DevTools",
     "Startups & Funding",
@@ -2914,11 +2915,11 @@
     "AI & Agents",
     "Startups & Funding",
     "AI & Agents",
-    "Web3 & Digital Assets",
     "Web3 & Digital Assets",
     "Web3 & Digital Assets"
   ],
   "recent_sources": [
+    "Decrypt",
     "Google DeepMind",
     "Python Insider",
     "SiliconANGLE",
@@ -2934,7 +2935,6 @@
     "SiliconANGLE",
     "SiliconANGLE",
     "Stack Overflow Blog",
-    "Decrypt",
     "Decrypt",
     "Decrypt"
   ],
@@ -3542,9 +3542,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798383966,
       "feed": "https://decrypt.co/feed",
@@ -3553,7 +3553,30 @@
       "importance": 30,
       "investors": null,
       "legacy_id": "152d6e1d34822c0b27bf0aba1209b040be9109eae800d92869ae3ced8a0abe0b",
+      "public_post": {
+        "digest": "9731773bce84c7afe481b6d0aa89ac5c9fefaef74bc12a318fc7fc6b1159cbf8",
+        "headline": "The Year in Prediction Markets 2026: Insider Trading Rumbles Regulators and Lawmakers",
+        "headline_link": true,
+        "score": 50,
+        "source": "Decrypt",
+        "summary": "Prediction markets hit record volumes in this year, but insider trading scandals piled on regulatory pressure."
+      },
       "published": 1798383663,
+      "receipts": {
+        "channel": {
+          "message_id": 1003,
+          "sent_at": 1798383986
+        },
+        "community": {
+          "message_id": 3099,
+          "sent_at": 1798383982
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1586762204038828042,
+          "sent_at": 1798383990
+        }
+      },
       "related": [],
       "source": "Decrypt",
       "stage": null,
