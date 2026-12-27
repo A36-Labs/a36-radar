@@ -2899,6 +2899,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Open Source & DevTools",
     "Startups & Funding",
     "Web3 & Digital Assets",
     "Open Source & DevTools",
@@ -2915,10 +2916,10 @@
     "Web3 & Digital Assets",
     "Web3 & Digital Assets",
     "Web3 & Digital Assets",
-    "Open Source & DevTools",
-    "Web3 & Digital Assets"
+    "Open Source & DevTools"
   ],
   "recent_sources": [
+    "Python Insider",
     "SiliconANGLE",
     "Decrypt",
     "Ruby",
@@ -2935,8 +2936,7 @@
     "Decrypt",
     "Decrypt",
     "Decrypt",
-    "Rust Blog",
-    "Decrypt"
+    "Rust Blog"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -3830,9 +3830,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798382766,
       "feed": "https://blog.python.org/feeds/posts/default",
@@ -3841,7 +3841,30 @@
       "importance": 41,
       "investors": null,
       "legacy_id": "1064f7785c9377d2f548c8023a404bce2745c5ac0906ed7561c9872996974be3",
+      "public_post": {
+        "digest": "aa02d46cf2855b5a7bc3053fc53c3f5593a23dc09a14b0c82746e557bb4834c8",
+        "headline": "Modernising [link removed]",
+        "headline_link": true,
+        "score": 49,
+        "source": "Python Insider",
+        "summary": "What happened to the benchmark results on the Python Speed Center homepage?"
+      },
       "published": 1798329600,
+      "receipts": {
+        "channel": {
+          "message_id": 1001,
+          "sent_at": 1798382784
+        },
+        "community": {
+          "message_id": 3097,
+          "sent_at": 1798382780
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1586757160904429700,
+          "sent_at": 1798382788
+        }
+      },
       "related": [],
       "source": "Python Insider",
       "stage": null,
