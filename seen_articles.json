@@ -2911,6 +2911,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Startups & Funding",
     "Web3 & Digital Assets",
     "Startups & Funding",
     "AI & Agents",
@@ -2927,10 +2928,10 @@
     "Startups & Funding",
     "AI & Agents",
     "Startups & Funding",
-    "AI & Agents",
-    "Startups & Funding"
+    "AI & Agents"
   ],
   "recent_sources": [
+    "Crunchbase News",
     "Decrypt",
     "TechCabal",
     "SiliconANGLE",
@@ -2943,7 +2944,6 @@
     "SiliconANGLE",
     "SiliconANGLE",
     "Decrypt",
-    "SiliconANGLE",
     "SiliconANGLE",
     "SiliconANGLE",
     "SiliconANGLE",
@@ -3711,9 +3711,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798459860,
       "feed": "https://news.crunchbase.com/feed/",
@@ -3722,7 +3722,30 @@
       "importance": 42,
       "investors": null,
       "legacy_id": "8dd2f039ea3c596d3bea444fb19059983937539927500a6f43127af6c4acd685",
+      "public_post": {
+        "digest": "c5fced6ff55532b69b00105237189529bac316f26e62cd23513bb42cd0160360",
+        "headline": "From Biggest IPO To Largest Funding Round, Startups Set Scores Of New Records In 2026",
+        "headline_link": true,
+        "score": 62,
+        "source": "Crunchbase News",
+        "summary": "From the largest IPO to the biggest funding round, investors, founders and startups obliterated prior high marks."
+      },
       "published": 1798459234,
+      "receipts": {
+        "channel": {
+          "message_id": 1007,
+          "sent_at": 1798459881
+        },
+        "community": {
+          "message_id": 3105,
+          "sent_at": 1798459877
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1587080530581790770,
+          "sent_at": 1798459885
+        }
+      },
       "related": [],
       "source": "Crunchbase News",
       "stage": null,
