@@ -2910,6 +2910,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Open Source & DevTools",
     "Web3 & Digital Assets",
     "Web3 & Digital Assets",
     "Frontier Tech",
@@ -2926,10 +2927,10 @@
     "Startups & Funding",
     "AI & Agents",
     "AI & Agents",
-    "AI & Agents",
-    "Startups & Funding"
+    "AI & Agents"
   ],
   "recent_sources": [
+    "Meta Engineering",
     "Decrypt",
     "Decrypt",
     "ESA",
@@ -2946,7 +2947,6 @@
     "SiliconANGLE",
     "SiliconANGLE",
     "Decrypt",
-    "SiliconANGLE",
     "SiliconANGLE"
   ],
   "recent_titles": [
@@ -3892,9 +3892,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798477277,
       "feed": "https://engineering.fb.com/feed/",
@@ -3903,7 +3903,30 @@
       "importance": 41,
       "investors": null,
       "legacy_id": "9319549c98a53a5c13ec426b06a7ae1288590cd7051f749f2f8991544c64e8d5",
+      "public_post": {
+        "digest": "4d75ba44cf1f5b893648e2c71daf6247f839babeca0088f4536c3c8e3d9ae7f5",
+        "headline": "Astryx: Building a Design System With the Community",
+        "headline_link": true,
+        "score": 61,
+        "source": "Meta Engineering",
+        "summary": "The linked coverage focuses on open source software and developer tooling."
+      },
       "published": 1798477217,
+      "receipts": {
+        "channel": {
+          "message_id": 1011,
+          "sent_at": 1798477286
+        },
+        "community": {
+          "message_id": 3112,
+          "sent_at": 1798477283
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1587153533482963075,
+          "sent_at": 1798477290
+        }
+      },
       "related": [],
       "source": "Meta Engineering",
       "stage": null,
