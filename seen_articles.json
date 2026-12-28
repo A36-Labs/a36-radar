@@ -2911,6 +2911,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "AI & Agents",
     "Web3 & Digital Assets",
     "Web3 & Digital Assets",
     "Open Source & DevTools",
@@ -2927,10 +2928,10 @@
     "Startups & Funding",
     "Web3 & Digital Assets",
     "Open Source & DevTools",
-    "Startups & Funding",
-    "AI & Agents"
+    "Startups & Funding"
   ],
   "recent_sources": [
+    "SiliconANGLE",
     "Decrypt",
     "Decrypt",
     "Meta Engineering",
@@ -2947,7 +2948,6 @@
     "SiliconANGLE",
     "Decrypt",
     "Ruby",
-    "SiliconANGLE",
     "SiliconANGLE"
   ],
   "recent_titles": [
@@ -4220,9 +4220,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798484164,
       "feed": "https://siliconangle.com/feed/",
@@ -4231,7 +4231,30 @@
       "importance": 32,
       "investors": null,
       "legacy_id": "79282a9403259034132bf9eab9c45d344dc05fbcdb1b8819298bd2c5ccd74a07",
+      "public_post": {
+        "digest": "505d6c330a36e1b59027b8ce148354d8e9e4fa1512c0081c378ce58f68e99d1e",
+        "headline": "Understanding OpenAI’s Skydive: It’s a co-pilot seat, not an autopilot",
+        "headline_link": true,
+        "score": 52,
+        "source": "SiliconANGLE",
+        "summary": "OpenAI Group PBC recently made artificial intelligence news not with a new model but by launching Skydive, an AI agent fast enough to watch."
+      },
       "published": 1798484042,
+      "receipts": {
+        "channel": {
+          "message_id": 1014,
+          "sent_at": 1798484185
+        },
+        "community": {
+          "message_id": 3116,
+          "sent_at": 1798484181
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1587182469642199171,
+          "sent_at": 1798484189
+        }
+      },
       "related": [],
       "source": "SiliconANGLE",
       "stage": null,
