@@ -2910,6 +2910,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Web3 & Digital Assets",
     "Open Source & DevTools",
     "Web3 & Digital Assets",
     "Web3 & Digital Assets",
@@ -2926,10 +2927,10 @@
     "Open Source & DevTools",
     "Startups & Funding",
     "AI & Agents",
-    "AI & Agents",
     "AI & Agents"
   ],
   "recent_sources": [
+    "Decrypt",
     "Meta Engineering",
     "Decrypt",
     "Decrypt",
@@ -2946,8 +2947,7 @@
     "Ruby",
     "SiliconANGLE",
     "SiliconANGLE",
-    "Decrypt",
-    "SiliconANGLE"
+    "Decrypt"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -3766,9 +3766,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798477261,
       "feed": "https://decrypt.co/feed",
@@ -3777,7 +3777,30 @@
       "importance": 33,
       "investors": null,
       "legacy_id": "66bbf9fc9d3a8009974d04a2637594d39d6eb51911bc57684491e983672476d6",
+      "public_post": {
+        "digest": "b8bf019c642bc09080fe60a2486614e1d34f02620c9f0ea980247bdab32b1efa",
+        "headline": "Mt. Gox Wallets Move $1.66 Billion in Bitcoin, Nearly Emptying the Defunct Exchange's Stash",
+        "headline_link": true,
+        "score": 53,
+        "source": "Decrypt",
+        "summary": "The linked coverage focuses on blockchain technology and digital assets."
+      },
       "published": 1798477081,
+      "receipts": {
+        "channel": {
+          "message_id": 1012,
+          "sent_at": 1798477582
+        },
+        "community": {
+          "message_id": 3113,
+          "sent_at": 1798477578
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1587154771490508831,
+          "sent_at": 1798477585
+        }
+      },
       "related": [],
       "source": "Decrypt",
       "stage": null,
