@@ -2911,6 +2911,7 @@
   ],
   "recent_categories": [
     "Web3 & Digital Assets",
+    "Web3 & Digital Assets",
     "Frontier Tech",
     "Startups & Funding",
     "Web3 & Digital Assets",
@@ -2926,10 +2927,10 @@
     "AI & Agents",
     "AI & Agents",
     "AI & Agents",
-    "Startups & Funding",
-    "AI & Agents"
+    "Startups & Funding"
   ],
   "recent_sources": [
+    "Decrypt",
     "Decrypt",
     "ESA",
     "Crunchbase News",
@@ -2945,7 +2946,6 @@
     "SiliconANGLE",
     "SiliconANGLE",
     "Decrypt",
-    "SiliconANGLE",
     "SiliconANGLE",
     "SiliconANGLE"
   ],
@@ -3305,9 +3305,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798475167,
       "feed": "https://decrypt.co/feed",
@@ -3316,7 +3316,30 @@
       "importance": 28,
       "investors": null,
       "legacy_id": "d949e1c52b1e1369fd4c4f72859c8faa822cbf61c6d29ac7e9eb0166f5d37d94",
+      "public_post": {
+        "digest": "c6a18e2c0093141bfa09aef5e4d3fd17080635ef6ef8f705568a73ca9542a4bb",
+        "headline": "Michael Saylor’s Strategy Raises $300 Million, Buys Zero Bitcoin",
+        "headline_link": true,
+        "score": 48,
+        "source": "Decrypt",
+        "summary": "The world's largest corporate Bitcoin holder raised $300 million selling common shares last week, spending most of the proceeds on preferred stock buybacks and keeping the rest in cash reserves."
+      },
       "published": 1798474935,
+      "receipts": {
+        "channel": {
+          "message_id": 1010,
+          "sent_at": 1798475188
+        },
+        "community": {
+          "message_id": 3111,
+          "sent_at": 1798475184
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1587144731979157742,
+          "sent_at": 1798475192
+        }
+      },
       "related": [],
       "source": "Decrypt",
       "stage": null,
