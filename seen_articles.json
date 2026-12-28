@@ -2910,6 +2910,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Web3 & Digital Assets",
     "Frontier Tech",
     "Startups & Funding",
     "Web3 & Digital Assets",
@@ -2926,10 +2927,10 @@
     "AI & Agents",
     "AI & Agents",
     "Startups & Funding",
-    "AI & Agents",
-    "Startups & Funding"
+    "AI & Agents"
   ],
   "recent_sources": [
+    "Decrypt",
     "ESA",
     "Crunchbase News",
     "Decrypt",
@@ -2944,7 +2945,6 @@
     "SiliconANGLE",
     "SiliconANGLE",
     "Decrypt",
-    "SiliconANGLE",
     "SiliconANGLE",
     "SiliconANGLE",
     "SiliconANGLE"
@@ -4249,9 +4249,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798470363,
       "feed": "https://decrypt.co/feed",
@@ -4260,7 +4260,30 @@
       "importance": 28,
       "investors": null,
       "legacy_id": "18b57f171f122515b922d38041f6138780e6ca188723457c5277a293e955777d",
+      "public_post": {
+        "digest": "381ef168c2596ce792dfe527ffb4022f06895638c0d2beae69e759a605fd203c",
+        "headline": "The Year in Quantum Computing 2026: Forcing Crypto's Hand",
+        "headline_link": true,
+        "score": 48,
+        "source": "Decrypt",
+        "summary": "In 2026, quantum computers got more reliable and estimates for cracking modern cryptography fell sharply, pushing crypto to prepare."
+      },
       "published": 1798470063,
+      "receipts": {
+        "channel": {
+          "message_id": 1009,
+          "sent_at": 1798470385
+        },
+        "community": {
+          "message_id": 3109,
+          "sent_at": 1798470382
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1587124588846780466,
+          "sent_at": 1798470389
+        }
+      },
       "related": [],
       "source": "Decrypt",
       "stage": null,
