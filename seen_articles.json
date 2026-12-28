@@ -2912,6 +2912,7 @@
   ],
   "recent_categories": [
     "AI & Agents",
+    "AI & Agents",
     "Web3 & Digital Assets",
     "Web3 & Digital Assets",
     "Open Source & DevTools",
@@ -2927,10 +2928,10 @@
     "Open Source & DevTools",
     "Startups & Funding",
     "Web3 & Digital Assets",
-    "Open Source & DevTools",
-    "Startups & Funding"
+    "Open Source & DevTools"
   ],
   "recent_sources": [
+    "SiliconANGLE",
     "SiliconANGLE",
     "Decrypt",
     "Decrypt",
@@ -2947,8 +2948,7 @@
     "Python Insider",
     "SiliconANGLE",
     "Decrypt",
-    "Ruby",
-    "SiliconANGLE"
+    "Ruby"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -4661,9 +4661,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798499165,
       "feed": "https://siliconangle.com/feed/",
@@ -4672,7 +4672,30 @@
       "importance": 28,
       "investors": null,
       "legacy_id": "f937d50142d1302da18c4fefe880d4eef1357a47a3a0c5d2bc9399e94da6aa65",
+      "public_post": {
+        "digest": "a886e9372dd7f2785723143be2799ca7e8cf9f5a722ea1e443f51e64fd582adb",
+        "headline": "Myndlab’s AI app builder now has users approve designs before its agents start coding",
+        "headline_link": true,
+        "score": 48,
+        "source": "SiliconANGLE",
+        "summary": "The linked coverage focuses on artificial intelligence."
+      },
       "published": 1798499138,
+      "receipts": {
+        "channel": {
+          "message_id": 1015,
+          "sent_at": 1798499184
+        },
+        "community": {
+          "message_id": 3118,
+          "sent_at": 1798499180
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1587245379684925570,
+          "sent_at": 1798499188
+        }
+      },
       "related": [],
       "source": "SiliconANGLE",
       "stage": null,
