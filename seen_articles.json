@@ -2911,6 +2911,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Startups & Funding",
     "AI & Agents",
     "Policy & Regulation",
     "AI & Agents",
@@ -2927,10 +2928,10 @@
     "Startups & Funding",
     "AI & Agents",
     "Startups & Funding",
-    "AI & Agents",
-    "Web3 & Digital Assets"
+    "AI & Agents"
   ],
   "recent_sources": [
+    "TechCabal",
     "SiliconANGLE",
     "Decrypt",
     "Google DeepMind",
@@ -2947,8 +2948,7 @@
     "SiliconANGLE",
     "SiliconANGLE",
     "SiliconANGLE",
-    "Stack Overflow Blog",
-    "Decrypt"
+    "Stack Overflow Blog"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -4367,9 +4367,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798459267,
       "feed": "https://techcabal.com/feed/",
@@ -4378,7 +4378,30 @@
       "importance": 26,
       "investors": null,
       "legacy_id": "917f542166727f617e236dfe90787e528d8adf4c25a5ea531df02a580b126a0f",
+      "public_post": {
+        "digest": "80d3a26b687012d3178c48f726cdd0e05e37cc82bcb55534381a4c60b1ef2b37",
+        "headline": "MTN Nigeria to pay $540 million for MAFAB’s spectrum",
+        "headline_link": true,
+        "score": 46,
+        "source": "TechCabal",
+        "summary": "MTN Nigeria said it will pay up to ₦754 billion ($539.55 million) to acquire spectrum licences from MAFAB Communications Limited, five years after both companies won the country’s first 5G spectrum auction."
+      },
       "published": 1798456172,
+      "receipts": {
+        "channel": {
+          "message_id": 1005,
+          "sent_at": 1798459286
+        },
+        "community": {
+          "message_id": 3103,
+          "sent_at": 1798459282
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1587078033741709342,
+          "sent_at": 1798459289
+        }
+      },
       "related": [],
       "source": "TechCabal",
       "stage": null,
