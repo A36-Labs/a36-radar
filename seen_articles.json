@@ -2911,6 +2911,7 @@
   ],
   "recent_categories": [
     "Web3 & Digital Assets",
+    "Web3 & Digital Assets",
     "Open Source & DevTools",
     "Web3 & Digital Assets",
     "Web3 & Digital Assets",
@@ -2926,10 +2927,10 @@
     "Web3 & Digital Assets",
     "Open Source & DevTools",
     "Startups & Funding",
-    "AI & Agents",
     "AI & Agents"
   ],
   "recent_sources": [
+    "Decrypt",
     "Decrypt",
     "Meta Engineering",
     "Decrypt",
@@ -2946,8 +2947,7 @@
     "Decrypt",
     "Ruby",
     "SiliconANGLE",
-    "SiliconANGLE",
-    "Decrypt"
+    "SiliconANGLE"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -4551,9 +4551,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798480562,
       "feed": "https://decrypt.co/feed",
@@ -4562,7 +4562,30 @@
       "importance": 28,
       "investors": null,
       "legacy_id": "56587eb94f3fdd4f8a712b6b8c509b16ce2f7d483c35cd0e560a70f285abdc30",
+      "public_post": {
+        "digest": "bbd4e8dbd1c65d050b812d121fa6e139df0710fff26b5e31673919ce866355e5",
+        "headline": "Trump Drops Bombs on Cuba, Bitcoin Drops Below $48,000",
+        "headline_link": true,
+        "score": 48,
+        "source": "Decrypt",
+        "summary": "Bitcoin is struggling to reclaim $50,000 as US airstrikes on Cuba and fresh restrictions on AI chip exports to China give investors more reasons to dump risky assets before year-end."
+      },
       "published": 1798480247,
+      "receipts": {
+        "channel": {
+          "message_id": 1013,
+          "sent_at": 1798480583
+        },
+        "community": {
+          "message_id": 3114,
+          "sent_at": 1798480579
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1587167359725207745,
+          "sent_at": 1798480586
+        }
+      },
       "related": [],
       "source": "Decrypt",
       "stage": null,
