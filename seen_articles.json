@@ -2911,6 +2911,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Web3 & Digital Assets",
     "Startups & Funding",
     "AI & Agents",
     "Policy & Regulation",
@@ -2927,10 +2928,10 @@
     "AI & Agents",
     "Startups & Funding",
     "AI & Agents",
-    "Startups & Funding",
-    "AI & Agents"
+    "Startups & Funding"
   ],
   "recent_sources": [
+    "Decrypt",
     "TechCabal",
     "SiliconANGLE",
     "Decrypt",
@@ -2947,8 +2948,7 @@
     "SiliconANGLE",
     "SiliconANGLE",
     "SiliconANGLE",
-    "SiliconANGLE",
-    "Stack Overflow Blog"
+    "SiliconANGLE"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -3855,9 +3855,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798459566,
       "feed": "https://decrypt.co/feed",
@@ -3866,7 +3866,30 @@
       "importance": 28,
       "investors": null,
       "legacy_id": "b2ac89c798e44edf9452b0431906d592089cd0ea6f0af461e2c1565c43994f8b",
+      "public_post": {
+        "digest": "43c4aecf1ebe35afbf174bfe752d856ff648fb8d7969ac3aadba05d5dab5b2be",
+        "headline": "The Year in Stablecoins 2026: Wall Street Moves In as Supply Shrinks",
+        "headline_link": true,
+        "score": 48,
+        "source": "Decrypt",
+        "summary": "Regulators finished most of the GENIUS Act rulebook and big banks lined up to issue coins, but stablecoin supply shrank over the year."
+      },
       "published": 1798459263,
+      "receipts": {
+        "channel": {
+          "message_id": 1006,
+          "sent_at": 1798459583
+        },
+        "community": {
+          "message_id": 3104,
+          "sent_at": 1798459579
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1587079281069265056,
+          "sent_at": 1798459587
+        }
+      },
       "related": [],
       "source": "Decrypt",
       "stage": null,
