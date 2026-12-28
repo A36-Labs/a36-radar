@@ -2911,6 +2911,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Frontier Tech",
     "AI & Agents",
     "AI & Agents",
     "Web3 & Digital Assets",
@@ -2927,10 +2928,10 @@
     "AI & Agents",
     "Open Source & DevTools",
     "Startups & Funding",
-    "Web3 & Digital Assets",
-    "Open Source & DevTools"
+    "Web3 & Digital Assets"
   ],
   "recent_sources": [
+    "SiliconANGLE",
     "SiliconANGLE",
     "SiliconANGLE",
     "Decrypt",
@@ -2947,8 +2948,7 @@
     "Google DeepMind",
     "Python Insider",
     "SiliconANGLE",
-    "Decrypt",
-    "Ruby"
+    "Decrypt"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -4764,9 +4764,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798501258,
       "feed": "https://siliconangle.com/feed/",
@@ -4775,7 +4775,30 @@
       "importance": 36,
       "investors": null,
       "legacy_id": "fddac3a72989752f9321781af8f1a512d8f7c29676a3adebccb3d4cb4735b0fa",
+      "public_post": {
+        "digest": "aa09bdd685209191ec15801d223a1a184f3fd395515d210204ac1531e0b2c1ce",
+        "headline": "Donut Robotics to show off a humanoid robot users control with their brain waves",
+        "headline_link": true,
+        "score": 56,
+        "source": "SiliconANGLE",
+        "summary": "Japanese humanoid robot developer Donut Robotics Co."
+      },
       "published": 1798501104,
+      "receipts": {
+        "channel": {
+          "message_id": 1016,
+          "sent_at": 1798501280
+        },
+        "community": {
+          "message_id": 3119,
+          "sent_at": 1798501276
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1587254170078158848,
+          "sent_at": 1798501284
+        }
+      },
       "related": [],
       "source": "SiliconANGLE",
       "stage": null,
