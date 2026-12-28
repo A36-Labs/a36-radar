@@ -2910,6 +2910,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Frontier Tech",
     "Startups & Funding",
     "Web3 & Digital Assets",
     "Startups & Funding",
@@ -2926,10 +2927,10 @@
     "AI & Agents",
     "Startups & Funding",
     "AI & Agents",
-    "Startups & Funding",
-    "AI & Agents"
+    "Startups & Funding"
   ],
   "recent_sources": [
+    "ESA",
     "Crunchbase News",
     "Decrypt",
     "TechCabal",
@@ -2943,7 +2944,6 @@
     "SiliconANGLE",
     "SiliconANGLE",
     "Decrypt",
-    "SiliconANGLE",
     "SiliconANGLE",
     "SiliconANGLE",
     "SiliconANGLE",
@@ -4009,9 +4009,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798462888,
       "feed": "https://www.esa.int/rss/latest-news-homepage.rss",
@@ -4020,7 +4020,30 @@
       "importance": 44,
       "investors": null,
       "legacy_id": "c9d1660ee0873eacc2f3e5c689734a5e847dc4333425da14834536d102c84bd3",
+      "public_post": {
+        "digest": "64cae69704ec7e85406d8e5765238b8ff53b45adc3f906790aa9bbca45a97cae",
+        "headline": "Six radar satellites join Italy’s IRIDE",
+        "headline_link": true,
+        "score": 64,
+        "source": "ESA",
+        "summary": "Six Nimbus SAR satellites have joined the IRIDE constellation."
+      },
       "published": 1798461000,
+      "receipts": {
+        "channel": {
+          "message_id": 1008,
+          "sent_at": 1798462898
+        },
+        "community": {
+          "message_id": 3107,
+          "sent_at": 1798462892
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1587093182544355378,
+          "sent_at": 1798462901
+        }
+      },
       "related": [],
       "source": "ESA",
       "stage": null,
