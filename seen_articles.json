@@ -2900,6 +2900,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Policy & Regulation",
     "AI & Agents",
     "AI & Agents",
     "AI & Agents",
@@ -2916,10 +2917,10 @@
     "Startups & Funding",
     "Markets, IPOs & M&A",
     "Startups & Funding",
-    "Frontier Tech",
-    "AI & Agents"
+    "Frontier Tech"
   ],
   "recent_sources": [
+    "Federal Reserve",
     "Decrypt",
     "Google AI",
     "Google AI",
@@ -2934,7 +2935,6 @@
     "Disrupt Africa",
     "NASA News",
     "Sifted",
-    "SiliconANGLE",
     "SiliconANGLE",
     "SiliconANGLE",
     "SiliconANGLE"
@@ -3268,9 +3268,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798570861,
       "feed": "https://www.federalreserve.gov/feeds/press_all.xml",
@@ -3279,7 +3279,30 @@
       "importance": 43,
       "investors": null,
       "legacy_id": "9bd1137424602ab653d5c7789d0cb24d2301e7e526ac9d2189062a6e27aa3555",
+      "public_post": {
+        "digest": "a6b47a988f0af16dc616b9d601d71a62cfac83123ddd90f7fd14ae3aa15b2280",
+        "headline": "Agencies release annual asset-size thresholds under Community Reinvestment Act regulations",
+        "headline_link": true,
+        "score": 63,
+        "source": "Federal Reserve",
+        "summary": "The linked coverage focuses on public policy and regulation."
+      },
       "published": 1798570800,
+      "receipts": {
+        "channel": {
+          "message_id": 1033,
+          "sent_at": 1798570880
+        },
+        "community": {
+          "message_id": 3143,
+          "sent_at": 1798570876
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1587546092709617674,
+          "sent_at": 1798570883
+        }
+      },
       "related": [],
       "source": "Federal Reserve",
       "stage": null,
