@@ -2910,6 +2910,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Startups & Funding",
     "Frontier Tech",
     "Startups & Funding",
     "Markets, IPOs & M&A",
@@ -2926,10 +2927,10 @@
     "Web3 & Digital Assets",
     "Frontier Tech",
     "Startups & Funding",
-    "Web3 & Digital Assets",
-    "Startups & Funding"
+    "Web3 & Digital Assets"
   ],
   "recent_sources": [
+    "Crunchbase News",
     "NASA News",
     "Disrupt Africa",
     "NASA News",
@@ -2946,8 +2947,7 @@
     "Decrypt",
     "ESA",
     "Crunchbase News",
-    "Decrypt",
-    "TechCabal"
+    "Decrypt"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -4434,9 +4434,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798545959,
       "feed": "https://news.crunchbase.com/feed/",
@@ -4445,7 +4445,30 @@
       "importance": 40,
       "investors": null,
       "legacy_id": "031f4ce1b0801d138dae87de989cc5152154dba1e1301f559861d22ae30ac9e2",
+      "public_post": {
+        "digest": "17dd371537bb7aad92a2233a207269520bcac5488f59d17885b2c79d090d003f",
+        "headline": "The Southeast’s Share Of US Venture Funding Has Shrunk To A Pittance",
+        "headline_link": true,
+        "score": 60,
+        "source": "Crunchbase News",
+        "summary": "Less than 3% of all U.S."
+      },
       "published": 1798545623,
+      "receipts": {
+        "channel": {
+          "message_id": 1023,
+          "sent_at": 1798545977
+        },
+        "community": {
+          "message_id": 3130,
+          "sent_at": 1798545973
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1587441640631574531,
+          "sent_at": 1798545980
+        }
+      },
       "related": [],
       "source": "Crunchbase News",
       "stage": null,
