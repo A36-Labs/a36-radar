@@ -2900,6 +2900,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Startups & Funding",
     "AI & Agents",
     "Web3 & Digital Assets",
     "Policy & Regulation",
@@ -2916,10 +2917,10 @@
     "Frontier Tech",
     "Startups & Funding",
     "Markets, IPOs & M&A",
-    "Startups & Funding",
-    "Markets, IPOs & M&A"
+    "Startups & Funding"
   ],
   "recent_sources": [
+    "SiliconANGLE",
     "Decrypt",
     "Decrypt",
     "Federal Reserve",
@@ -2936,8 +2937,7 @@
     "NASA News",
     "Disrupt Africa",
     "NASA News",
-    "Sifted",
-    "SiliconANGLE"
+    "Sifted"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -4285,9 +4285,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798583464,
       "feed": "https://siliconangle.com/feed/",
@@ -4296,7 +4296,30 @@
       "importance": 28,
       "investors": null,
       "legacy_id": "b9e756f9b0238c6d2c3b98fc5aa475d6ff474a884fcdba1552ee060b273e8e27",
+      "public_post": {
+        "digest": "1c830d51455bc9fc5ebf9e82ade6b0bd79011c41da75cb7de492711ce87329f0",
+        "headline": "26-year-old GNU C Library bug can give local users root on most major Linux distributions",
+        "headline_link": true,
+        "score": 48,
+        "source": "SiliconANGLE",
+        "summary": "The linked coverage focuses on startup activity and financing."
+      },
       "published": 1798583287,
+      "receipts": {
+        "channel": {
+          "message_id": 1036,
+          "sent_at": 1798583481
+        },
+        "community": {
+          "message_id": 3147,
+          "sent_at": 1798583477
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1587598944475816178,
+          "sent_at": 1798583484
+        }
+      },
       "related": [],
       "source": "SiliconANGLE",
       "stage": null,
