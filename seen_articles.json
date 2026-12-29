@@ -2910,6 +2910,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Markets, IPOs & M&A",
     "Startups & Funding",
     "Frontier Tech",
     "AI & Agents",
@@ -2926,10 +2927,10 @@
     "AI & Agents",
     "Policy & Regulation",
     "AI & Agents",
-    "Open Source & DevTools",
-    "Startups & Funding"
+    "Open Source & DevTools"
   ],
   "recent_sources": [
+    "SiliconANGLE",
     "SiliconANGLE",
     "SiliconANGLE",
     "SiliconANGLE",
@@ -2946,8 +2947,7 @@
     "SiliconANGLE",
     "Decrypt",
     "Google DeepMind",
-    "Python Insider",
-    "SiliconANGLE"
+    "Python Insider"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -4071,9 +4071,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798515365,
       "feed": "https://siliconangle.com/feed/",
@@ -4082,7 +4082,30 @@
       "importance": 36,
       "investors": null,
       "legacy_id": "97fcd5e36ffcf8ed7d4be3d0ff32227133d872594cce8e77aacbc67b55ca455d",
+      "public_post": {
+        "digest": "233efc5c305fe64a5b695d9e91a0e686921107e0f913a5af582e2bd4dc7c6606",
+        "headline": "Stalled growth and soaring costs reportedly threaten OpenAI’s $1T IPO plan",
+        "headline_link": true,
+        "score": 56,
+        "source": "SiliconANGLE",
+        "summary": "The linked coverage focuses on markets and corporate transactions."
+      },
       "published": 1798515140,
+      "receipts": {
+        "channel": {
+          "message_id": 1018,
+          "sent_at": 1798515382
+        },
+        "community": {
+          "message_id": 3124,
+          "sent_at": 1798515378
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1587313319067394071,
+          "sent_at": 1798515386
+        }
+      },
       "related": [],
       "source": "SiliconANGLE",
       "stage": null,
