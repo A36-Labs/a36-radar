@@ -2910,6 +2910,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Startups & Funding",
     "Frontier Tech",
     "AI & Agents",
     "AI & Agents",
@@ -2926,10 +2927,10 @@
     "Policy & Regulation",
     "AI & Agents",
     "Open Source & DevTools",
-    "Startups & Funding",
-    "Web3 & Digital Assets"
+    "Startups & Funding"
   ],
   "recent_sources": [
+    "SiliconANGLE",
     "SiliconANGLE",
     "SiliconANGLE",
     "SiliconANGLE",
@@ -2946,8 +2947,7 @@
     "Decrypt",
     "Google DeepMind",
     "Python Insider",
-    "SiliconANGLE",
-    "Decrypt"
+    "SiliconANGLE"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -4121,9 +4121,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798507263,
       "feed": "https://siliconangle.com/feed/",
@@ -4132,7 +4132,30 @@
       "importance": 26,
       "investors": null,
       "legacy_id": "a2ac4f1417ff96551bda7879718777e06e854b7b15b8d773fe45862010ff706c",
+      "public_post": {
+        "digest": "464b68202606a3b627a685f1f48a834f189604c57aea76c20471ddd0c78305b5",
+        "headline": "Hackers breach Ansible Galaxy automation workflow registry",
+        "headline_link": true,
+        "score": 46,
+        "source": "SiliconANGLE",
+        "summary": "Hackers have breached a platform that users of Ansible, a popular infrastructure management platform, rely on to share automation workflows."
+      },
       "published": 1798507193,
+      "receipts": {
+        "channel": {
+          "message_id": 1017,
+          "sent_at": 1798507281
+        },
+        "community": {
+          "message_id": 3121,
+          "sent_at": 1798507277
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1587279338091323433,
+          "sent_at": 1798507284
+        }
+      },
       "related": [],
       "source": "SiliconANGLE",
       "stage": null,
