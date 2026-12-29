@@ -2899,6 +2899,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Frontier Tech",
     "Startups & Funding",
     "Markets, IPOs & M&A",
     "Startups & Funding",
@@ -2915,10 +2916,10 @@
     "Frontier Tech",
     "Startups & Funding",
     "Web3 & Digital Assets",
-    "Startups & Funding",
-    "AI & Agents"
+    "Startups & Funding"
   ],
   "recent_sources": [
+    "NASA News",
     "Disrupt Africa",
     "NASA News",
     "Sifted",
@@ -2935,8 +2936,7 @@
     "ESA",
     "Crunchbase News",
     "Decrypt",
-    "TechCabal",
-    "SiliconANGLE"
+    "TechCabal"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -3919,9 +3919,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798524068,
       "feed": "https://www.nasa.gov/news-release/feed/",
@@ -3930,7 +3930,30 @@
       "importance": 36,
       "investors": null,
       "legacy_id": "54c4444b4542b899573c53f381d3494eb7c3b9a4876ccc5236aff3b7017070d4",
+      "public_post": {
+        "digest": "012a09abbd1c7b7530ad1aac84bc7497470c76d02ed9360673f16777ff7fee57",
+        "headline": "NASA, Artemis Accords Partners Build Momentum for Lunar Exploration",
+        "headline_link": true,
+        "score": 49,
+        "source": "NASA News",
+        "summary": "NASA will head into 2027 with 40% of the world’s nations working with the agency through the Artemis Accords to advance transparent, peaceful, responsible, and safe space exploration."
+      },
       "published": 1798491524,
+      "receipts": {
+        "channel": {
+          "message_id": 1022,
+          "sent_at": 1798524678
+        },
+        "community": {
+          "message_id": 3128,
+          "sent_at": 1798524674
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1587352306175705221,
+          "sent_at": 1798524681
+        }
+      },
       "related": [],
       "source": "NASA News",
       "stage": null,
