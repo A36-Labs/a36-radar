@@ -2910,6 +2910,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Open Source & DevTools",
     "Web3 & Digital Assets",
     "Frontier Tech",
     "Web3 & Digital Assets",
@@ -2926,10 +2927,10 @@
     "Web3 & Digital Assets",
     "Web3 & Digital Assets",
     "Open Source & DevTools",
-    "Web3 & Digital Assets",
     "Web3 & Digital Assets"
   ],
   "recent_sources": [
+    "PostgreSQL",
     "Decrypt",
     "NASA News",
     "Decrypt",
@@ -2946,7 +2947,6 @@
     "Decrypt",
     "Decrypt",
     "Meta Engineering",
-    "Decrypt",
     "Decrypt"
   ],
   "recent_titles": [
@@ -5365,9 +5365,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798562771,
       "feed": "https://www.postgresql.org/news.rss",
@@ -5376,7 +5376,30 @@
       "importance": 38,
       "investors": null,
       "legacy_id": "b2c5e2193ec38060f38d64259860215df7c76632028945e6b2ea09b369a47ae4",
+      "public_post": {
+        "digest": "6aae367fb2b802144ebcd630fbf02418dd3cd6ac8370b5867c9dcec2f47e1ea3",
+        "headline": "LibreDB Studio 2.5.0 released",
+        "headline_link": true,
+        "score": 45,
+        "source": "PostgreSQL",
+        "summary": "LibreDB Studio 2.5.0, an MIT-licensed SQL IDE that runs in the browser, is now available."
+      },
       "published": 1798502400,
+      "receipts": {
+        "channel": {
+          "message_id": 1027,
+          "sent_at": 1798562782
+        },
+        "community": {
+          "message_id": 3136,
+          "sent_at": 1798562779
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1587512130243137769,
+          "sent_at": 1798562786
+        }
+      },
       "related": [],
       "source": "PostgreSQL",
       "stage": null,
