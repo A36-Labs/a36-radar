@@ -2910,6 +2910,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Startups & Funding",
     "Markets, IPOs & M&A",
     "Startups & Funding",
     "Frontier Tech",
@@ -2926,10 +2927,10 @@
     "Startups & Funding",
     "AI & Agents",
     "Policy & Regulation",
-    "AI & Agents",
-    "Open Source & DevTools"
+    "AI & Agents"
   ],
   "recent_sources": [
+    "Sifted",
     "SiliconANGLE",
     "SiliconANGLE",
     "SiliconANGLE",
@@ -2946,8 +2947,7 @@
     "TechCabal",
     "SiliconANGLE",
     "Decrypt",
-    "Google DeepMind",
-    "Python Insider"
+    "Google DeepMind"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -3366,9 +3366,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798520786,
       "feed": "https://sifted.eu/feed",
@@ -3377,7 +3377,30 @@
       "importance": 36,
       "investors": null,
       "legacy_id": "b96e74799bf4141884675275c437814e93dbe1e6a6a40a8b97fe0b5275ffc793",
+      "public_post": {
+        "digest": "cdb6524fa999568451f98a4883528f4c8463e572dd5d77b78ae8bb818b8ab7c4",
+        "headline": "The most active acquirers of European startups in 2026",
+        "headline_link": true,
+        "score": 56,
+        "source": "Sifted",
+        "summary": "The linked coverage focuses on startup activity and financing."
+      },
       "published": 1798520438,
+      "receipts": {
+        "channel": {
+          "message_id": 1019,
+          "sent_at": 1798520798
+        },
+        "community": {
+          "message_id": 3125,
+          "sent_at": 1798520794
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1587336034792775780,
+          "sent_at": 1798520802
+        }
+      },
       "related": [],
       "source": "Sifted",
       "stage": null,
