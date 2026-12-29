@@ -2910,6 +2910,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Frontier Tech",
     "Web3 & Digital Assets",
     "Open Source & DevTools",
     "Web3 & Digital Assets",
@@ -2926,10 +2927,10 @@
     "AI & Agents",
     "AI & Agents",
     "Web3 & Digital Assets",
-    "Web3 & Digital Assets",
-    "Open Source & DevTools"
+    "Web3 & Digital Assets"
   ],
   "recent_sources": [
+    "SiliconANGLE",
     "Zcash Foundation",
     "PostgreSQL",
     "Decrypt",
@@ -2946,8 +2947,7 @@
     "SiliconANGLE",
     "SiliconANGLE",
     "Decrypt",
-    "Decrypt",
-    "Meta Engineering"
+    "Decrypt"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -5238,9 +5238,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798564573,
       "feed": "https://siliconangle.com/feed/",
@@ -5249,7 +5249,30 @@
       "importance": 28,
       "investors": null,
       "legacy_id": "d5dfc531453a640284bf94d30d83fa1e16d822deb6f090285ddc47ec192adf24",
+      "public_post": {
+        "digest": "5e97bf8dc133314841a3eb6a6924a9ff3c3c6a939a99de7228406563fcba02a8",
+        "headline": "Robbyant raises $890M to build a general-purpose robot “brain”",
+        "headline_link": true,
+        "score": 48,
+        "source": "SiliconANGLE",
+        "summary": "Chinese embodied robotics artificial intelligence company Shanghai Ant Robby Technology Co."
+      },
       "published": 1798564506,
+      "receipts": {
+        "channel": {
+          "message_id": 1029,
+          "sent_at": 1798564587
+        },
+        "community": {
+          "message_id": 3138,
+          "sent_at": 1798564583
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1587519698721833102,
+          "sent_at": 1798564590
+        }
+      },
       "related": [],
       "source": "SiliconANGLE",
       "stage": null,
