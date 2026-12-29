@@ -2900,6 +2900,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Web3 & Digital Assets",
     "Policy & Regulation",
     "AI & Agents",
     "AI & Agents",
@@ -2916,10 +2917,10 @@
     "Markets, IPOs & M&A",
     "Startups & Funding",
     "Markets, IPOs & M&A",
-    "Startups & Funding",
-    "Frontier Tech"
+    "Startups & Funding"
   ],
   "recent_sources": [
+    "Decrypt",
     "Federal Reserve",
     "Decrypt",
     "Google AI",
@@ -2935,7 +2936,6 @@
     "Disrupt Africa",
     "NASA News",
     "Sifted",
-    "SiliconANGLE",
     "SiliconANGLE",
     "SiliconANGLE"
   ],
@@ -5129,9 +5129,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798572062,
       "feed": "https://decrypt.co/feed",
@@ -5140,7 +5140,30 @@
       "importance": 33,
       "investors": null,
       "legacy_id": "88e2b27cd49c33b715585cb58b659f3f45680360382af11b9ee3e7a9aa539e76",
+      "public_post": {
+        "digest": "c84af29b6ba99b8c2d9c7f07e58eaf41dd95f18e67c1334e92688bb183844519",
+        "headline": "One of the World's Top Bitcoin Mining Nations Is Now Mining for the State",
+        "headline_link": true,
+        "score": 53,
+        "source": "Decrypt",
+        "summary": "Under Kazakhstan's new \"strategic mining\" program, investors who build unsubsidized data centers hand 10% of the Bitcoin they mine to the state—deepening the country's year-long push to build a national crypto reserve."
+      },
       "published": 1798571763,
+      "receipts": {
+        "channel": {
+          "message_id": 1034,
+          "sent_at": 1798572086
+        },
+        "community": {
+          "message_id": 3144,
+          "sent_at": 1798572082
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1587551150087868457,
+          "sent_at": 1798572090
+        }
+      },
       "related": [],
       "source": "Decrypt",
       "stage": null,
