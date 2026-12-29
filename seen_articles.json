@@ -2910,6 +2910,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Frontier Tech",
     "Web3 & Digital Assets",
     "Startups & Funding",
     "Frontier Tech",
@@ -2926,10 +2927,10 @@
     "Open Source & DevTools",
     "Web3 & Digital Assets",
     "Web3 & Digital Assets",
-    "Frontier Tech",
-    "Startups & Funding"
+    "Frontier Tech"
   ],
   "recent_sources": [
+    "NASA News",
     "Decrypt",
     "Crunchbase News",
     "NASA News",
@@ -2946,8 +2947,7 @@
     "Meta Engineering",
     "Decrypt",
     "Decrypt",
-    "ESA",
-    "Crunchbase News"
+    "ESA"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -5028,9 +5028,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798559164,
       "feed": "https://www.nasa.gov/news-release/feed/",
@@ -5039,7 +5039,30 @@
       "importance": 36,
       "investors": null,
       "legacy_id": "b1b364a8bd15f697053255652cf4e65326a2ca15f719b3002561cfa3cab5fb6a",
+      "public_post": {
+        "digest": "70c4faae055a0eb52da15ccfad5254c551929dce83a59beca12c8fe76bf5fa7b",
+        "headline": "Dramatic, Colorful Scene in Orion A",
+        "headline_link": true,
+        "score": 56,
+        "source": "NASA News",
+        "summary": "The linked coverage focuses on emerging science and technology."
+      },
       "published": 1798557782,
+      "receipts": {
+        "channel": {
+          "message_id": 1025,
+          "sent_at": 1798559181
+        },
+        "community": {
+          "message_id": 3134,
+          "sent_at": 1798559177
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1587497024138256506,
+          "sent_at": 1798559185
+        }
+      },
       "related": [],
       "source": "NASA News",
       "stage": null,
