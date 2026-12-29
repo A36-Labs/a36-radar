@@ -2899,6 +2899,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "AI & Agents",
     "Frontier Tech",
     "Web3 & Digital Assets",
     "Open Source & DevTools",
@@ -2915,10 +2916,10 @@
     "Frontier Tech",
     "AI & Agents",
     "AI & Agents",
-    "Web3 & Digital Assets",
     "Web3 & Digital Assets"
   ],
   "recent_sources": [
+    "Google AI",
     "SiliconANGLE",
     "Zcash Foundation",
     "PostgreSQL",
@@ -2935,7 +2936,6 @@
     "SiliconANGLE",
     "SiliconANGLE",
     "SiliconANGLE",
-    "Decrypt",
     "Decrypt"
   ],
   "recent_titles": [
@@ -5484,9 +5484,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798567277,
       "feed": "https://blog.google/innovation-and-ai/technology/ai/rss/",
@@ -5495,7 +5495,30 @@
       "importance": 44,
       "investors": null,
       "legacy_id": "305f4ad93e50df1cee5e33be20f50ee1b0c6dec021499c5293c7763aadb97d94",
+      "public_post": {
+        "digest": "bccad3569d548abfb30222d57201e703fd29919b58e7f0baee361e036bc93751",
+        "headline": "The latest AI news we announced in December 2026",
+        "headline_link": true,
+        "score": 62,
+        "source": "Google AI",
+        "summary": "The linked coverage focuses on artificial intelligence."
+      },
       "published": 1798556400,
+      "receipts": {
+        "channel": {
+          "message_id": 1030,
+          "sent_at": 1798567285
+        },
+        "community": {
+          "message_id": 3139,
+          "sent_at": 1798567281
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1587531016959168535,
+          "sent_at": 1798567290
+        }
+      },
       "related": [],
       "source": "Google AI",
       "stage": null,
