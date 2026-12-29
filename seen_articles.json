@@ -2900,6 +2900,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "AI & Agents",
     "Web3 & Digital Assets",
     "Policy & Regulation",
     "AI & Agents",
@@ -2916,10 +2917,10 @@
     "Startups & Funding",
     "Markets, IPOs & M&A",
     "Startups & Funding",
-    "Markets, IPOs & M&A",
-    "Startups & Funding"
+    "Markets, IPOs & M&A"
   ],
   "recent_sources": [
+    "Decrypt",
     "Decrypt",
     "Federal Reserve",
     "Decrypt",
@@ -2936,7 +2937,6 @@
     "Disrupt Africa",
     "NASA News",
     "Sifted",
-    "SiliconANGLE",
     "SiliconANGLE"
   ],
   "recent_titles": [
@@ -5285,9 +5285,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798576860,
       "feed": "https://decrypt.co/feed",
@@ -5296,7 +5296,30 @@
       "importance": 25,
       "investors": null,
       "legacy_id": "39e8c5e9ee4e4e14f747c211fbe23bc154360c4cbb34747c9f0055a15a4cd4de",
+      "public_post": {
+        "digest": "9bbff35d11bb0877c751577827ee0233ca068289512eec035d10abd975537e0a",
+        "headline": "FBI Investigates Hack That Stole Code From Google’s Most Powerful AI Model",
+        "headline_link": true,
+        "score": 45,
+        "source": "Decrypt",
+        "summary": "Google confirmed a hacker stole code from two Gemini models over Christmas but hasn't disclosed whether the attacker also obtained the weights that could allow someone to recreate them independently."
+      },
       "published": 1798576497,
+      "receipts": {
+        "channel": {
+          "message_id": 1035,
+          "sent_at": 1798576881
+        },
+        "community": {
+          "message_id": 3145,
+          "sent_at": 1798576877
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1587571263017320470,
+          "sent_at": 1798576884
+        }
+      },
       "related": [],
       "source": "Decrypt",
       "stage": null,
