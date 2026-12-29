@@ -2910,6 +2910,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Web3 & Digital Assets",
     "Startups & Funding",
     "Frontier Tech",
     "Startups & Funding",
@@ -2926,10 +2927,10 @@
     "Web3 & Digital Assets",
     "Web3 & Digital Assets",
     "Frontier Tech",
-    "Startups & Funding",
-    "Web3 & Digital Assets"
+    "Startups & Funding"
   ],
   "recent_sources": [
+    "Decrypt",
     "Crunchbase News",
     "NASA News",
     "Disrupt Africa",
@@ -2946,8 +2947,7 @@
     "Decrypt",
     "Decrypt",
     "ESA",
-    "Crunchbase News",
-    "Decrypt"
+    "Crunchbase News"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -3320,9 +3320,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798546265,
       "feed": "https://decrypt.co/feed",
@@ -3331,7 +3331,30 @@
       "importance": 30,
       "investors": null,
       "legacy_id": "8b75e758e1ab744a661fe02550e12e27b4e203cbcb9082fbdaab39188ec0a811",
+      "public_post": {
+        "digest": "ef3ac9eb14996e9a7eb95e807f76ced10230d9dfbb99720c4e0e75bc66750e13",
+        "headline": "The Year in Crypto Policy 2026: Clarity Act Stalls as Washington Braces for Change",
+        "headline_link": true,
+        "score": 50,
+        "source": "Decrypt",
+        "summary": "Stablecoin rules took shape and regulators stepped in, but crypto's market structure bill stalled in the Senate before the midterms."
+      },
       "published": 1798545706,
+      "receipts": {
+        "channel": {
+          "message_id": 1024,
+          "sent_at": 1798546287
+        },
+        "community": {
+          "message_id": 3131,
+          "sent_at": 1798546283
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1587442941939552347,
+          "sent_at": 1798546290
+        }
+      },
       "related": [],
       "source": "Decrypt",
       "stage": null,
