@@ -2910,6 +2910,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Web3 & Digital Assets",
     "Open Source & DevTools",
     "Web3 & Digital Assets",
     "Frontier Tech",
@@ -2926,10 +2927,10 @@
     "AI & Agents",
     "Web3 & Digital Assets",
     "Web3 & Digital Assets",
-    "Open Source & DevTools",
-    "Web3 & Digital Assets"
+    "Open Source & DevTools"
   ],
   "recent_sources": [
+    "Zcash Foundation",
     "PostgreSQL",
     "Decrypt",
     "NASA News",
@@ -2946,8 +2947,7 @@
     "SiliconANGLE",
     "Decrypt",
     "Decrypt",
-    "Meta Engineering",
-    "Decrypt"
+    "Meta Engineering"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -5323,9 +5323,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798563373,
       "feed": "https://zfnd.org/feed/",
@@ -5334,7 +5334,30 @@
       "importance": 45,
       "investors": null,
       "legacy_id": "6c98f57a43277cc0ad85f133cff741c76c607cedcd20eb8b11fbb8f48caa39d8",
+      "public_post": {
+        "digest": "509f1be1d49a391e88cb5ba755aa12b8b63ccdbbec82499198fc585445c59d92",
+        "headline": "Miner Sentiment Poll: Pausing Sapling Withdrawals",
+        "headline_link": true,
+        "score": 65,
+        "source": "Zcash Foundation",
+        "summary": "The linked coverage focuses on blockchain technology and digital assets."
+      },
       "published": 1798561920,
+      "receipts": {
+        "channel": {
+          "message_id": 1028,
+          "sent_at": 1798563385
+        },
+        "community": {
+          "message_id": 3137,
+          "sent_at": 1798563380
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1587514654991851723,
+          "sent_at": 1798563388
+        }
+      },
       "related": [],
       "source": "Zcash Foundation",
       "stage": null,
