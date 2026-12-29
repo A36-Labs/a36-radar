@@ -2900,6 +2900,7 @@
   ],
   "recent_categories": [
     "AI & Agents",
+    "AI & Agents",
     "Frontier Tech",
     "Web3 & Digital Assets",
     "Open Source & DevTools",
@@ -2915,10 +2916,10 @@
     "Startups & Funding",
     "Frontier Tech",
     "AI & Agents",
-    "AI & Agents",
-    "Web3 & Digital Assets"
+    "AI & Agents"
   ],
   "recent_sources": [
+    "Google AI",
     "Google AI",
     "SiliconANGLE",
     "Zcash Foundation",
@@ -2935,8 +2936,7 @@
     "SiliconANGLE",
     "SiliconANGLE",
     "SiliconANGLE",
-    "SiliconANGLE",
-    "Decrypt"
+    "SiliconANGLE"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -5023,9 +5023,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798567277,
       "feed": "https://blog.google/innovation-and-ai/technology/ai/rss/",
@@ -5034,7 +5034,30 @@
       "importance": 41,
       "investors": null,
       "legacy_id": "50d71e4e46503190b79af075b6db21beba1cea6bfb9507da48e2f7779204fc58",
+      "public_post": {
+        "digest": "39e3f1eedd8c25ed578fc73fc5e93fada98b3092d002d474ce79b0d244845555",
+        "headline": "60 of our biggest announcements in 2026",
+        "headline_link": true,
+        "score": 59,
+        "source": "Google AI",
+        "summary": "Large cream 2026 over a dark grid of animated 3D colored blocks displaying Google product, hardware, and AI launch visuals."
+      },
       "published": 1798556400,
+      "receipts": {
+        "channel": {
+          "message_id": 1031,
+          "sent_at": 1798567583
+        },
+        "community": {
+          "message_id": 3140,
+          "sent_at": 1798567579
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1587532263417978919,
+          "sent_at": 1798567587
+        }
+      },
       "related": [],
       "source": "Google AI",
       "stage": null,
