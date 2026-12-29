@@ -2902,6 +2902,7 @@
   "recent_categories": [
     "AI & Agents",
     "AI & Agents",
+    "AI & Agents",
     "Frontier Tech",
     "Web3 & Digital Assets",
     "Open Source & DevTools",
@@ -2916,10 +2917,10 @@
     "Markets, IPOs & M&A",
     "Startups & Funding",
     "Frontier Tech",
-    "AI & Agents",
     "AI & Agents"
   ],
   "recent_sources": [
+    "Decrypt",
     "Google AI",
     "Google AI",
     "SiliconANGLE",
@@ -2933,7 +2934,6 @@
     "Disrupt Africa",
     "NASA News",
     "Sifted",
-    "SiliconANGLE",
     "SiliconANGLE",
     "SiliconANGLE",
     "SiliconANGLE",
@@ -4829,9 +4829,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798569364,
       "feed": "https://decrypt.co/feed",
@@ -4840,7 +4840,30 @@
       "importance": 30,
       "investors": null,
       "legacy_id": "e633cdb14b37b46a68641a2595d05eded96cd7f2a9caa60d6edf539bcdbd6776",
+      "public_post": {
+        "digest": "faaed4d4bd26a80d306ff772f97e90581ea927d22b8071ea56a44b4dc152b7ba",
+        "headline": "Would You Let an AI Agent Trade Without Asking? One in Eight Brits Say Yes",
+        "headline_link": true,
+        "score": 50,
+        "source": "Decrypt",
+        "summary": "A Financial Conduct Authority survey shows some Britons are ready to hand AI agents investing decisions, while many expect no protection or don't know what would apply to losses."
+      },
       "published": 1798569062,
+      "receipts": {
+        "channel": {
+          "message_id": 1032,
+          "sent_at": 1798569388
+        },
+        "community": {
+          "message_id": 3142,
+          "sent_at": 1798569384
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1587539835235860570,
+          "sent_at": 1798569391
+        }
+      },
       "related": [],
       "source": "Decrypt",
       "stage": null,
