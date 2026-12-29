@@ -2910,6 +2910,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Web3 & Digital Assets",
     "Frontier Tech",
     "Web3 & Digital Assets",
     "Startups & Funding",
@@ -2926,10 +2927,10 @@
     "Web3 & Digital Assets",
     "Open Source & DevTools",
     "Web3 & Digital Assets",
-    "Web3 & Digital Assets",
-    "Frontier Tech"
+    "Web3 & Digital Assets"
   ],
   "recent_sources": [
+    "Decrypt",
     "NASA News",
     "Decrypt",
     "Crunchbase News",
@@ -2946,8 +2947,7 @@
     "Decrypt",
     "Meta Engineering",
     "Decrypt",
-    "Decrypt",
-    "ESA"
+    "Decrypt"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -5364,9 +5364,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798562458,
       "feed": "https://decrypt.co/feed",
@@ -5375,7 +5375,30 @@
       "importance": 30,
       "investors": null,
       "legacy_id": "3b471bf6e1a694f1795fabe3bf51f907106a12c28f299290fe4aa9845f939bb6",
+      "public_post": {
+        "digest": "002ebba1cb5026dbfa65d5fda8251089d4406be8c6d7e112e01421bc6640d201",
+        "headline": "Bitmine Leans on Buybacks, Yield as Ethereum Buying Streak Ends After 76 Weeks",
+        "headline_link": true,
+        "score": 50,
+        "source": "Decrypt",
+        "summary": "Having hit its self-imposed 5% cap on Ethereum's supply, the Tom Lee-led treasury company ended a 76-week buying streak—pivoting to share buybacks and staking yield."
+      },
       "published": 1798562077,
+      "receipts": {
+        "channel": {
+          "message_id": 1026,
+          "sent_at": 1798562486
+        },
+        "community": {
+          "message_id": 3135,
+          "sent_at": 1798562482
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1587510887680577729,
+          "sent_at": 1798562490
+        }
+      },
       "related": [],
       "source": "Decrypt",
       "stage": null,
