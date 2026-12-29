@@ -2899,6 +2899,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Startups & Funding",
     "Markets, IPOs & M&A",
     "Startups & Funding",
     "Markets, IPOs & M&A",
@@ -2915,10 +2916,10 @@
     "Startups & Funding",
     "Web3 & Digital Assets",
     "Startups & Funding",
-    "AI & Agents",
-    "Policy & Regulation"
+    "AI & Agents"
   ],
   "recent_sources": [
+    "Disrupt Africa",
     "NASA News",
     "Sifted",
     "SiliconANGLE",
@@ -2935,8 +2936,7 @@
     "Crunchbase News",
     "Decrypt",
     "TechCabal",
-    "SiliconANGLE",
-    "Decrypt"
+    "SiliconANGLE"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -5260,9 +5260,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798524068,
       "feed": "https://disruptafrica.com/feed/",
@@ -5271,7 +5271,30 @@
       "importance": 33,
       "investors": null,
       "legacy_id": "48de302a7f0b98532a9b23dfc8b77e94ed7989fa7e03c9e96242e7d51dda584c",
+      "public_post": {
+        "digest": "db823f5be0de244eebfd7a6c6df5111a700be00778583a716ece73c336f73981",
+        "headline": "10 of Africa’s biggest recent startup failures – and why Kenya dominates the list",
+        "headline_link": true,
+        "score": 53,
+        "source": "Disrupt Africa",
+        "summary": "Seven of the ten costliest African startup collapses since 2023 were Kenyan, led by Twiga Foods, which raised US$185 million, and clean-cooking firm KOKO Networks."
+      },
       "published": 1798524041,
+      "receipts": {
+        "channel": {
+          "message_id": 1021,
+          "sent_at": 1798524382
+        },
+        "community": {
+          "message_id": 3127,
+          "sent_at": 1798524379
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1587351067757256765,
+          "sent_at": 1798524386
+        }
+      },
       "related": [],
       "source": "Disrupt Africa",
       "stage": null,
