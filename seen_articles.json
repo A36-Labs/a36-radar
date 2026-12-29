@@ -2899,6 +2899,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Markets, IPOs & M&A",
     "Startups & Funding",
     "Markets, IPOs & M&A",
     "Startups & Funding",
@@ -2915,10 +2916,10 @@
     "Web3 & Digital Assets",
     "Startups & Funding",
     "AI & Agents",
-    "Policy & Regulation",
-    "AI & Agents"
+    "Policy & Regulation"
   ],
   "recent_sources": [
+    "NASA News",
     "Sifted",
     "SiliconANGLE",
     "SiliconANGLE",
@@ -2935,8 +2936,7 @@
     "Decrypt",
     "TechCabal",
     "SiliconANGLE",
-    "Decrypt",
-    "Google DeepMind"
+    "Decrypt"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -4884,9 +4884,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798524068,
       "feed": "https://www.nasa.gov/news-release/feed/",
@@ -4895,7 +4895,30 @@
       "importance": 79,
       "investors": null,
       "legacy_id": "bcad9d11911cfc3e788472d87a1179084281a107a2bfea4431ff496cc29f0280",
+      "public_post": {
+        "digest": "d68dccfa778c6b5db9554835339d05f42b9b04c2ff5ed6bccd7654977aa87eb9",
+        "headline": "From Acquisition to Applications: How the CSDA Program Evaluates Commercial Satellite Data",
+        "headline_link": true,
+        "score": 87,
+        "source": "NASA News",
+        "summary": "CSDA’s Subject Matter Expert-led, evaluation process ensures that commercial satellite data are expertly assessed for accuracy and utility."
+      },
       "published": 1798471551,
+      "receipts": {
+        "channel": {
+          "message_id": 1020,
+          "sent_at": 1798524087
+        },
+        "community": {
+          "message_id": 3126,
+          "sent_at": 1798524083
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1587349830592766012,
+          "sent_at": 1798524091
+        }
+      },
       "related": [],
       "source": "NASA News",
       "stage": null,
