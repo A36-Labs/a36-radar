@@ -2900,6 +2900,7 @@
   ],
   "recent_categories": [
     "Policy & Regulation",
+    "Policy & Regulation",
     "Startups & Funding",
     "AI & Agents",
     "Web3 & Digital Assets",
@@ -2915,10 +2916,10 @@
     "Web3 & Digital Assets",
     "Startups & Funding",
     "Frontier Tech",
-    "Startups & Funding",
-    "Markets, IPOs & M&A"
+    "Startups & Funding"
   ],
   "recent_sources": [
+    "SiliconANGLE",
     "SiliconANGLE",
     "SiliconANGLE",
     "Decrypt",
@@ -2935,8 +2936,7 @@
     "Decrypt",
     "Crunchbase News",
     "NASA News",
-    "Disrupt Africa",
-    "NASA News"
+    "Disrupt Africa"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -4038,9 +4038,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798596362,
       "feed": "https://siliconangle.com/feed/",
@@ -4049,7 +4049,30 @@
       "importance": 33,
       "investors": null,
       "legacy_id": "37cb9c2b458523117ee7b966c8891069fe5d6eb15bb629813008dbf14528fccb",
+      "public_post": {
+        "digest": "6250d578d4d0774f4129a6a14244b9080acb93820a2171c7a3c1950175d90c63",
+        "headline": "Congress calls on top tech CEOs to testify on AI regulation",
+        "headline_link": true,
+        "score": 53,
+        "source": "SiliconANGLE",
+        "summary": "The linked coverage focuses on public policy and regulation."
+      },
       "published": 1798596162,
+      "receipts": {
+        "channel": {
+          "message_id": 1038,
+          "sent_at": 1798596380
+        },
+        "community": {
+          "message_id": 3150,
+          "sent_at": 1798596376
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1587653047905947721,
+          "sent_at": 1798596384
+        }
+      },
       "related": [],
       "source": "SiliconANGLE",
       "stage": null,
