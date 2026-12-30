@@ -2889,6 +2889,7 @@
   ],
   "recent_categories": [
     "Web3 & Digital Assets",
+    "Web3 & Digital Assets",
     "AI & Agents",
     "Startups & Funding",
     "Web3 & Digital Assets",
@@ -2904,10 +2905,10 @@
     "Frontier Tech",
     "Web3 & Digital Assets",
     "Open Source & DevTools",
-    "Web3 & Digital Assets",
-    "Frontier Tech"
+    "Web3 & Digital Assets"
   ],
   "recent_sources": [
+    "Decrypt",
     "Decrypt",
     "SiliconANGLE",
     "Crunchbase News",
@@ -2924,8 +2925,7 @@
     "SiliconANGLE",
     "Zcash Foundation",
     "PostgreSQL",
-    "Decrypt",
-    "NASA News"
+    "Decrypt"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -5741,9 +5741,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798650355,
       "feed": "https://decrypt.co/feed",
@@ -5752,7 +5752,30 @@
       "importance": 33,
       "investors": null,
       "legacy_id": "08ea3940de2393492376ad8973cb55890ed4132bd231e56ba6e2b64fcdb481a1",
+      "public_post": {
+        "digest": "fbdfaaa0f34060ae5a10c2d94373114428b830a593670469c53a4b3e1ccdfca6",
+        "headline": "21Shares Is Closing Its Dogecoin, Ethereum and Solana ETFs",
+        "headline_link": true,
+        "score": 53,
+        "source": "Decrypt",
+        "summary": "The Swiss issuer will liquidate its Dogecoin (TDOG), Ethereum Staking (TETH) and Solana Staking (TSOL) funds by early February, less than a year after launching them to muted demand."
+      },
       "published": 1798650062,
+      "receipts": {
+        "channel": {
+          "message_id": 1043,
+          "sent_at": 1798650376
+        },
+        "community": {
+          "message_id": 3158,
+          "sent_at": 1798650372
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1587879522207010978,
+          "sent_at": 1798650379
+        }
+      },
       "related": [],
       "source": "Decrypt",
       "stage": null,
