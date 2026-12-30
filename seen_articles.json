@@ -2888,6 +2888,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Web3 & Digital Assets",
     "AI & Agents",
     "Startups & Funding",
     "Web3 & Digital Assets",
@@ -2904,10 +2905,10 @@
     "Web3 & Digital Assets",
     "Open Source & DevTools",
     "Web3 & Digital Assets",
-    "Frontier Tech",
-    "Web3 & Digital Assets"
+    "Frontier Tech"
   ],
   "recent_sources": [
+    "Decrypt",
     "SiliconANGLE",
     "Crunchbase News",
     "Decrypt",
@@ -2924,8 +2925,7 @@
     "Zcash Foundation",
     "PostgreSQL",
     "Decrypt",
-    "NASA News",
-    "Decrypt"
+    "NASA News"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -5228,9 +5228,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798648859,
       "feed": "https://decrypt.co/feed",
@@ -5239,7 +5239,30 @@
       "importance": 28,
       "investors": null,
       "legacy_id": "fe1501f41d3419e5750d131bb9db02ae44a699a03e2f3eb304976ec8ac00c24f",
+      "public_post": {
+        "digest": "93f8d1328d405826e1251da8b7fa69d46db88b01b9830ca5ccfcfaf413f197f8",
+        "headline": "Coinbase Confirms Christmas Day Hack Cost It $87.5 Million, Blames It on Solana Bug",
+        "headline_link": true,
+        "score": 48,
+        "source": "Decrypt",
+        "summary": "An attacker exploited a bug in the company's Solana deposit software to withdraw the funds, Coinbase says."
+      },
       "published": 1798648618,
+      "receipts": {
+        "channel": {
+          "message_id": 1042,
+          "sent_at": 1798648882
+        },
+        "community": {
+          "message_id": 3157,
+          "sent_at": 1798648879
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1587873259519615016,
+          "sent_at": 1798648886
+        }
+      },
       "related": [],
       "source": "Decrypt",
       "stage": null,
