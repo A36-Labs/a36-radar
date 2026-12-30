@@ -1,7 +1,7 @@
 {
   "archive": {},
   "blocked": {},
-  "headline_since": 1798552860,
+  "headline_since": 1798553160,
   "health": {
     "https://about.gitlab.com/atom.xml": {
       "ETag": "\"1343d1dd4b7204d5e88618d50dc802be\"",
@@ -9,9 +9,9 @@
       "failures": 0,
       "latest": 0,
       "minutes": 60,
-      "next": 1798642876,
+      "next": 1798643179,
       "status": 304,
-      "success": 1798639276
+      "success": 1798639579
     },
     "https://bair.berkeley.edu/blog/feed.xml": {
       "ETag": "\"ac257-6632c7c3921e3\"",
@@ -19,9 +19,9 @@
       "failures": 0,
       "latest": 0,
       "minutes": 60,
-      "next": 1798642871,
+      "next": 1798643173,
       "status": 304,
-      "success": 1798639271
+      "success": 1798639573
     },
     "https://bitcoincore.org/en/rss.xml": {
       "ETag": "\"6b0062d2-98a2c\"",
@@ -29,9 +29,9 @@
       "failures": 0,
       "latest": 0,
       "minutes": 60,
-      "next": 1798642865,
+      "next": 1798643166,
       "status": 304,
-      "success": 1798639265
+      "success": 1798639566
     },
     "https://bitcoinops.org/feed.xml": {
       "ETag": "\"9c411e14f194159a1bf94117a20c733b-ssl\"",
@@ -39,9 +39,9 @@
       "failures": 0,
       "latest": 0,
       "minutes": 60,
-      "next": 1798642869,
+      "next": 1798643171,
       "status": 304,
-      "success": 1798639269
+      "success": 1798639571
     },
     "https://blog.archive.org/feed/": {
       "ETag": "\"ed118ce2d0805508e3683c9e5cb4b8ae\"",
@@ -49,9 +49,9 @@
       "failures": 0,
       "latest": 0,
       "minutes": 60,
-      "next": 1798642874,
+      "next": 1798643176,
       "status": 304,
-      "success": 1798639274
+      "success": 1798639576
     },
     "https://blog.google/innovation-and-ai/technology/ai/rss/": {
       "ETag": "",
@@ -59,9 +59,9 @@
       "failures": 0,
       "latest": 1798556400,
       "minutes": 60,
-      "next": 1798642874,
+      "next": 1798643176,
       "status": 200,
-      "success": 1798639274
+      "success": 1798639576
     },
     "https://blog.jetbrains.com/feed/": {
       "ETag": "\"f18f9645157a33b2049173bbbe2d6ec1\"",
@@ -69,9 +69,9 @@
       "failures": 0,
       "latest": 0,
       "minutes": 60,
-      "next": 1798642867,
+      "next": 1798643169,
       "status": 304,
-      "success": 1798639267
+      "success": 1798639569
     },
     "https://blog.mozilla.org/feed/": {
       "ETag": "W/\"302b8a2e7b890e9347998f6c229db3a2\"",
@@ -79,9 +79,9 @@
       "failures": 0,
       "latest": 0,
       "minutes": 60,
-      "next": 1798642875,
+      "next": 1798643178,
       "status": 304,
-      "success": 1798639275
+      "success": 1798639578
     },
     "https://blog.okfn.org/feed/": {
       "ETag": "\"fd906fbb1cf9e679d19bc51b5da8b797\"",
@@ -89,19 +89,19 @@
       "failures": 0,
       "latest": 0,
       "minutes": 60,
-      "next": 1798642867,
+      "next": 1798643169,
       "status": 304,
-      "success": 1798639267
+      "success": 1798639569
     },
     "https://blog.python.org/feeds/posts/default": {
-      "ETag": "\"6b3127dd-5e50\"",
-      "Last-Modified": "Sun, 27 Dec 2026 14:59:41 GMT",
+      "ETag": "\"6b3127da-5e50\"",
+      "Last-Modified": "Sun, 27 Dec 2026 14:59:38 GMT",
       "failures": 0,
       "latest": 1798329600,
       "minutes": 60,
-      "next": 1798642864,
-      "status": 304,
-      "success": 1798639264
+      "next": 1798643166,
+      "status": 200,
+      "success": 1798639566
     },
     "https://blog.rust-lang.org/feed.xml": {
       "ETag": "\"6b3266ac-2f8df\"",
@@ -109,9 +109,9 @@
       "failures": 0,
       "latest": 1798070400,
       "minutes": 60,
-      "next": 1798642864,
+      "next": 1798643166,
       "status": 304,
-      "success": 1798639264
+      "success": 1798639566
     },
     "https://blogs.nvidia.com/feed/": {
       "next": 1798652759,
@@ -123,19 +123,19 @@
       "failures": 0,
       "latest": 0,
       "minutes": 60,
-      "next": 1798642877,
+      "next": 1798643179,
       "status": 304,
-      "success": 1798639277
+      "success": 1798639579
     },
     "https://decrypt.co/feed": {
       "ETag": "",
-      "Last-Modified": "Wed, 30 Dec 2026 13:58:50 GMT",
+      "Last-Modified": "Wed, 30 Dec 2026 14:04:26 GMT",
       "failures": 0,
       "latest": 1798628463,
       "minutes": 60,
-      "next": 1798642861,
+      "next": 1798643161,
       "status": 200,
-      "success": 1798639261
+      "success": 1798639561
     },
     "https://deepmind.google/blog/rss.xml": {
       "ETag": "\"uzgwqQ\"",
@@ -143,9 +143,9 @@
       "failures": 0,
       "latest": 1798383031,
       "minutes": 60,
-      "next": 1798642873,
+      "next": 1798643175,
       "status": 304,
-      "success": 1798639273
+      "success": 1798639575
     },
     "https://devblogs.microsoft.com/typescript/feed/": {
       "next": 1798652760,
@@ -157,9 +157,9 @@
       "failures": 0,
       "latest": 0,
       "minutes": 60,
-      "next": 1798642867,
+      "next": 1798643169,
       "status": 200,
-      "success": 1798639267
+      "success": 1798639569
     },
     "https://disruptafrica.com/feed/": {
       "ETag": "\"53434bf5dccc2ca0be6d47bc41a6d12e\"",
@@ -167,9 +167,9 @@
       "failures": 0,
       "latest": 1798524041,
       "minutes": 60,
-      "next": 1798642866,
+      "next": 1798643167,
       "status": 304,
-      "success": 1798639266
+      "success": 1798639567
     },
     "https://edri.org/feed/": {
       "ETag": "\"7d8859e66093fc0b720fc35f452b1036\"",
@@ -177,9 +177,9 @@
       "failures": 0,
       "latest": 0,
       "minutes": 60,
-      "next": 1798642871,
+      "next": 1798643173,
       "status": 304,
-      "success": 1798639271
+      "success": 1798639573
     },
     "https://engineering.fb.com/feed/": {
       "ETag": "\"437ba932d9ec76687a65c82312369123\"",
@@ -187,9 +187,9 @@
       "failures": 0,
       "latest": 1798477217,
       "minutes": 60,
-      "next": 1798642876,
+      "next": 1798643178,
       "status": 304,
-      "success": 1798639276
+      "success": 1798639578
     },
     "https://feeds.arstechnica.com/arstechnica/index": {
       "ETag": "\"a23a74ec5a4c2226a1feee2101fdf178\"",
@@ -197,19 +197,19 @@
       "failures": 0,
       "latest": 0,
       "minutes": 60,
-      "next": 1798642860,
+      "next": 1798643160,
       "status": 304,
-      "success": 1798639260
+      "success": 1798639560
     },
     "https://global.jaxa.jp/rss/press.rdf": {
       "ETag": "\"2ec8-663d9d8c2b5d3\"",
       "Last-Modified": "Wed, 30 Dec 2026 13:25:55 GMT",
-      "failures": 1,
+      "failures": 0,
       "latest": 0,
       "minutes": 60,
-      "next": 1798639562,
-      "status": "failed",
-      "success": 1798638960
+      "next": 1798643160,
+      "status": 304,
+      "success": 1798639560
     },
     "https://go.dev/blog/feed.atom": {
       "ETag": "",
@@ -217,9 +217,9 @@
       "failures": 0,
       "latest": 0,
       "minutes": 60,
-      "next": 1798642864,
+      "next": 1798643166,
       "status": 200,
-      "success": 1798639264
+      "success": 1798639566
     },
     "https://grafana.com/blog/index.xml": {
       "ETag": "",
@@ -227,9 +227,9 @@
       "failures": 0,
       "latest": 0,
       "minutes": 60,
-      "next": 1798642872,
+      "next": 1798643174,
       "status": 200,
-      "success": 1798639272
+      "success": 1798639574
     },
     "https://hacks.mozilla.org/feed/": {
       "next": 1798652760,
@@ -241,19 +241,19 @@
       "failures": 0,
       "latest": 0,
       "minutes": 60,
-      "next": 1798642863,
+      "next": 1798643163,
       "status": 304,
-      "success": 1798639263
+      "success": 1798639563
     },
     "https://inside.java/feed.xml": {
-      "ETag": "\"6b33e701-1cc1\"",
-      "Last-Modified": "Tue, 29 Dec 2026 16:59:45 GMT",
+      "ETag": "\"6b33e6fd-1cc1\"",
+      "Last-Modified": "Tue, 29 Dec 2026 16:59:41 GMT",
       "failures": 0,
       "latest": 0,
       "minutes": 60,
-      "next": 1798642876,
-      "status": 304,
-      "success": 1798639276
+      "next": 1798643179,
+      "status": 200,
+      "success": 1798639579
     },
     "https://krebsonsecurity.com/feed/": {
       "next": 1798640163,
@@ -269,9 +269,9 @@
       "failures": 0,
       "latest": 0,
       "minutes": 60,
-      "next": 1798642864,
+      "next": 1798643165,
       "status": 304,
-      "success": 1798639264
+      "success": 1798639565
     },
     "https://machinelearning.apple.com/rss.xml": {
       "ETag": "W/\"6b2ad62c-26e6\"",
@@ -279,9 +279,9 @@
       "failures": 0,
       "latest": 0,
       "minutes": 60,
-      "next": 1798642873,
+      "next": 1798643175,
       "status": 304,
-      "success": 1798639273
+      "success": 1798639575
     },
     "https://news.crunchbase.com/feed/": {
       "ETag": "W/\"217bec500a59fbe6c7121a96a53f0274\"",
@@ -289,9 +289,9 @@
       "failures": 0,
       "latest": 1798632035,
       "minutes": 60,
-      "next": 1798642860,
+      "next": 1798643160,
       "status": 304,
-      "success": 1798639260
+      "success": 1798639560
     },
     "https://nodejs.org/en/feed/blog.xml": {
       "ETag": "",
@@ -299,9 +299,9 @@
       "failures": 0,
       "latest": 0,
       "minutes": 60,
-      "next": 1798642867,
+      "next": 1798643169,
       "status": 200,
-      "success": 1798639267
+      "success": 1798639569
     },
     "https://openai.com/news/rss.xml": {
       "ETag": "",
@@ -309,9 +309,9 @@
       "failures": 0,
       "latest": 0,
       "minutes": 60,
-      "next": 1798642861,
+      "next": 1798643161,
       "status": 200,
-      "success": 1798639261
+      "success": 1798639561
     },
     "https://opensource.googleblog.com/feeds/posts/default?alt=rss": {
       "ETag": "",
@@ -319,9 +319,9 @@
       "failures": 0,
       "latest": 0,
       "minutes": 60,
-      "next": 1798642869,
+      "next": 1798643170,
       "status": 200,
-      "success": 1798639269
+      "success": 1798639570
     },
     "https://opensource.org/feed": {
       "ETag": "W/\"2ceeab315d6f1d9612b9ad87fa4cc260\"",
@@ -329,9 +329,9 @@
       "failures": 0,
       "latest": 0,
       "minutes": 60,
-      "next": 1798642867,
+      "next": 1798643168,
       "status": 304,
-      "success": 1798639267
+      "success": 1798639568
     },
     "https://pyfound.blogspot.com/feeds/posts/default": {
       "ETag": "",
@@ -339,9 +339,9 @@
       "failures": 0,
       "latest": 0,
       "minutes": 60,
-      "next": 1798642872,
+      "next": 1798643173,
       "status": 200,
-      "success": 1798639272
+      "success": 1798639573
     },
     "https://research.google/blog/rss/": {
       "ETag": "",
@@ -349,9 +349,9 @@
       "failures": 0,
       "latest": 0,
       "minutes": 60,
-      "next": 1798642863,
+      "next": 1798643163,
       "status": 200,
-      "success": 1798639263
+      "success": 1798639563
     },
     "https://seedcamp.com/feed/": {
       "ETag": "",
@@ -359,19 +359,19 @@
       "failures": 0,
       "latest": 0,
       "minutes": 60,
-      "next": 1798642864,
+      "next": 1798643165,
       "status": 304,
-      "success": 1798639264
+      "success": 1798639565
     },
     "https://sifted.eu/feed": {
       "ETag": "",
-      "Last-Modified": "Wed, 30 Dec 2026 14:01:02 GMT",
+      "Last-Modified": "Wed, 30 Dec 2026 14:02:44 GMT",
       "failures": 0,
       "latest": 1798520438,
       "minutes": 60,
-      "next": 1798642867,
+      "next": 1798643168,
       "status": 200,
-      "success": 1798639267
+      "success": 1798639568
     },
     "https://siliconangle.com/feed/": {
       "ETag": "\"dd170a437c90c431c77f20622d02cf90\"",
@@ -379,9 +379,9 @@
       "failures": 0,
       "latest": 1798596162,
       "minutes": 60,
-      "next": 1798642866,
+      "next": 1798643168,
       "status": 304,
-      "success": 1798639266
+      "success": 1798639568
     },
     "https://spacenews.com/feed/": {
       "ETag": "\"b038c332856a53ff45d0bdcf0947bfbf\"",
@@ -389,9 +389,9 @@
       "failures": 0,
       "latest": 0,
       "minutes": 60,
-      "next": 1798642869,
-      "status": 200,
-      "success": 1798639269
+      "next": 1798643171,
+      "status": 304,
+      "success": 1798639571
     },
     "https://spotlight.tezos.com/feed.xml": {
       "ETag": "\"dba6a79965f383b06127f848af6f8fdb\"",
@@ -399,9 +399,9 @@
       "failures": 0,
       "latest": 0,
       "minutes": 60,
-      "next": 1798642870,
+      "next": 1798643171,
       "status": 304,
-      "success": 1798639270
+      "success": 1798639571
     },
     "https://stackoverflow.blog/feed/": {
       "ETag": "\"74998b98223c70cde132c4ce9433222a-ssl\"",
@@ -409,9 +409,9 @@
       "failures": 0,
       "latest": 1798129218,
       "minutes": 60,
-      "next": 1798642860,
+      "next": 1798643161,
       "status": 304,
-      "success": 1798639260
+      "success": 1798639561
     },
     "https://stripe.com/blog/feed.rss": {
       "ETag": "",
@@ -419,9 +419,9 @@
       "failures": 0,
       "latest": 0,
       "minutes": 60,
-      "next": 1798642861,
+      "next": 1798643161,
       "status": 200,
-      "success": 1798639261
+      "success": 1798639561
     },
     "https://techcabal.com/feed/": {
       "ETag": "\"62bb2b5cb439bba955633406281ae7aa\"",
@@ -429,9 +429,9 @@
       "failures": 0,
       "latest": 1798456172,
       "minutes": 60,
-      "next": 1798642863,
+      "next": 1798643165,
       "status": 304,
-      "success": 1798639263
+      "success": 1798639565
     },
     "https://techcrunch.com/category/artificial-intelligence/feed/": {
       "next": 1798656363,
@@ -447,9 +447,9 @@
       "failures": 0,
       "latest": 0,
       "minutes": 60,
-      "next": 1798642872,
+      "next": 1798643174,
       "status": 304,
-      "success": 1798639272
+      "success": 1798639574
     },
     "https://www.antler.co/blog/rss.xml": {
       "ETag": "\"172161852561a3c47ec913af9971909f\"",
@@ -457,9 +457,9 @@
       "failures": 0,
       "latest": 0,
       "minutes": 60,
-      "next": 1798642876,
+      "next": 1798643179,
       "status": 304,
-      "success": 1798639276
+      "success": 1798639579
     },
     "https://www.balderton.com/feed/": {
       "ETag": "\"44273bedba74e270c6d0de553389be84\"",
@@ -467,23 +467,23 @@
       "failures": 0,
       "latest": 0,
       "minutes": 60,
-      "next": 1798642862,
+      "next": 1798643162,
       "status": 304,
-      "success": 1798639262
+      "success": 1798639562
     },
     "https://www.bankofengland.co.uk/rss/news": {
       "next": 1798652161,
       "status": "deferred"
     },
     "https://www.bis.org/doclist/cbspeeches.rss": {
-      "ETag": "W/\"1798638002-gzip\"",
-      "Last-Modified": "Wed, 30 Dec 2026 13:40:02 GMT",
+      "ETag": "W/\"1798637905-gzip\"",
+      "Last-Modified": "Wed, 30 Dec 2026 13:38:25 GMT",
       "failures": 0,
       "latest": 0,
       "minutes": 60,
-      "next": 1798642865,
+      "next": 1798643167,
       "status": 200,
-      "success": 1798639265
+      "success": 1798639567
     },
     "https://www.bls.gov/feed/bls_latest.rss": {
       "next": 1798652759,
@@ -499,23 +499,23 @@
       "failures": 0,
       "latest": 0,
       "minutes": 60,
-      "next": 1798642867,
+      "next": 1798643169,
       "status": 304,
-      "success": 1798639267
+      "success": 1798639569
     },
     "https://www.docker.com/feed/": {
       "next": 1798652760,
       "status": "deferred"
     },
     "https://www.ecb.europa.eu/rss/press.html": {
-      "ETag": "\"myra-851f0519\"",
+      "ETag": "\"myra-851f1222\"",
       "Last-Modified": "",
       "failures": 0,
       "latest": 0,
       "minutes": 60,
-      "next": 1798642861,
+      "next": 1798643161,
       "status": 200,
-      "success": 1798639261
+      "success": 1798639561
     },
     "https://www.eff.org/rss/updates.xml": {
       "next": 1798653980,
@@ -527,9 +527,9 @@
       "failures": 0,
       "latest": 0,
       "minutes": 60,
-      "next": 1798642872,
+      "next": 1798643174,
       "status": 200,
-      "success": 1798639272
+      "success": 1798639574
     },
     "https://www.esa.int/rss/latest-news-homepage.rss": {
       "ETag": "",
@@ -537,9 +537,9 @@
       "failures": 0,
       "latest": 1798461000,
       "minutes": 60,
-      "next": 1798642873,
+      "next": 1798643175,
       "status": 200,
-      "success": 1798639273
+      "success": 1798639575
     },
     "https://www.esma.europa.eu/rss.xml": {
       "ETag": "W/\"1798636726-gzip\"",
@@ -547,9 +547,9 @@
       "failures": 0,
       "latest": 0,
       "minutes": 60,
-      "next": 1798642873,
+      "next": 1798643175,
       "status": 304,
-      "success": 1798639273
+      "success": 1798639575
     },
     "https://www.fca.org.uk/news/rss.xml": {
       "next": 1798652759,
@@ -561,9 +561,9 @@
       "failures": 0,
       "latest": 1798570800,
       "minutes": 60,
-      "next": 1798642862,
+      "next": 1798643162,
       "status": 304,
-      "success": 1798639262
+      "success": 1798639562
     },
     "https://www.ftc.gov/feeds/press-release.xml": {
       "next": 1798653980,
@@ -578,14 +578,14 @@
       "status": "deferred"
     },
     "https://www.nasa.gov/news-release/feed/": {
-      "ETag": "\"2632dfeea60d1de6280f3becd7e563cb\"",
-      "Last-Modified": "Wed, 30 Dec 2026 13:40:18 GMT",
+      "ETag": "\"3ee00b767d1672c545def8f5512daead\"",
+      "Last-Modified": "Wed, 30 Dec 2026 14:03:34 GMT",
       "failures": 0,
       "latest": 1798557782,
       "minutes": 60,
-      "next": 1798642862,
+      "next": 1798643162,
       "status": 200,
-      "success": 1798639262
+      "success": 1798639562
     },
     "https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml": {
       "ETag": "\"1798631291\"",
@@ -593,9 +593,9 @@
       "failures": 0,
       "latest": 1797422400,
       "minutes": 60,
-      "next": 1798642865,
+      "next": 1798643166,
       "status": 304,
-      "success": 1798639265
+      "success": 1798639566
     },
     "https://www.nist.gov/news-events/news/rss.xml": {
       "next": 1798653980,
@@ -607,9 +607,9 @@
       "failures": 0,
       "latest": 0,
       "minutes": 60,
-      "next": 1798642876,
-      "status": 200,
-      "success": 1798639276
+      "next": 1798643179,
+      "status": 304,
+      "success": 1798639579
     },
     "https://www.php.net/feed.atom": {
       "next": 1798653979,
@@ -621,9 +621,9 @@
       "failures": 0,
       "latest": 1798502400,
       "minutes": 60,
-      "next": 1798642868,
+      "next": 1798643170,
       "status": 304,
-      "success": 1798639268
+      "success": 1798639570
     },
     "https://www.rba.gov.au/rss/rss-cb-media-releases.xml": {
       "ETag": "",
@@ -631,9 +631,9 @@
       "failures": 0,
       "latest": 0,
       "minutes": 60,
-      "next": 1798642870,
+      "next": 1798643172,
       "status": 304,
-      "success": 1798639270
+      "success": 1798639572
     },
     "https://www.ruby-lang.org/en/feeds/news.rss": {
       "ETag": "\"6b349ed6-23825\"",
@@ -641,9 +641,9 @@
       "failures": 0,
       "latest": 1798156800,
       "minutes": 60,
-      "next": 1798642876,
+      "next": 1798643179,
       "status": 304,
-      "success": 1798639276
+      "success": 1798639579
     },
     "https://www.schneier.com/feed/atom/": {
       "ETag": "\"dccb7a3d8e0983aaf19b04ac6f7a09de\"",
@@ -651,9 +651,9 @@
       "failures": 0,
       "latest": 0,
       "minutes": 60,
-      "next": 1798642869,
+      "next": 1798643171,
       "status": 304,
-      "success": 1798639269
+      "success": 1798639571
     },
     "https://www.startupdaily.net/feed/": {
       "ETag": "W/\"74ca9aeeb858444dad2d27dae1858e40\"",
@@ -661,9 +661,9 @@
       "failures": 0,
       "latest": 0,
       "minutes": 60,
-      "next": 1798642864,
+      "next": 1798643165,
       "status": 304,
-      "success": 1798639264
+      "success": 1798639565
     },
     "https://www.ycombinator.com/blog/rss": {
       "ETag": "W/\"e79c261fef944236680d5e009d8df0aa\"",
@@ -671,9 +671,9 @@
       "failures": 0,
       "latest": 0,
       "minutes": 60,
-      "next": 1798642860,
+      "next": 1798643160,
       "status": 304,
-      "success": 1798639260
+      "success": 1798639560
     },
     "https://zfnd.org/feed/": {
       "ETag": "\"6b33e44f-3022\"",
@@ -681,9 +681,9 @@
       "failures": 0,
       "latest": 1798561920,
       "minutes": 60,
-      "next": 1798642869,
+      "next": 1798643171,
       "status": 304,
-      "success": 1798639269
+      "success": 1798639571
     }
   },
   "hosts": {
@@ -733,24 +733,24 @@
         "",
         "Sitemap: https://about.gitlab.com/sitemap.xml"
       ],
-      "next": 1798639277
+      "next": 1798639580
     },
     "bair.berkeley.edu": {
       "expires": 1798652771,
       "lines": [],
-      "next": 1798639272
+      "next": 1798639574
     },
     "bitcoincore.org": {
       "expires": 1798656369,
       "lines": [
         "User-agent: *"
       ],
-      "next": 1798639266
+      "next": 1798639567
     },
     "bitcoinops.org": {
       "expires": 1798651869,
       "lines": [],
-      "next": 1798639270
+      "next": 1798639572
     },
     "blog.archive.org": {
       "expires": 1798653992,
@@ -762,7 +762,7 @@
         "Sitemap: https://blog.archive.org/sitemap.xml",
         "Sitemap: https://blog.archive.org/sitemap.rss"
       ],
-      "next": 1798639275
+      "next": 1798639577
     },
     "blog.google": {
       "expires": 1798652776,
@@ -776,7 +776,7 @@
         "Sitemap: https://blog.google/sitemap.xml",
         ""
       ],
-      "next": 1798639275
+      "next": 1798639577
     },
     "blog.jetbrains.com": {
       "expires": 1798657871,
@@ -787,7 +787,7 @@
         "",
         "Sitemap: https://blog.jetbrains.com/sitemap_index.xml"
       ],
-      "next": 1798639268
+      "next": 1798639570
     },
     "blog.mozilla.org": {
       "expires": 1798653995,
@@ -818,7 +818,7 @@
         "Sitemap: https://blog.mozilla.org/en/accessibility/sitemap_index.xml",
         "Sitemap: https://blog.mozilla.org/en/sitemap_index.xml"
       ],
-      "next": 1798639285
+      "next": 1798639588
     },
     "blog.okfn.org": {
       "expires": 1798651269,
@@ -830,12 +830,12 @@
         "Sitemap: https://blog.okfn.org/sitemap.xml",
         "Sitemap: https://blog.okfn.org/sitemap.rss"
       ],
-      "next": 1798639268
+      "next": 1798639570
     },
     "blog.python.org": {
       "expires": 1798656368,
       "lines": [],
-      "next": 1798639265
+      "next": 1798639567
     },
     "blog.rust-lang.org": {
       "expires": 1798656369,
@@ -845,7 +845,7 @@
         "Allow: /",
         "Sitemap: https://blog.rust-lang.org/sitemap.xml"
       ],
-      "next": 1798639265
+      "next": 1798639567
     },
     "blogs.nvidia.com": {
       "expires": 1798652759,
@@ -862,7 +862,7 @@
         "",
         "Sitemap: https://creativecommons.org/sitemap_index.xml"
       ],
-      "next": 1798639278
+      "next": 1798639580
     },
     "decrypt.co": {
       "expires": 1798653981,
@@ -875,7 +875,7 @@
         "Sitemap: https://decrypt.co/fr/sitemap_index.xml",
         ""
       ],
-      "next": 1798639262
+      "next": 1798639562
     },
     "deepmind.google": {
       "expires": 1798653390,
@@ -885,7 +885,7 @@
         "",
         "Sitemap: https://deepmind.google/sitemap.xml"
       ],
-      "next": 1798639274
+      "next": 1798639576
     },
     "devblogs.microsoft.com": {
       "expires": 1798652760,
@@ -903,7 +903,7 @@
         "Disallow: /wp-admin/",
         "Allow: /wp-admin/admin-ajax.php"
       ],
-      "next": 1798639268
+      "next": 1798639570
     },
     "disruptafrica.com": {
       "expires": 1798654267,
@@ -913,7 +913,7 @@
         "",
         "Sitemap: https://disruptafrica.com/sitemap_index.xml"
       ],
-      "next": 1798639267
+      "next": 1798639568
     },
     "edri.org": {
       "expires": 1798652772,
@@ -923,7 +923,7 @@
         "",
         "Sitemap: https://edri.org/sitemap_index.xml"
       ],
-      "next": 1798639272
+      "next": 1798639574
     },
     "engineering.fb.com": {
       "expires": 1798652776,
@@ -935,12 +935,12 @@
         "",
         "Sitemap: https://engineering.fb.com/sitemap_index.xml"
       ],
-      "next": 1798639277
+      "next": 1798639579
     },
     "feeds.arstechnica.com": {
       "expires": 1798657865,
       "lines": [],
-      "next": 1798639261
+      "next": 1798639561
     },
     "global.jaxa.jp": {
       "expires": 1798641962,
@@ -948,7 +948,7 @@
         "User-agent: MJ12bot",
         "Disallow: /"
       ],
-      "next": 1798639263
+      "next": 1798639561
     },
     "go.dev": {
       "expires": 1798656369,
@@ -956,7 +956,7 @@
         "User-agent: *",
         "Allow: /"
       ],
-      "next": 1798639265
+      "next": 1798639567
     },
     "grafana.com": {
       "expires": 1798657876,
@@ -967,7 +967,7 @@
         "",
         "Sitemap: https://grafana.com/sitemap.xml"
       ],
-      "next": 1798639273
+      "next": 1798639575
     },
     "hacks.mozilla.org": {
       "expires": 1798652760,
@@ -984,12 +984,12 @@
         "",
         "Sitemap: https://huggingface.co/sitemap.xml"
       ],
-      "next": 1798639264
+      "next": 1798639564
     },
     "inside.java": {
       "expires": 1798652777,
       "lines": [],
-      "next": 1798639277
+      "next": 1798639580
     },
     "krebsonsecurity.com": {
       "expires": 1798640163,
@@ -1013,7 +1013,7 @@
         "Disallow: /wp-login.php",
         "Disallow: /wp-admin/"
       ],
-      "next": 1798639265
+      "next": 1798639566
     },
     "machinelearning.apple.com": {
       "expires": 1798657877,
@@ -1023,7 +1023,7 @@
         "",
         "Sitemap: https://machinelearning.apple.com/sitemap.xml"
       ],
-      "next": 1798639274
+      "next": 1798639576
     },
     "news.crunchbase.com": {
       "expires": 1798657262,
@@ -1032,7 +1032,7 @@
         "Disallow: /?s=",
         "Disallow: /search/"
       ],
-      "next": 1798639261
+      "next": 1798639561
     },
     "nodejs.org": {
       "expires": 1798650679,
@@ -1047,7 +1047,7 @@
         "Sitemap: https://nodejs.org/sitemap.xml",
         "Sitemap: https://nodejs.org/learn/sitemap.xml"
       ],
-      "next": 1798639268
+      "next": 1798639570
     },
     "openai.com": {
       "expires": 1798657265,
@@ -1058,12 +1058,12 @@
         "",
         "Sitemap: https://openai.com/sitemap.xml"
       ],
-      "next": 1798639262
+      "next": 1798639562
     },
     "opensource.googleblog.com": {
       "expires": 1798651868,
       "lines": [],
-      "next": 1798639270
+      "next": 1798639571
     },
     "opensource.org": {
       "expires": 1798656373,
@@ -1074,12 +1074,12 @@
         "Disallow: /wp-admin/",
         "Allow: /wp-admin/admin-ajax.php"
       ],
-      "next": 1798639268
+      "next": 1798639569
     },
     "pyfound.blogspot.com": {
       "expires": 1798652773,
       "lines": [],
-      "next": 1798639273
+      "next": 1798639574
     },
     "research.google": {
       "expires": 1798653983,
@@ -1089,7 +1089,7 @@
         "",
         "Sitemap: https://research.google/sitemap.xml"
       ],
-      "next": 1798639264
+      "next": 1798639564
     },
     "seedcamp.com": {
       "expires": 1798653984,
@@ -1099,7 +1099,7 @@
         "",
         "Sitemap: https://seedcamp.com/sitemap_index.xml"
       ],
-      "next": 1798639265
+      "next": 1798639566
     },
     "sifted.eu": {
       "expires": 1798656372,
@@ -1122,7 +1122,7 @@
         "Sitemap: https://sifted.eu/news-sitemap.xml",
         "Sitemap: https://sifted.eu/content-ui-sitemap-0.xml"
       ],
-      "next": 1798639268
+      "next": 1798639569
     },
     "siliconangle.com": {
       "expires": 1798654267,
@@ -1132,7 +1132,7 @@
         "",
         "Sitemap: https://siliconangle.com/sitemap_index.xml"
       ],
-      "next": 1798639267
+      "next": 1798639569
     },
     "spacenews.com": {
       "expires": 1798651870,
@@ -1197,7 +1197,7 @@
         "User-agent: __usage_ai-training",
         "Disallow: /"
       ],
-      "next": 1798639270
+      "next": 1798639572
     },
     "spotlight.tezos.com": {
       "expires": 1798651870,
@@ -1206,7 +1206,7 @@
         "Sitemap: https://spotlight.tezos.com/sitemap.xml",
         "Sitemap: https://spotlight.tezos.com/sitemap.txt"
       ],
-      "next": 1798639271
+      "next": 1798639572
     },
     "stackoverflow.blog": {
       "expires": 1798653981,
@@ -1216,7 +1216,7 @@
         "",
         "Sitemap: https://stackoverflow.blog/sitemap.xml"
       ],
-      "next": 1798639261
+      "next": 1798639562
     },
     "stripe.com": {
       "expires": 1798653982,
@@ -1251,12 +1251,12 @@
         "User-agent: rogerbot",
         "Crawl-delay: 2"
       ],
-      "next": 1798639262
+      "next": 1798639562
     },
     "techcabal.com": {
       "expires": 1798657266,
       "lines": [],
-      "next": 1798639264
+      "next": 1798639566
     },
     "techcrunch.com": {
       "expires": 1798656363,
@@ -1274,7 +1274,7 @@
         "",
         "Sitemap: https://webkit.org/wp-sitemap.xml"
       ],
-      "next": 1798639273
+      "next": 1798639575
     },
     "www.antler.co": {
       "expires": 1798653995,
@@ -1286,7 +1286,7 @@
         "",
         "Sitemap: https://www.antler.co/sitemap-index.xml"
       ],
-      "next": 1798639277
+      "next": 1798639580
     },
     "www.balderton.com": {
       "expires": 1798652163,
@@ -1295,7 +1295,7 @@
         "Disallow: /search/",
         "Disallow: /?s="
       ],
-      "next": 1798639263
+      "next": 1798639563
     },
     "www.bankofengland.co.uk": {
       "expires": 1798652161,
@@ -1366,7 +1366,7 @@
         "Disallow: /committees/bcbs/basel-consolidated-guidelines/module/*/$",
         "Disallow: /committees/bcbs/basel-consolidated-guidelines/module/*/?"
       ],
-      "next": 1798639266
+      "next": 1798639568
     },
     "www.bls.gov": {
       "expires": 1798652759,
@@ -1389,7 +1389,7 @@
         "Disallow: /admin",
         "Disallow: /checklists"
       ],
-      "next": 1798639268
+      "next": 1798639570
     },
     "www.docker.com": {
       "expires": 1798652760,
@@ -1437,7 +1437,7 @@
         "Disallow: /euro/changeover/shared/data/",
         "Crawl-delay: 5"
       ],
-      "next": 1798639266
+      "next": 1798639566
     },
     "www.eff.org": {
       "expires": 1798653980,
@@ -2382,7 +2382,7 @@
         "Sitemap: https://www.elastic.co/observability-labs/sitemap.xml",
         "Sitemap: https://www.elastic.co/security-labs/sitemap.xml"
       ],
-      "next": 1798639273
+      "next": 1798639575
     },
     "www.esa.int": {
       "expires": 1798653992,
@@ -2390,7 +2390,7 @@
         "User-agent: *",
         "Disallow:"
       ],
-      "next": 1798639274
+      "next": 1798639576
     },
     "www.esma.europa.eu": {
       "expires": 1798652776,
@@ -2454,7 +2454,7 @@
         "Disallow: /index.php/media/oembed",
         "Disallow: /index.php/*/media/oembed"
       ],
-      "next": 1798639274
+      "next": 1798639576
     },
     "www.fca.org.uk": {
       "expires": 1798652759,
@@ -2466,7 +2466,7 @@
     "www.federalreserve.gov": {
       "expires": 1798656371,
       "lines": [],
-      "next": 1798639263
+      "next": 1798639563
     },
     "www.ftc.gov": {
       "expires": 1798653980,
@@ -2492,12 +2492,12 @@
         "User-agent: *",
         "Allow: /"
       ],
-      "next": 1798639263
+      "next": 1798639563
     },
     "www.ncsc.gov.uk": {
       "expires": 1798651563,
       "lines": [],
-      "next": 1798639266
+      "next": 1798639567
     },
     "www.nist.gov": {
       "expires": 1798653980,
@@ -2586,7 +2586,7 @@
         "Sitemap: https://www.nsf.gov/sitemap.xml",
         "Sitemap: https://www.nsf.gov/sitemap-s3.xml"
       ],
-      "next": 1798639277
+      "next": 1798639580
     },
     "www.php.net": {
       "expires": 1798653979,
@@ -2611,7 +2611,7 @@
         "",
         "Sitemap: https://www.postgresql.org/sitemap.xml"
       ],
-      "next": 1798639269
+      "next": 1798639571
     },
     "www.rba.gov.au": {
       "expires": 1798652770,
@@ -2633,7 +2633,7 @@
         "Disallow: /search/",
         "Disallow: /s/"
       ],
-      "next": 1798639271
+      "next": 1798639573
     },
     "www.ruby-lang.org": {
       "expires": 1798653994,
@@ -2643,7 +2643,7 @@
         "",
         "Sitemap: https://www.ruby-lang.org/sitemap.xml"
       ],
-      "next": 1798639277
+      "next": 1798639580
     },
     "www.schneier.com": {
       "expires": 1798651869,
@@ -2665,7 +2665,7 @@
         "",
         "Sitemap: https://www.schneier.com/sitemap_index.xml"
       ],
-      "next": 1798639270
+      "next": 1798639572
     },
     "www.startupdaily.net": {
       "expires": 1798657267,
@@ -2715,7 +2715,7 @@
         "",
         "Sitemap: https://www.startupdaily.net/sitemap_index.xml"
       ],
-      "next": 1798639265
+      "next": 1798639566
     },
     "www.ycombinator.com": {
       "expires": 1798653981,
@@ -2737,7 +2737,7 @@
         "User-Agent: LinkedInBot",
         "Allow: /verify/*"
       ],
-      "next": 1798639261
+      "next": 1798639561
     },
     "zfnd.org": {
       "expires": 1798651271,
@@ -2747,7 +2747,7 @@
         "",
         "Sitemap: https://zfnd.org/sitemap.xml"
       ],
-      "next": 1798639270
+      "next": 1798639572
     }
   },
   "last_post_at": 1797414804.895449,
