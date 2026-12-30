@@ -2888,6 +2888,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "AI & Agents",
     "Startups & Funding",
     "Cybersecurity & Cloud",
     "AI & Agents",
@@ -2904,10 +2905,10 @@
     "AI & Agents",
     "Web3 & Digital Assets",
     "Policy & Regulation",
-    "AI & Agents",
     "AI & Agents"
   ],
   "recent_sources": [
+    "SiliconANGLE",
     "Startup Daily",
     "NCSC UK",
     "SiliconANGLE",
@@ -2924,8 +2925,7 @@
     "Decrypt",
     "Decrypt",
     "Federal Reserve",
-    "Decrypt",
-    "Google AI"
+    "Decrypt"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -3887,9 +3887,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798674058,
       "feed": "https://siliconangle.com/feed/",
@@ -3898,7 +3898,30 @@
       "importance": 31,
       "investors": null,
       "legacy_id": "2eae3c8b0bbf42656721fa206e3f8d59997953bf82ad1902f8c1471a743db310",
+      "public_post": {
+        "digest": "49c105a38f23f52246568037288befcfea719c5949616b4822e407cd2cb91e3c",
+        "headline": "Report: SpaceX suspended employees’ access to Anthropic models over AI distillation",
+        "headline_link": true,
+        "score": 51,
+        "source": "SiliconANGLE",
+        "summary": "The linked coverage focuses on artificial intelligence."
+      },
       "published": 1798673836,
+      "receipts": {
+        "channel": {
+          "message_id": 1049,
+          "sent_at": 1798674078
+        },
+        "community": {
+          "message_id": 3166,
+          "sent_at": 1798674074
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1587978936627892349,
+          "sent_at": 1798674082
+        }
+      },
       "related": [],
       "source": "SiliconANGLE",
       "stage": null,
