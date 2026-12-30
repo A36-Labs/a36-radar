@@ -2888,6 +2888,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "AI & Agents",
     "Startups & Funding",
     "Web3 & Digital Assets",
     "Policy & Regulation",
@@ -2904,10 +2905,10 @@
     "Open Source & DevTools",
     "Web3 & Digital Assets",
     "Frontier Tech",
-    "Web3 & Digital Assets",
-    "Startups & Funding"
+    "Web3 & Digital Assets"
   ],
   "recent_sources": [
+    "SiliconANGLE",
     "Crunchbase News",
     "Decrypt",
     "SiliconANGLE",
@@ -2924,8 +2925,7 @@
     "PostgreSQL",
     "Decrypt",
     "NASA News",
-    "Decrypt",
-    "Crunchbase News"
+    "Decrypt"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -6272,9 +6272,9 @@
       "company": "Entrust",
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798647986,
       "feed": "https://siliconangle.com/feed/",
@@ -6283,7 +6283,30 @@
       "importance": 71,
       "investors": null,
       "legacy_id": "3f35f7e6b473a569db9874c3268071df3b1540ffaef80691873bb40b87f79878",
+      "public_post": {
+        "digest": "04fcb3c61f8248429d906dea92b1925bd05229fb135a95f36262df44edf1c895",
+        "headline": "Entrust acquires PlainID to build enterprise trust layer for AI agents",
+        "headline_link": true,
+        "score": 90,
+        "source": "SiliconANGLE",
+        "summary": "To address the growing number of artificial intelligence agents, Entrust Corp., a global leader in identity-centric security, Tueday announced it has acquired PlainID Ltd., an enterprise-scale authorization platform for policy-based access controls."
+      },
       "published": 1798640703,
+      "receipts": {
+        "channel": {
+          "message_id": 1041,
+          "sent_at": 1798647999
+        },
+        "community": {
+          "message_id": 3156,
+          "sent_at": 1798647995
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1587869552291880960,
+          "sent_at": 1798648002
+        }
+      },
       "related": [],
       "source": "SiliconANGLE",
       "stage": null,
