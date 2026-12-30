@@ -2888,6 +2888,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Frontier Tech",
     "Web3 & Digital Assets",
     "Web3 & Digital Assets",
     "AI & Agents",
@@ -2904,10 +2905,10 @@
     "AI & Agents",
     "Frontier Tech",
     "Web3 & Digital Assets",
-    "Open Source & DevTools",
-    "Web3 & Digital Assets"
+    "Open Source & DevTools"
   ],
   "recent_sources": [
+    "NASA News",
     "Decrypt",
     "Decrypt",
     "SiliconANGLE",
@@ -2924,8 +2925,7 @@
     "Google AI",
     "SiliconANGLE",
     "Zcash Foundation",
-    "PostgreSQL",
-    "Decrypt"
+    "PostgreSQL"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -3575,9 +3575,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798659366,
       "feed": "https://www.nasa.gov/news-release/feed/",
@@ -3586,7 +3586,30 @@
       "importance": 36,
       "investors": null,
       "legacy_id": "bb393eaa44c3e46f817f47cb06c89ca1c7a516f61b19b127a3871e221243a238",
+      "public_post": {
+        "digest": "9711fc89d40ea966b66d621a48e98a69f6773fdc9585be200444a974b8c2271e",
+        "headline": "NASA’s Artemis III Short Stack Tanking Test Countdown Explained",
+        "headline_link": true,
+        "score": 56,
+        "source": "NASA News",
+        "summary": "Before the Artemis III mission sends NASA astronauts Randy Bresnik, Andre Douglas, Frank Rubio and ESA (European Space Agency) astronaut Luca Parmitano to test a series of rendezvous and docking objectives in low Earth orbit with test versions of commercial human landing systems, the launch team…"
+      },
       "published": 1798658499,
+      "receipts": {
+        "channel": {
+          "message_id": 1044,
+          "sent_at": 1798659382
+        },
+        "community": {
+          "message_id": 3160,
+          "sent_at": 1798659378
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1587917299074072576,
+          "sent_at": 1798659386
+        }
+      },
       "related": [],
       "source": "NASA News",
       "stage": null,
