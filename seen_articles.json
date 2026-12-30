@@ -2888,6 +2888,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Cybersecurity & Cloud",
     "AI & Agents",
     "Web3 & Digital Assets",
     "Frontier Tech",
@@ -2904,10 +2905,10 @@
     "Policy & Regulation",
     "AI & Agents",
     "AI & Agents",
-    "AI & Agents",
-    "Frontier Tech"
+    "AI & Agents"
   ],
   "recent_sources": [
+    "NCSC UK",
     "SiliconANGLE",
     "Tezos",
     "NASA News",
@@ -2924,8 +2925,7 @@
     "Federal Reserve",
     "Decrypt",
     "Google AI",
-    "Google AI",
-    "SiliconANGLE"
+    "Google AI"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -4345,9 +4345,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798668666,
       "feed": "https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml",
@@ -4356,7 +4356,30 @@
       "importance": 41,
       "investors": null,
       "legacy_id": "f14d3c99ffb094d5deade5fb226b5bb9fdb9ab7fa7a0170d04e6cb379230cea1",
+      "public_post": {
+        "digest": "1590f1ad68517c73a70d869ceaaef25de3c5920e4830bc6803ed063bbbb047f1",
+        "headline": "NCSC statement on algorithms requiring post-quantum cryptography migration",
+        "headline_link": true,
+        "score": 53,
+        "source": "NCSC UK",
+        "summary": "NCSC CEO Richard Horne reinforces the importance of urgent action on post-quantum cryptography migration following an update from US advisory."
+      },
       "published": 1798632000,
+      "receipts": {
+        "channel": {
+          "message_id": 1047,
+          "sent_at": 1798668682
+        },
+        "community": {
+          "message_id": 3164,
+          "sent_at": 1798668678
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1587956302607556628,
+          "sent_at": 1798668686
+        }
+      },
       "related": [],
       "source": "NCSC UK",
       "stage": null,
