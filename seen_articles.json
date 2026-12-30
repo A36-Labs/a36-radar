@@ -2899,6 +2899,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Policy & Regulation",
     "Startups & Funding",
     "AI & Agents",
     "Web3 & Digital Assets",
@@ -2915,10 +2916,10 @@
     "Startups & Funding",
     "Frontier Tech",
     "Startups & Funding",
-    "Markets, IPOs & M&A",
-    "Startups & Funding"
+    "Markets, IPOs & M&A"
   ],
   "recent_sources": [
+    "SiliconANGLE",
     "SiliconANGLE",
     "Decrypt",
     "Decrypt",
@@ -2935,8 +2936,7 @@
     "Crunchbase News",
     "NASA News",
     "Disrupt Africa",
-    "NASA News",
-    "Sifted"
+    "NASA News"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -3425,9 +3425,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798593666,
       "feed": "https://siliconangle.com/feed/",
@@ -3436,7 +3436,30 @@
       "importance": 36,
       "investors": null,
       "legacy_id": "be61be68a4a8d11be37f2da2c2e9851abbdf18c2719355ed223660a54d87dc17",
+      "public_post": {
+        "digest": "29d15d758d3e910516fd6202d949a61a62002554945726536e560db9d523bb71",
+        "headline": "SpaceX seeks regulatory approval for new lunar satellite constellation",
+        "headline_link": true,
+        "score": 56,
+        "source": "SiliconANGLE",
+        "summary": "The linked coverage focuses on public policy and regulation."
+      },
       "published": 1798593511,
+      "receipts": {
+        "channel": {
+          "message_id": 1037,
+          "sent_at": 1798593682
+        },
+        "community": {
+          "message_id": 3149,
+          "sent_at": 1798593678
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1587641730050826416,
+          "sent_at": 1798593685
+        }
+      },
       "related": [],
       "source": "SiliconANGLE",
       "stage": null,
