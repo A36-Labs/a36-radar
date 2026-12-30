@@ -2888,6 +2888,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Web3 & Digital Assets",
     "Frontier Tech",
     "Web3 & Digital Assets",
     "Web3 & Digital Assets",
@@ -2904,10 +2905,10 @@
     "AI & Agents",
     "AI & Agents",
     "Frontier Tech",
-    "Web3 & Digital Assets",
-    "Open Source & DevTools"
+    "Web3 & Digital Assets"
   ],
   "recent_sources": [
+    "Tezos",
     "NASA News",
     "Decrypt",
     "Decrypt",
@@ -2924,8 +2925,7 @@
     "Google AI",
     "Google AI",
     "SiliconANGLE",
-    "Zcash Foundation",
-    "PostgreSQL"
+    "Zcash Foundation"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -5851,9 +5851,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798663273,
       "feed": "https://spotlight.tezos.com/feed.xml",
@@ -5862,7 +5862,30 @@
       "importance": 41,
       "investors": null,
       "legacy_id": "8859cf5b201f0cfe85ce611dffbb410c5e4db6d9c297775d59046fbe3d3693bd",
+      "public_post": {
+        "digest": "c8147e5839db193a7c55695036d182e37ec146d4ff2d347ba866e3301c298f5d",
+        "headline": "Vienna A or Vienna B? Breaking Down Tezos' 22nd Protocol Upgrade Proposals",
+        "headline_link": true,
+        "score": 61,
+        "source": "Tezos",
+        "summary": "A look at the proposed changes, how they will help protect our funds against quantum and AI threats, and the difference between the two proposals."
+      },
       "published": 1798663020,
+      "receipts": {
+        "channel": {
+          "message_id": 1045,
+          "sent_at": 1798663285
+        },
+        "community": {
+          "message_id": 3161,
+          "sent_at": 1798663281
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1587933666519158904,
+          "sent_at": 1798663288
+        }
+      },
       "related": [],
       "source": "Tezos",
       "stage": null,
