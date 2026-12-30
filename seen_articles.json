@@ -2888,6 +2888,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "AI & Agents",
     "Web3 & Digital Assets",
     "Frontier Tech",
     "Web3 & Digital Assets",
@@ -2904,10 +2905,10 @@
     "AI & Agents",
     "AI & Agents",
     "AI & Agents",
-    "Frontier Tech",
-    "Web3 & Digital Assets"
+    "Frontier Tech"
   ],
   "recent_sources": [
+    "SiliconANGLE",
     "Tezos",
     "NASA News",
     "Decrypt",
@@ -2924,8 +2925,7 @@
     "Decrypt",
     "Google AI",
     "Google AI",
-    "SiliconANGLE",
-    "Zcash Foundation"
+    "SiliconANGLE"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -3475,9 +3475,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798665069,
       "feed": "https://siliconangle.com/feed/",
@@ -3486,7 +3486,30 @@
       "importance": 31,
       "investors": null,
       "legacy_id": "3db9b18521a1c723c909c05f72897ff07bb98203346538385fbeca1e45ad296e",
+      "public_post": {
+        "digest": "0f8cfb87415e60c4102ab401ce96a7896db2a60909e696ccda42b1d1bba2b3e9",
+        "headline": "Oracle reportedly borrowing up to $15.7B from Broadcom to buy OpenAI chips",
+        "headline_link": true,
+        "score": 51,
+        "source": "SiliconANGLE",
+        "summary": "The linked coverage focuses on artificial intelligence."
+      },
       "published": 1798664916,
+      "receipts": {
+        "channel": {
+          "message_id": 1046,
+          "sent_at": 1798665082
+        },
+        "community": {
+          "message_id": 3162,
+          "sent_at": 1798665079
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1587941206791561256,
+          "sent_at": 1798665086
+        }
+      },
       "related": [],
       "source": "SiliconANGLE",
       "stage": null,
