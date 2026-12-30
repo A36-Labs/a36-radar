@@ -2888,6 +2888,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Startups & Funding",
     "Web3 & Digital Assets",
     "Policy & Regulation",
     "Policy & Regulation",
@@ -2904,10 +2905,10 @@
     "Web3 & Digital Assets",
     "Frontier Tech",
     "Web3 & Digital Assets",
-    "Startups & Funding",
-    "Frontier Tech"
+    "Startups & Funding"
   ],
   "recent_sources": [
+    "Crunchbase News",
     "Decrypt",
     "SiliconANGLE",
     "SiliconANGLE",
@@ -2924,8 +2925,7 @@
     "Decrypt",
     "NASA News",
     "Decrypt",
-    "Crunchbase News",
-    "NASA News"
+    "Crunchbase News"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -5585,9 +5585,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798632662,
       "feed": "https://news.crunchbase.com/feed/",
@@ -5596,7 +5596,30 @@
       "importance": 77,
       "investors": null,
       "legacy_id": "c55ce7c48f06d66c07ea45921fad74170af3d5664abd70c439bd7efd65ee4856",
+      "public_post": {
+        "digest": "1ec5dc21368ec870928db94e5341a6536b7ec107eee371cf33d51189f05c4801",
+        "headline": "Billion-Dollar Startup Acquisitions Surge As AI And Biotech Fuel M&A Boom",
+        "headline_link": true,
+        "score": 97,
+        "source": "Crunchbase News",
+        "summary": "Through mid-December, 73 venture-backed private companies worldwide had agreed to be acquired this year at valuations of $1 billion or more, per Crunchbase data."
+      },
       "published": 1798632035,
+      "receipts": {
+        "channel": {
+          "message_id": 1040,
+          "sent_at": 1798632683
+        },
+        "community": {
+          "message_id": 3153,
+          "sent_at": 1798632679
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1587805314600927382,
+          "sent_at": 1798632687
+        }
+      },
       "related": [],
       "source": "Crunchbase News",
       "stage": null,
