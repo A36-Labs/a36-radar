@@ -2899,6 +2899,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Web3 & Digital Assets",
     "Policy & Regulation",
     "Policy & Regulation",
     "Startups & Funding",
@@ -2915,10 +2916,10 @@
     "Frontier Tech",
     "Web3 & Digital Assets",
     "Startups & Funding",
-    "Frontier Tech",
-    "Startups & Funding"
+    "Frontier Tech"
   ],
   "recent_sources": [
+    "Decrypt",
     "SiliconANGLE",
     "SiliconANGLE",
     "SiliconANGLE",
@@ -2935,8 +2936,7 @@
     "NASA News",
     "Decrypt",
     "Crunchbase News",
-    "NASA News",
-    "Disrupt Africa"
+    "NASA News"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -3325,9 +3325,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798628762,
       "feed": "https://decrypt.co/feed",
@@ -3336,7 +3336,30 @@
       "importance": 33,
       "investors": null,
       "legacy_id": "631bd7f3081e91e30e196a3e8451ea53b14e617623ea002add9b312718d70820",
+      "public_post": {
+        "digest": "308ddca5a888fe14fd02eadb964381e6e38f3a0589a6ca260dd896ad977e9593",
+        "headline": "The Year in Crypto ETFs 2026: Wall Street Built More Doors as Investors Headed for the Exits",
+        "headline_link": true,
+        "score": 53,
+        "source": "Decrypt",
+        "summary": "Morgan Stanley, BlackRock and Bitwise all launched new crypto funds this year."
+      },
       "published": 1798628463,
+      "receipts": {
+        "channel": {
+          "message_id": 1039,
+          "sent_at": 1798628780
+        },
+        "community": {
+          "message_id": 3152,
+          "sent_at": 1798628776
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1587788942260969482,
+          "sent_at": 1798628783
+        }
+      },
       "related": [],
       "source": "Decrypt",
       "stage": null,
