@@ -2888,6 +2888,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Startups & Funding",
     "Cybersecurity & Cloud",
     "AI & Agents",
     "Web3 & Digital Assets",
@@ -2904,10 +2905,10 @@
     "Web3 & Digital Assets",
     "Policy & Regulation",
     "AI & Agents",
-    "AI & Agents",
     "AI & Agents"
   ],
   "recent_sources": [
+    "Startup Daily",
     "NCSC UK",
     "SiliconANGLE",
     "Tezos",
@@ -2924,7 +2925,6 @@
     "Decrypt",
     "Federal Reserve",
     "Decrypt",
-    "Google AI",
     "Google AI"
   ],
   "recent_titles": [
@@ -3682,9 +3682,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798672874,
       "feed": "https://www.startupdaily.net/feed/",
@@ -3693,7 +3693,30 @@
       "importance": 31,
       "investors": null,
       "legacy_id": "d9e072eda7aa7eccbc9dccf5f1bd717bbcbf6eb952a2432d0459b7d2b69c381c",
+      "public_post": {
+        "digest": "3a893e462c2fcad14c58ea363815b2ccdb50c51e1806d4517719b6076a2525e4",
+        "headline": "Kiwi startup Vessev unveils 42-seat electric ferry for Hobart and Sydney",
+        "headline_link": true,
+        "score": 51,
+        "source": "Startup Daily",
+        "summary": "Blackbird-backed Kiwi startup Vessev has found room for another dozen passengers on the electric hydrofoil ferries it’s designing for Hobart and Sydney."
+      },
       "published": 1798672800,
+      "receipts": {
+        "channel": {
+          "message_id": 1048,
+          "sent_at": 1798672889
+        },
+        "community": {
+          "message_id": 3165,
+          "sent_at": 1798672885
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1587973949155844116,
+          "sent_at": 1798672892
+        }
+      },
       "related": [],
       "source": "Startup Daily",
       "stage": null,
