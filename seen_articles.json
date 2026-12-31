@@ -2910,6 +2910,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Web3 & Digital Assets",
     "Startups & Funding",
     "Frontier Tech",
     "Startups & Funding",
@@ -2926,10 +2927,10 @@
     "Cybersecurity & Cloud",
     "AI & Agents",
     "Web3 & Digital Assets",
-    "Frontier Tech",
-    "Web3 & Digital Assets"
+    "Frontier Tech"
   ],
   "recent_sources": [
+    "Decrypt",
     "TechCabal",
     "NASA News",
     "TechCabal",
@@ -2946,8 +2947,7 @@
     "NCSC UK",
     "SiliconANGLE",
     "Tezos",
-    "NASA News",
-    "Decrypt"
+    "NASA News"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -6641,9 +6641,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798733160,
       "feed": "https://decrypt.co/feed",
@@ -6652,7 +6652,30 @@
       "importance": 28,
       "investors": null,
       "legacy_id": "6f400a863bb5dba157b95e0d47a365b2c60807222963aa09089ad562ed90ae68",
+      "public_post": {
+        "digest": "43a27af3eca65e16218fa4db59fb1465f0a3445047f6cda26f58721c9237ce1e",
+        "headline": "How AI and Quantum Fears Crashed Bitcoin in 2026",
+        "headline_link": true,
+        "score": 48,
+        "source": "Decrypt",
+        "summary": "In one week in December, a government warning and a vague disclosure from AI labs sent Bitcoin below $50,000."
+      },
       "published": 1798732863,
+      "receipts": {
+        "channel": {
+          "message_id": 1061,
+          "sent_at": 1798733479
+        },
+        "community": {
+          "message_id": 3184,
+          "sent_at": 1798733475
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1588228084446793768,
+          "sent_at": 1798733483
+        }
+      },
       "related": [],
       "source": "Decrypt",
       "stage": null,
