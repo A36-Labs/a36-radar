@@ -2888,6 +2888,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Startups & Funding",
     "AI & Agents",
     "Web3 & Digital Assets",
     "Cybersecurity & Cloud",
@@ -2904,10 +2905,10 @@
     "Startups & Funding",
     "Startups & Funding",
     "Frontier Tech",
-    "AI & Agents",
-    "Startups & Funding"
+    "AI & Agents"
   ],
   "recent_sources": [
+    "SiliconANGLE",
     "SiliconANGLE",
     "Decrypt",
     "Schneier on Security",
@@ -2924,8 +2925,7 @@
     "Disrupt Africa",
     "Sifted",
     "SiliconANGLE",
-    "SiliconANGLE",
-    "Startup Daily"
+    "SiliconANGLE"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -6420,9 +6420,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798756574,
       "feed": "https://siliconangle.com/feed/",
@@ -6431,7 +6431,30 @@
       "importance": 26,
       "investors": null,
       "legacy_id": "2333984f31cabe39ff507d7b70c0892d6fbe90b668b601c1ce976f93939105b8",
+      "public_post": {
+        "digest": "9d2da8cf9f9045a7ec60f5992509c3f5f6cab7d793dfdfd557a8bec45511c630",
+        "headline": "SpaceXSI opens Grok 5 beta, claiming top results on SpaceX and Tesla engineering tests",
+        "headline_link": true,
+        "score": 46,
+        "source": "SiliconANGLE",
+        "summary": "The linked coverage focuses on startup activity and financing."
+      },
       "published": 1798756514,
+      "receipts": {
+        "channel": {
+          "message_id": 1066,
+          "sent_at": 1798756591
+        },
+        "community": {
+          "message_id": 3192,
+          "sent_at": 1798756587
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1588325022848786668,
+          "sent_at": 1798756595
+        }
+      },
       "related": [],
       "source": "SiliconANGLE",
       "stage": null,
