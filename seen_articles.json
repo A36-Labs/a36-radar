@@ -2888,6 +2888,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "AI & Agents",
     "Web3 & Digital Assets",
     "Cybersecurity & Cloud",
     "Startups & Funding",
@@ -2904,10 +2905,10 @@
     "Startups & Funding",
     "Frontier Tech",
     "AI & Agents",
-    "Startups & Funding",
-    "Cybersecurity & Cloud"
+    "Startups & Funding"
   ],
   "recent_sources": [
+    "SiliconANGLE",
     "Decrypt",
     "Schneier on Security",
     "TechCabal",
@@ -2924,8 +2925,7 @@
     "Sifted",
     "SiliconANGLE",
     "SiliconANGLE",
-    "Startup Daily",
-    "NCSC UK"
+    "Startup Daily"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -5439,9 +5439,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798751463,
       "feed": "https://siliconangle.com/feed/",
@@ -5450,7 +5450,30 @@
       "importance": 33,
       "investors": null,
       "legacy_id": "66feaf5dad53d4bb32f60ef357511da80bb728e1b162625ebf8da8cceb8c8fcc",
+      "public_post": {
+        "digest": "97b9d7bd59c701924b690cce550ae4ceb290f1758d354c9b4ec586fbbc5b1da2",
+        "headline": "Anthropic pledges to make cybersecurity ‘top priority’ in 2027 following AI lab breaches",
+        "headline_link": true,
+        "score": 53,
+        "source": "SiliconANGLE",
+        "summary": "Anthropic PBC will step up its cybersecurity efforts next year to fend off attempts to steal its artificial intelligence models’ code."
+      },
       "published": 1798751359,
+      "receipts": {
+        "channel": {
+          "message_id": 1065,
+          "sent_at": 1798751479
+        },
+        "community": {
+          "message_id": 3190,
+          "sent_at": 1798751475
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1588303580325224649,
+          "sent_at": 1798751482
+        }
+      },
       "related": [],
       "source": "SiliconANGLE",
       "stage": null,
