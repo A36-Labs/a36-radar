@@ -2889,6 +2889,7 @@
   ],
   "recent_categories": [
     "Startups & Funding",
+    "Startups & Funding",
     "AI & Agents",
     "Web3 & Digital Assets",
     "Cybersecurity & Cloud",
@@ -2904,10 +2905,10 @@
     "Frontier Tech",
     "Startups & Funding",
     "Startups & Funding",
-    "Frontier Tech",
-    "AI & Agents"
+    "Frontier Tech"
   ],
   "recent_sources": [
+    "SiliconANGLE",
     "SiliconANGLE",
     "SiliconANGLE",
     "Decrypt",
@@ -2924,7 +2925,6 @@
     "NASA News",
     "Disrupt Africa",
     "Sifted",
-    "SiliconANGLE",
     "SiliconANGLE"
   ],
   "recent_titles": [
@@ -4876,9 +4876,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798758058,
       "feed": "https://siliconangle.com/feed/",
@@ -4887,7 +4887,30 @@
       "importance": 26,
       "investors": null,
       "legacy_id": "efa96f8a779ad26fd4d619681dbb7ab875e877022cffe34876511e2f6d3c21b2",
+      "public_post": {
+        "digest": "142cfc059bbc6d6c6454064d7a1b6179ebb528cbfaccee8518e8df803a378f9b",
+        "headline": "Datadog confirms leaked employee credentials gave hackers access to partner accounts",
+        "headline_link": true,
+        "score": 46,
+        "source": "SiliconANGLE",
+        "summary": "Observability and security platform company Datadog Inc."
+      },
       "published": 1798757961,
+      "receipts": {
+        "channel": {
+          "message_id": 1067,
+          "sent_at": 1798758078
+        },
+        "community": {
+          "message_id": 3193,
+          "sent_at": 1798758074
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1588331257622958152,
+          "sent_at": 1798758081
+        }
+      },
       "related": [],
       "source": "SiliconANGLE",
       "stage": null,
