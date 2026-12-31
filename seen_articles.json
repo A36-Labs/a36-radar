@@ -2911,6 +2911,7 @@
   ],
   "recent_categories": [
     "Startups & Funding",
+    "Startups & Funding",
     "Frontier Tech",
     "AI & Agents",
     "Startups & Funding",
@@ -2926,10 +2927,10 @@
     "Policy & Regulation",
     "Policy & Regulation",
     "Startups & Funding",
-    "AI & Agents",
-    "Web3 & Digital Assets"
+    "AI & Agents"
   ],
   "recent_sources": [
+    "Disrupt Africa",
     "Sifted",
     "SiliconANGLE",
     "SiliconANGLE",
@@ -2946,7 +2947,6 @@
     "SiliconANGLE",
     "SiliconANGLE",
     "SiliconANGLE",
-    "Decrypt",
     "Decrypt"
   ],
   "recent_titles": [
@@ -4371,9 +4371,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798696870,
       "feed": "https://disruptafrica.com/feed/",
@@ -4382,7 +4382,30 @@
       "importance": 36,
       "investors": null,
       "legacy_id": "e9b3d824526ba217bafaf0a0e4f5710f4d9a950769815ad287ffd22d3683f61b",
+      "public_post": {
+        "digest": "3844ac67193a88056b124f3b423537765db3520f1f23f91e65c83926c7c16925",
+        "headline": "12 African tech startups to watch in 2027",
+        "headline_link": true,
+        "score": 56,
+        "source": "Disrupt Africa",
+        "summary": "Africa’s tech funding headlines in 2026 have been dominated by big numbers, from Spiro’s e-mobility mega-rounds to Flutterwave’s return to fundraising."
+      },
       "published": 1798696848,
+      "receipts": {
+        "channel": {
+          "message_id": 1052,
+          "sent_at": 1798696882
+        },
+        "community": {
+          "message_id": 3171,
+          "sent_at": 1798696879
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1588074586350555289,
+          "sent_at": 1798696886
+        }
+      },
       "related": [],
       "source": "Disrupt Africa",
       "stage": null,
