@@ -2888,6 +2888,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Web3 & Digital Assets",
     "Cybersecurity & Cloud",
     "Startups & Funding",
     "Web3 & Digital Assets",
@@ -2904,10 +2905,10 @@
     "Frontier Tech",
     "AI & Agents",
     "Startups & Funding",
-    "Cybersecurity & Cloud",
-    "AI & Agents"
+    "Cybersecurity & Cloud"
   ],
   "recent_sources": [
+    "Decrypt",
     "Schneier on Security",
     "TechCabal",
     "Decrypt",
@@ -2924,8 +2925,7 @@
     "SiliconANGLE",
     "SiliconANGLE",
     "Startup Daily",
-    "NCSC UK",
-    "SiliconANGLE"
+    "NCSC UK"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -5748,9 +5748,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798740354,
       "feed": "https://decrypt.co/feed",
@@ -5759,7 +5759,30 @@
       "importance": 32,
       "investors": null,
       "legacy_id": "dbcef6cf7984bf619eeebe28725f1a497ac1f29109136c689dbec06d96d21593",
+      "public_post": {
+        "digest": "4a2a3eb447e6aaa40e478824f0208bbc4b09990ef64ee506f4113d39259809ab",
+        "headline": "Out of Crypto, Into AI: Why Treasury Firms Swapped Tokens for Data Centers",
+        "headline_link": true,
+        "score": 52,
+        "source": "Decrypt",
+        "summary": "In 2026, crypto treasury companies and Bitcoin miners sold billions of dollars in tokens to chase AI."
+      },
       "published": 1798740063,
+      "receipts": {
+        "channel": {
+          "message_id": 1064,
+          "sent_at": 1798740376
+        },
+        "community": {
+          "message_id": 3187,
+          "sent_at": 1798740372
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1588257010829230202,
+          "sent_at": 1798740379
+        }
+      },
       "related": [],
       "source": "Decrypt",
       "stage": null,
