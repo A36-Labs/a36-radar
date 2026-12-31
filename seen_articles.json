@@ -2910,6 +2910,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Web3 & Digital Assets",
     "Startups & Funding",
     "Policy & Regulation",
     "Policy & Regulation",
@@ -2926,10 +2927,10 @@
     "Web3 & Digital Assets",
     "Web3 & Digital Assets",
     "AI & Agents",
-    "Startups & Funding",
-    "Web3 & Digital Assets"
+    "Startups & Funding"
   ],
   "recent_sources": [
+    "Decrypt",
     "TechCabal",
     "BIS Speeches",
     "BIS Speeches",
@@ -2946,8 +2947,7 @@
     "Decrypt",
     "Decrypt",
     "SiliconANGLE",
-    "Crunchbase News",
-    "Decrypt"
+    "Crunchbase News"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -5477,9 +5477,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798725958,
       "feed": "https://decrypt.co/feed",
@@ -5488,7 +5488,30 @@
       "importance": 28,
       "investors": null,
       "legacy_id": "25562472ec27f26165e2f7f6471da8619bfabfb13e96200d60ce12d1f143add8",
+      "public_post": {
+        "digest": "d86f9b419544ff8b17ad365799cb66b71350786a568028db654cc7707715ab9a",
+        "headline": "Crypto Crystal Ball 2027: Will Congress Ever Pass the Clarity Act?",
+        "headline_link": true,
+        "score": 48,
+        "source": "Decrypt",
+        "summary": "Experts say a crypto market structure bill could still pass in a Democrat-controlled Congress, but it'll have to start from scratch."
+      },
       "published": 1798725662,
+      "receipts": {
+        "channel": {
+          "message_id": 1057,
+          "sent_at": 1798725976
+        },
+        "community": {
+          "message_id": 3179,
+          "sent_at": 1798725972
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1588196614093406339,
+          "sent_at": 1798725980
+        }
+      },
       "related": [],
       "source": "Decrypt",
       "stage": null,
