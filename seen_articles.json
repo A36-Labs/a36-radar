@@ -2911,6 +2911,7 @@
   ],
   "recent_categories": [
     "Policy & Regulation",
+    "Policy & Regulation",
     "Frontier Tech",
     "Startups & Funding",
     "Startups & Funding",
@@ -2926,10 +2927,10 @@
     "AI & Agents",
     "Startups & Funding",
     "Web3 & Digital Assets",
-    "Policy & Regulation",
     "Policy & Regulation"
   ],
   "recent_sources": [
+    "BIS Speeches",
     "BIS Speeches",
     "NASA News",
     "Disrupt Africa",
@@ -2946,7 +2947,6 @@
     "SiliconANGLE",
     "Crunchbase News",
     "Decrypt",
-    "SiliconANGLE",
     "SiliconANGLE"
   ],
   "recent_titles": [
@@ -6291,9 +6291,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798708580,
       "feed": "https://www.bis.org/doclist/cbspeeches.rss",
@@ -6302,7 +6302,30 @@
       "importance": 46,
       "investors": null,
       "legacy_id": "f72b28dd34aebc5e7a6cabb7735a8dd297b46d16afa32a600a256cda8b226db0",
+      "public_post": {
+        "digest": "b66e5a72df2410e96bb47194b7dca1cac8416c54145ed96fa3ec25e7d05e353e",
+        "headline": "Opening remarks - Policy Roundtable “A discussion with federal and state financial regulators and industry leaders”",
+        "headline_link": true,
+        "score": 59,
+        "source": "BIS Speeches",
+        "summary": "The linked coverage focuses on public policy and regulation."
+      },
       "published": 1798675200,
+      "receipts": {
+        "channel": {
+          "message_id": 1055,
+          "sent_at": 1798708599
+        },
+        "community": {
+          "message_id": 3175,
+          "sent_at": 1798708595
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1588123728699588660,
+          "sent_at": 1798708603
+        }
+      },
       "related": [],
       "source": "BIS Speeches",
       "stage": null,
