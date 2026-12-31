@@ -2910,6 +2910,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Frontier Tech",
     "Startups & Funding",
     "Web3 & Digital Assets",
     "Startups & Funding",
@@ -2926,10 +2927,10 @@
     "Web3 & Digital Assets",
     "Frontier Tech",
     "Web3 & Digital Assets",
-    "Web3 & Digital Assets",
-    "AI & Agents"
+    "Web3 & Digital Assets"
   ],
   "recent_sources": [
+    "NASA News",
     "TechCabal",
     "Decrypt",
     "TechCabal",
@@ -2946,8 +2947,7 @@
     "Tezos",
     "NASA News",
     "Decrypt",
-    "Decrypt",
-    "SiliconANGLE"
+    "Decrypt"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -4787,9 +4787,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798731658,
       "feed": "https://www.nasa.gov/news-release/feed/",
@@ -4798,7 +4798,30 @@
       "importance": 38,
       "investors": null,
       "legacy_id": "6dc0398eaf92c21d5fbfbc728ee0c398db2a21ecdd96b7ed5bc09687e5cbf1c3",
+      "public_post": {
+        "digest": "9e4ddf9ab04662ba4a5692fcecb18a4a8cfe9362581ae47ce88e778a45a972cf",
+        "headline": "Artemis III SLS Short Stack Rolls Out",
+        "headline_link": true,
+        "score": 58,
+        "source": "NASA News",
+        "summary": "The linked coverage focuses on emerging science and technology."
+      },
       "published": 1798731500,
+      "receipts": {
+        "channel": {
+          "message_id": 1059,
+          "sent_at": 1798731675
+        },
+        "community": {
+          "message_id": 3182,
+          "sent_at": 1798731671
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1588220514760138820,
+          "sent_at": 1798731678
+        }
+      },
       "related": [],
       "source": "NASA News",
       "stage": null,
