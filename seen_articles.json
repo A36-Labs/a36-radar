@@ -2910,6 +2910,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Frontier Tech",
     "Startups & Funding",
     "Startups & Funding",
     "Frontier Tech",
@@ -2926,10 +2927,10 @@
     "Web3 & Digital Assets",
     "Policy & Regulation",
     "Policy & Regulation",
-    "Startups & Funding",
-    "AI & Agents"
+    "Startups & Funding"
   ],
   "recent_sources": [
+    "NASA News",
     "Disrupt Africa",
     "Sifted",
     "SiliconANGLE",
@@ -2946,8 +2947,7 @@
     "Decrypt",
     "SiliconANGLE",
     "SiliconANGLE",
-    "SiliconANGLE",
-    "Decrypt"
+    "SiliconANGLE"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -5879,9 +5879,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798697179,
       "feed": "https://www.nasa.gov/news-release/feed/",
@@ -5890,7 +5890,30 @@
       "importance": 36,
       "investors": null,
       "legacy_id": "b01d1c7dbf813634f04b3f76f49dec7c38b5550d94cec9346bda0f1cb19c4a58",
+      "public_post": {
+        "digest": "962e64f9dadbf8c39e7a964f224ce36fb44c764e7282da0c34da7c75ae724421",
+        "headline": "APOD: 2026 December 31 – A Year of Launches",
+        "headline_link": true,
+        "score": 56,
+        "source": "NASA News",
+        "summary": "The linked coverage focuses on emerging science and technology."
+      },
       "published": 1798693500,
+      "receipts": {
+        "channel": {
+          "message_id": 1053,
+          "sent_at": 1798697196
+        },
+        "community": {
+          "message_id": 3172,
+          "sent_at": 1798697192
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1588075902741520535,
+          "sent_at": 1798697200
+        }
+      },
       "related": [],
       "source": "NASA News",
       "stage": null,
