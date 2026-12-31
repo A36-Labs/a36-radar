@@ -2910,6 +2910,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Startups & Funding",
     "Web3 & Digital Assets",
     "Startups & Funding",
     "Frontier Tech",
@@ -2926,10 +2927,10 @@
     "Startups & Funding",
     "Cybersecurity & Cloud",
     "AI & Agents",
-    "Web3 & Digital Assets",
-    "Frontier Tech"
+    "Web3 & Digital Assets"
   ],
   "recent_sources": [
+    "TechCabal",
     "Decrypt",
     "TechCabal",
     "NASA News",
@@ -2946,8 +2947,7 @@
     "Startup Daily",
     "NCSC UK",
     "SiliconANGLE",
-    "Tezos",
-    "NASA News"
+    "Tezos"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -4945,9 +4945,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798736760,
       "feed": "https://techcabal.com/feed/",
@@ -4956,7 +4956,30 @@
       "importance": 36,
       "investors": null,
       "legacy_id": "287d6546406d1ef13d510d3dae86a61c45d39f4f7dce0850264ad8fe25c686dc",
+      "public_post": {
+        "digest": "f51e38f85a5e49912c28be4ad7e1ba677a8e10b0d5d1c5a176255698642e9a38",
+        "headline": "Why Africa’s startup funding system needs angel investors to take the first risk",
+        "headline_link": true,
+        "score": 54,
+        "source": "TechCabal",
+        "summary": "A Briter Intelligence report found that 56% of disclosed angel investors deals involving African startups were in a company's first recorded funding round."
+      },
       "published": 1798727682,
+      "receipts": {
+        "channel": {
+          "message_id": 1062,
+          "sent_at": 1798736779
+        },
+        "community": {
+          "message_id": 3185,
+          "sent_at": 1798736775
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1588241924177924196,
+          "sent_at": 1798736783
+        }
+      },
       "related": [],
       "source": "TechCabal",
       "stage": null,
