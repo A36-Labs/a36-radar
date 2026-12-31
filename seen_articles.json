@@ -2899,6 +2899,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Frontier Tech",
     "AI & Agents",
     "Startups & Funding",
     "Cybersecurity & Cloud",
@@ -2915,10 +2916,10 @@
     "Startups & Funding",
     "AI & Agents",
     "Web3 & Digital Assets",
-    "Policy & Regulation",
-    "AI & Agents"
+    "Policy & Regulation"
   ],
   "recent_sources": [
+    "SiliconANGLE",
     "SiliconANGLE",
     "Startup Daily",
     "NCSC UK",
@@ -2935,8 +2936,7 @@
     "SiliconANGLE",
     "Decrypt",
     "Decrypt",
-    "Federal Reserve",
-    "Decrypt"
+    "Federal Reserve"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -4861,9 +4861,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798680064,
       "feed": "https://siliconangle.com/feed/",
@@ -4872,7 +4872,30 @@
       "importance": 31,
       "investors": null,
       "legacy_id": "0a21daab748a5434f4d7268fe1df225653e7564c8f9beb35270781fab7b0bfdb",
+      "public_post": {
+        "digest": "0eca2e1b322417c53d1ccd9bbfa46122c349bc12a6cc03fd1486ff01304b50c9",
+        "headline": "Russia reportedly threatened to target Starlink satellites over drone strikes",
+        "headline_link": true,
+        "score": 51,
+        "source": "SiliconANGLE",
+        "summary": "Senior Kremlin officials privately warned Space Exploration Technologies Corp."
+      },
       "published": 1798679864,
+      "receipts": {
+        "channel": {
+          "message_id": 1050,
+          "sent_at": 1798680086
+        },
+        "community": {
+          "message_id": 3168,
+          "sent_at": 1798680082
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1588004134509092988,
+          "sent_at": 1798680090
+        }
+      },
       "related": [],
       "source": "SiliconANGLE",
       "stage": null,
