@@ -2910,6 +2910,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Cybersecurity & Cloud",
     "Startups & Funding",
     "Web3 & Digital Assets",
     "Startups & Funding",
@@ -2926,10 +2927,10 @@
     "AI & Agents",
     "Startups & Funding",
     "Cybersecurity & Cloud",
-    "AI & Agents",
-    "Web3 & Digital Assets"
+    "AI & Agents"
   ],
   "recent_sources": [
+    "Schneier on Security",
     "TechCabal",
     "Decrypt",
     "TechCabal",
@@ -2946,8 +2947,7 @@
     "SiliconANGLE",
     "Startup Daily",
     "NCSC UK",
-    "SiliconANGLE",
-    "Tezos"
+    "SiliconANGLE"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -5667,9 +5667,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798736767,
       "feed": "https://www.schneier.com/feed/atom/",
@@ -5678,7 +5678,30 @@
       "importance": 26,
       "investors": null,
       "legacy_id": "d721958d534cdd23474752cee6ac6e27730db8fef0f4c1fe668e703b993e880e",
+      "public_post": {
+        "digest": "c2b880dfaef8551354552cdfafee195470ce914ccac54cc853fc63c4a1e1c737",
+        "headline": "Dutch Court Bans Meta Smart Glasses",
+        "headline_link": true,
+        "score": 46,
+        "source": "Schneier on Security",
+        "summary": "A Dutch court banned Meta’s smart glasses in Netherlands on privacy grounds."
+      },
       "published": 1798736589,
+      "receipts": {
+        "channel": {
+          "message_id": 1063,
+          "sent_at": 1798737079
+        },
+        "community": {
+          "message_id": 3186,
+          "sent_at": 1798737075
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1588243182359945408,
+          "sent_at": 1798737082
+        }
+      },
       "related": [],
       "source": "Schneier on Security",
       "stage": null,
