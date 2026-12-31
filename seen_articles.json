@@ -2910,6 +2910,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Startups & Funding",
     "Policy & Regulation",
     "Policy & Regulation",
     "Frontier Tech",
@@ -2926,10 +2927,10 @@
     "Web3 & Digital Assets",
     "AI & Agents",
     "Startups & Funding",
-    "Web3 & Digital Assets",
-    "Policy & Regulation"
+    "Web3 & Digital Assets"
   ],
   "recent_sources": [
+    "TechCabal",
     "BIS Speeches",
     "BIS Speeches",
     "NASA News",
@@ -2946,8 +2947,7 @@
     "Decrypt",
     "SiliconANGLE",
     "Crunchbase News",
-    "Decrypt",
-    "SiliconANGLE"
+    "Decrypt"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -5682,9 +5682,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798718767,
       "feed": "https://techcabal.com/feed/",
@@ -5693,7 +5693,30 @@
       "importance": 26,
       "investors": null,
       "legacy_id": "8c501ba715e3dfdcd89925a1818aab71f41c16763fc3fd996b80f6511aec90ef",
+      "public_post": {
+        "digest": "3b6611ce3d925817cc6358b61167541f72c2420af1fbd9ceb8dc95e76efd58a4",
+        "headline": "Kenya wants to know what makes its mobile money market hard to compete in",
+        "headline_link": true,
+        "score": 46,
+        "source": "TechCabal",
+        "summary": "The Competition Authority of Kenya will examine bundling, switching costs, infrastructure access and whether stablecoins compete with mobile wallets."
+      },
       "published": 1798716071,
+      "receipts": {
+        "channel": {
+          "message_id": 1056,
+          "sent_at": 1798718781
+        },
+        "community": {
+          "message_id": 3176,
+          "sent_at": 1798718778
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1588166437334286386,
+          "sent_at": 1798718785
+        }
+      },
       "related": [],
       "source": "TechCabal",
       "stage": null,
