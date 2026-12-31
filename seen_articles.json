@@ -2910,6 +2910,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Policy & Regulation",
     "Frontier Tech",
     "Startups & Funding",
     "Startups & Funding",
@@ -2926,10 +2927,10 @@
     "Startups & Funding",
     "Web3 & Digital Assets",
     "Policy & Regulation",
-    "Policy & Regulation",
-    "Startups & Funding"
+    "Policy & Regulation"
   ],
   "recent_sources": [
+    "BIS Speeches",
     "NASA News",
     "Disrupt Africa",
     "Sifted",
@@ -2945,7 +2946,6 @@
     "SiliconANGLE",
     "Crunchbase News",
     "Decrypt",
-    "SiliconANGLE",
     "SiliconANGLE",
     "SiliconANGLE"
   ],
@@ -4978,9 +4978,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798707975,
       "feed": "https://www.bis.org/doclist/cbspeeches.rss",
@@ -4989,7 +4989,30 @@
       "importance": 43,
       "investors": null,
       "legacy_id": "d5dc631c08c6ec49daf4674f9d8e6f3d1d3754efbf42c89ba9fc1cd5592b6870",
+      "public_post": {
+        "digest": "a800f3883824ee693fe9d6286a98451a127d52eaec806cd41d10b740a508acc8",
+        "headline": "Regulatory perspectives on agentic banking, commerce and the new payments stack",
+        "headline_link": true,
+        "score": 56,
+        "source": "BIS Speeches",
+        "summary": "The linked coverage focuses on public policy and regulation."
+      },
       "published": 1798675200,
+      "receipts": {
+        "channel": {
+          "message_id": 1054,
+          "sent_at": 1798707990
+        },
+        "community": {
+          "message_id": 3174,
+          "sent_at": 1798707986
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1588121175886790757,
+          "sent_at": 1798707994
+        }
+      },
       "related": [],
       "source": "BIS Speeches",
       "stage": null,
