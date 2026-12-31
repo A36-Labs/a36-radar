@@ -2910,6 +2910,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Startups & Funding",
     "Frontier Tech",
     "Startups & Funding",
     "Web3 & Digital Assets",
@@ -2926,10 +2927,10 @@
     "AI & Agents",
     "Web3 & Digital Assets",
     "Frontier Tech",
-    "Web3 & Digital Assets",
     "Web3 & Digital Assets"
   ],
   "recent_sources": [
+    "TechCabal",
     "NASA News",
     "TechCabal",
     "Decrypt",
@@ -2946,7 +2947,6 @@
     "SiliconANGLE",
     "Tezos",
     "NASA News",
-    "Decrypt",
     "Decrypt"
   ],
   "recent_titles": [
@@ -5300,9 +5300,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798733161,
       "feed": "https://techcabal.com/feed/",
@@ -5311,7 +5311,30 @@
       "importance": 36,
       "investors": null,
       "legacy_id": "48d9d6f01bd3e7b24bddbe9b1daab78320c59fc9184b519943df8c26995212c6",
+      "public_post": {
+        "digest": "68619ade97d77883729cb3f74099a533832ddb56d9a647c73cd9ec2e7ad3916d",
+        "headline": "Why the UK has become the cheapest Western testing ground for African startups",
+        "headline_link": true,
+        "score": 56,
+        "source": "TechCabal",
+        "summary": "For years, Delaware was the default answer for African founders deciding where to register abroad."
+      },
       "published": 1798731662,
+      "receipts": {
+        "channel": {
+          "message_id": 1060,
+          "sent_at": 1798733181
+        },
+        "community": {
+          "message_id": 3183,
+          "sent_at": 1798733178
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1588226834875687025,
+          "sent_at": 1798733185
+        }
+      },
       "related": [],
       "source": "TechCabal",
       "stage": null,
