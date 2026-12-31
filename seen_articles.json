@@ -2910,6 +2910,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Startups & Funding",
     "Web3 & Digital Assets",
     "Startups & Funding",
     "Policy & Regulation",
@@ -2926,10 +2927,10 @@
     "Frontier Tech",
     "Web3 & Digital Assets",
     "Web3 & Digital Assets",
-    "AI & Agents",
-    "Startups & Funding"
+    "AI & Agents"
   ],
   "recent_sources": [
+    "TechCabal",
     "Decrypt",
     "TechCabal",
     "BIS Speeches",
@@ -2946,8 +2947,7 @@
     "NASA News",
     "Decrypt",
     "Decrypt",
-    "SiliconANGLE",
-    "Crunchbase News"
+    "SiliconANGLE"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -3867,9 +3867,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798725958,
       "feed": "https://techcabal.com/feed/",
@@ -3878,7 +3878,30 @@
       "importance": 30,
       "investors": null,
       "legacy_id": "37087344df9c50dc30c502279090ef46be99c18885ce86b7e53589092eb25251",
+      "public_post": {
+        "digest": "74f47ef94b2ea070cb0ebc8931e4bf92e47270cf465f63faac2b666eacef49cc",
+        "headline": "Where African tech investors will put their money in 2027",
+        "headline_link": true,
+        "score": 50,
+        "source": "TechCabal",
+        "summary": "Investors backed established startups in 2026, with fintech still claiming a larger share of the funding pool than most sectors."
+      },
       "published": 1798722158,
+      "receipts": {
+        "channel": {
+          "message_id": 1058,
+          "sent_at": 1798726275
+        },
+        "community": {
+          "message_id": 3180,
+          "sent_at": 1798726271
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1588197867124818074,
+          "sent_at": 1798726278
+        }
+      },
       "related": [],
       "source": "TechCabal",
       "stage": null,
