@@ -2888,6 +2888,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Startups & Funding",
     "AI & Agents",
     "Startups & Funding",
     "Startups & Funding",
@@ -2904,10 +2905,10 @@
     "Policy & Regulation",
     "Policy & Regulation",
     "Frontier Tech",
-    "Startups & Funding",
     "Startups & Funding"
   ],
   "recent_sources": [
+    "SiliconANGLE",
     "SiliconANGLE",
     "SiliconANGLE",
     "SiliconANGLE",
@@ -2924,8 +2925,7 @@
     "BIS Speeches",
     "BIS Speeches",
     "NASA News",
-    "Disrupt Africa",
-    "Sifted"
+    "Disrupt Africa"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -4623,9 +4623,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "ambiguous",
+        "discord": "sent"
       },
       "discovered": 1798769160,
       "feed": "https://siliconangle.com/feed/",
@@ -4634,7 +4634,26 @@
       "importance": 31,
       "investors": null,
       "legacy_id": "6bbe9e41354d9b51e322a2d659f5a0d4d31acd9a754f2d245765f05d191958d2",
+      "public_post": {
+        "digest": "e47eaa4e2cac67c94b1577a95752d246c2c80dea52746b9dae732ec6a94c6693",
+        "headline": "The FAA secures the option to buy potential 10% stake in AI startup Air Space Intelligence",
+        "headline_link": true,
+        "score": 51,
+        "source": "SiliconANGLE",
+        "summary": "The linked coverage focuses on startup activity and financing."
+      },
       "published": 1798769074,
+      "receipts": {
+        "channel": {
+          "message_id": 1069,
+          "sent_at": 1798769174
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1588377799150932159,
+          "sent_at": 1798769178
+        }
+      },
       "related": [],
       "source": "SiliconANGLE",
       "stage": null,
