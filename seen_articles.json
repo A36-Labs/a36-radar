@@ -2888,6 +2888,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Open Source & DevTools",
     "Web3 & Digital Assets",
     "Web3 & Digital Assets",
     "Web3 & Digital Assets",
@@ -2904,10 +2905,10 @@
     "Startups & Funding",
     "Web3 & Digital Assets",
     "Startups & Funding",
-    "Frontier Tech",
-    "Startups & Funding"
+    "Frontier Tech"
   ],
   "recent_sources": [
+    "PostgreSQL",
     "Decrypt",
     "Decrypt",
     "Decrypt",
@@ -2924,8 +2925,7 @@
     "TechCabal",
     "Decrypt",
     "TechCabal",
-    "NASA News",
-    "TechCabal"
+    "NASA News"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -6066,9 +6066,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798833083,
       "feed": "https://www.postgresql.org/news.rss",
@@ -6077,7 +6077,30 @@
       "importance": 46,
       "investors": null,
       "legacy_id": "50f373a7a57d05996817ae7213f69909682b6451af5d8b16f03bf9a903ca779b",
+      "public_post": {
+        "digest": "6f9b631764dbbb3fd5ec26b9bb2b03101a30461cb19d6b36bd8dc5322f29254f",
+        "headline": "DBblue Phase 1 Released - A PostgreSQL-Based Database Server for Business Applications",
+        "headline_link": true,
+        "score": 50,
+        "source": "PostgreSQL",
+        "summary": "Cybrosys Technologies announces the first release of DBblue , a database server built on PostgreSQL 19 for business applications such as Odoo."
+      },
       "published": 1798761600,
+      "receipts": {
+        "channel": {
+          "message_id": 1076,
+          "sent_at": 1798833094
+        },
+        "community": {
+          "message_id": 3207,
+          "sent_at": 1798833090
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1588645899394097283,
+          "sent_at": 1798833098
+        }
+      },
       "related": [],
       "source": "PostgreSQL",
       "stage": null,
