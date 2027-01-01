@@ -2890,6 +2890,7 @@
   "recent_categories": [
     "Web3 & Digital Assets",
     "Web3 & Digital Assets",
+    "Web3 & Digital Assets",
     "Frontier Tech",
     "Startups & Funding",
     "Startups & Funding",
@@ -2904,10 +2905,10 @@
     "Startups & Funding",
     "Frontier Tech",
     "Startups & Funding",
-    "Web3 & Digital Assets",
-    "Startups & Funding"
+    "Web3 & Digital Assets"
   ],
   "recent_sources": [
+    "Decrypt",
     "Decrypt",
     "Bitcoin Optech",
     "NASA News",
@@ -2924,8 +2925,7 @@
     "TechCabal",
     "NASA News",
     "TechCabal",
-    "Decrypt",
-    "TechCabal"
+    "Decrypt"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -5243,9 +5243,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "ambiguous",
+        "discord": "sent"
       },
       "discovered": 1798819858,
       "feed": "https://decrypt.co/feed",
@@ -5254,7 +5254,26 @@
       "importance": 28,
       "investors": null,
       "legacy_id": "4ce0d8f612ab01f0268b5b76e1e5640e34c9ff28bbb2d0a6aab50de0aaf8f771",
+      "public_post": {
+        "digest": "77be0dd6ed9e1cea269ec63caf8d1d69538a247601c3436bdb4eb97903f31bca",
+        "headline": "Is Your Bitcoin Exposed to Quantum Computers? Here's How to Check",
+        "headline_link": true,
+        "score": 48,
+        "source": "Decrypt",
+        "summary": "Bitcoin's quantum scare cost holders dearly in December."
+      },
       "published": 1798819264,
+      "receipts": {
+        "channel": {
+          "message_id": 1074,
+          "sent_at": 1798819882
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1588590484840779894,
+          "sent_at": 1798819886
+        }
+      },
       "related": [],
       "source": "Decrypt",
       "stage": null,
