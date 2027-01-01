@@ -2891,6 +2891,7 @@
     "Open Source & DevTools",
     "Open Source & DevTools",
     "Open Source & DevTools",
+    "Open Source & DevTools",
     "Web3 & Digital Assets",
     "Web3 & Digital Assets",
     "Web3 & Digital Assets",
@@ -2904,10 +2905,10 @@
     "AI & Agents",
     "Web3 & Digital Assets",
     "Cybersecurity & Cloud",
-    "Startups & Funding",
-    "Web3 & Digital Assets"
+    "Startups & Funding"
   ],
   "recent_sources": [
+    "PostgreSQL",
     "PostgreSQL",
     "PostgreSQL",
     "PostgreSQL",
@@ -2924,8 +2925,7 @@
     "SiliconANGLE",
     "Decrypt",
     "Schneier on Security",
-    "TechCabal",
-    "Decrypt"
+    "TechCabal"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -6274,9 +6274,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798833083,
       "feed": "https://www.postgresql.org/news.rss",
@@ -6285,7 +6285,30 @@
       "importance": 38,
       "investors": null,
       "legacy_id": "f49a180526cfb2659089f3322622f90292b9d65d9d51a1f6caa86e6339f51271",
+      "public_post": {
+        "digest": "d7e42b6baeee459f5f1942e059f5b8a403dcf04a3869bb554dd462af6802b5d8",
+        "headline": "credcheck v6.1 has been released",
+        "headline_link": true,
+        "score": 42,
+        "source": "PostgreSQL",
+        "summary": "The linked coverage focuses on open source software and developer tooling."
+      },
       "published": 1798761600,
+      "receipts": {
+        "channel": {
+          "message_id": 1079,
+          "sent_at": 1798833977
+        },
+        "community": {
+          "message_id": 3210,
+          "sent_at": 1798833973
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1588649603107131553,
+          "sent_at": 1798833981
+        }
+      },
       "related": [],
       "source": "PostgreSQL",
       "stage": null,
