@@ -2889,6 +2889,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "Web3 & Digital Assets",
     "Frontier Tech",
     "Startups & Funding",
     "Startups & Funding",
@@ -2905,10 +2906,10 @@
     "Startups & Funding",
     "Web3 & Digital Assets",
     "Startups & Funding",
-    "Policy & Regulation",
     "Policy & Regulation"
   ],
   "recent_sources": [
+    "Bitcoin Optech",
     "NASA News",
     "SiliconANGLE",
     "SiliconANGLE",
@@ -2925,7 +2926,6 @@
     "TechCabal",
     "Decrypt",
     "TechCabal",
-    "BIS Speeches",
     "BIS Speeches"
   ],
   "recent_titles": [
@@ -3505,9 +3505,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798806666,
       "feed": "https://bitcoinops.org/feed.xml",
@@ -3516,7 +3516,30 @@
       "importance": 35,
       "investors": null,
       "legacy_id": "9fb39ff82637c293ec2e49a2a8f45583f468a5d2d47e3dddb7dc90e6f31e5aa6",
+      "public_post": {
+        "digest": "1a8024ebc0708bfe0058082a49816782a2768e67bdaa9055e705dc63935b5ac7",
+        "headline": "Bitcoin Optech Newsletter #437",
+        "headline_link": true,
+        "score": 45,
+        "source": "Bitcoin Optech",
+        "summary": "This week’s newsletter announces an Optech workshop on wallet support for a cryptography upgrade, describes a draft BIP for FROST signing fields in PSBTs, summarizes an ecash design with a unilateral exit to Bitcoin, looks at a way to protect spends from quantum computers without a soft fork,…"
+      },
       "published": 1798761600,
+      "receipts": {
+        "channel": {
+          "message_id": 1072,
+          "sent_at": 1798806677
+        },
+        "community": {
+          "message_id": 3201,
+          "sent_at": 1798806673
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1588535099010584651,
+          "sent_at": 1798806681
+        }
+      },
       "related": [],
       "source": "Bitcoin Optech",
       "stage": null,
