@@ -2889,6 +2889,7 @@
   ],
   "recent_categories": [
     "Startups & Funding",
+    "Startups & Funding",
     "AI & Agents",
     "Startups & Funding",
     "Startups & Funding",
@@ -2904,10 +2905,10 @@
     "Startups & Funding",
     "Policy & Regulation",
     "Policy & Regulation",
-    "Frontier Tech",
-    "Startups & Funding"
+    "Frontier Tech"
   ],
   "recent_sources": [
+    "SiliconANGLE",
     "SiliconANGLE",
     "SiliconANGLE",
     "SiliconANGLE",
@@ -2924,8 +2925,7 @@
     "TechCabal",
     "BIS Speeches",
     "BIS Speeches",
-    "NASA News",
-    "Disrupt Africa"
+    "NASA News"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -6629,9 +6629,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798772759,
       "feed": "https://siliconangle.com/feed/",
@@ -6640,7 +6640,30 @@
       "importance": 28,
       "investors": null,
       "legacy_id": "6352668f96e3f0283792ce72a330c5b08f42a24deb00d6f759beb2cd13270e33",
+      "public_post": {
+        "digest": "4e45df6dcdf3b35feded710387cbb7ec4d6ce283b5fddf8b431632c5deb8c48e",
+        "headline": "The FCC just approved Starcloud’s plan to put 88,000 AI data center satellites into orbit",
+        "headline_link": true,
+        "score": 48,
+        "source": "SiliconANGLE",
+        "summary": "Starcloud Inc., a startup that’s trying to rival Elon Musk’s Space Exploration Technologies Corp."
+      },
       "published": 1798772697,
+      "receipts": {
+        "channel": {
+          "message_id": 1070,
+          "sent_at": 1798772782
+        },
+        "community": {
+          "message_id": 3196,
+          "sent_at": 1798772778
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1588392932405415956,
+          "sent_at": 1798772786
+        }
+      },
       "related": [],
       "source": "SiliconANGLE",
       "stage": null,
