@@ -2889,6 +2889,7 @@
   ],
   "recent_categories": [
     "Web3 & Digital Assets",
+    "Web3 & Digital Assets",
     "Frontier Tech",
     "Startups & Funding",
     "Startups & Funding",
@@ -2904,10 +2905,10 @@
     "Frontier Tech",
     "Startups & Funding",
     "Web3 & Digital Assets",
-    "Startups & Funding",
-    "Policy & Regulation"
+    "Startups & Funding"
   ],
   "recent_sources": [
+    "Decrypt",
     "Bitcoin Optech",
     "NASA News",
     "SiliconANGLE",
@@ -2924,8 +2925,7 @@
     "NASA News",
     "TechCabal",
     "Decrypt",
-    "TechCabal",
-    "BIS Speeches"
+    "TechCabal"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -6893,9 +6893,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798812371,
       "feed": "https://decrypt.co/feed",
@@ -6904,7 +6904,30 @@
       "importance": 30,
       "investors": null,
       "legacy_id": "8b21504e291daa361106ef46858e4596dacd46bc2553256eed774ef6fb6ba2e4",
+      "public_post": {
+        "digest": "6e3491ff716855a656af36587fe8f665ff7479e94c24127e6f2ad2e04f89b092",
+        "headline": "Crypto Crystal Ball 2027: Can Crypto Make a Comeback?",
+        "headline_link": true,
+        "score": 50,
+        "source": "Decrypt",
+        "summary": "After a brutal 2026, experts say a Bitcoin recovery is possible, but it hinges on the Fed, quantum fears, and how you define a comeback."
+      },
       "published": 1798812063,
+      "receipts": {
+        "channel": {
+          "message_id": 1073,
+          "sent_at": 1798812389
+        },
+        "community": {
+          "message_id": 3203,
+          "sent_at": 1798812385
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1588559054681280514,
+          "sent_at": 1798812394
+        }
+      },
       "related": [],
       "source": "Decrypt",
       "stage": null,
