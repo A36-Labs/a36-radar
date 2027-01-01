@@ -2889,6 +2889,7 @@
   ],
   "recent_categories": [
     "Open Source & DevTools",
+    "Open Source & DevTools",
     "Web3 & Digital Assets",
     "Web3 & Digital Assets",
     "Web3 & Digital Assets",
@@ -2904,10 +2905,10 @@
     "Cybersecurity & Cloud",
     "Startups & Funding",
     "Web3 & Digital Assets",
-    "Startups & Funding",
-    "Frontier Tech"
+    "Startups & Funding"
   ],
   "recent_sources": [
+    "PostgreSQL",
     "PostgreSQL",
     "Decrypt",
     "Decrypt",
@@ -2924,8 +2925,7 @@
     "Schneier on Security",
     "TechCabal",
     "Decrypt",
-    "TechCabal",
-    "NASA News"
+    "TechCabal"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -4277,9 +4277,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798833083,
       "feed": "https://www.postgresql.org/news.rss",
@@ -4288,7 +4288,30 @@
       "importance": 38,
       "investors": null,
       "legacy_id": "a473a4cecc2b3698af209f8d30e8a90b0e167d8e0a987b59379a499b6a118dc9",
+      "public_post": {
+        "digest": "0877a476fe54b92af6253d2c3f67df8676958149468c6198d9953090d6b7ddce",
+        "headline": "pg_statement_rollback v1.7 has been released",
+        "headline_link": true,
+        "score": 42,
+        "source": "PostgreSQL",
+        "summary": "The linked coverage focuses on open source software and developer tooling."
+      },
       "published": 1798761600,
+      "receipts": {
+        "channel": {
+          "message_id": 1077,
+          "sent_at": 1798833380
+        },
+        "community": {
+          "message_id": 3208,
+          "sent_at": 1798833376
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1588647097647890663,
+          "sent_at": 1798833383
+        }
+      },
       "related": [],
       "source": "PostgreSQL",
       "stage": null,
