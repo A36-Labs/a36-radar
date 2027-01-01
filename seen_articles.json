@@ -2891,6 +2891,7 @@
     "Web3 & Digital Assets",
     "Web3 & Digital Assets",
     "Web3 & Digital Assets",
+    "Web3 & Digital Assets",
     "Frontier Tech",
     "Startups & Funding",
     "Startups & Funding",
@@ -2904,10 +2905,10 @@
     "Web3 & Digital Assets",
     "Startups & Funding",
     "Frontier Tech",
-    "Startups & Funding",
-    "Web3 & Digital Assets"
+    "Startups & Funding"
   ],
   "recent_sources": [
+    "Decrypt",
     "Decrypt",
     "Decrypt",
     "Bitcoin Optech",
@@ -2924,8 +2925,7 @@
     "Decrypt",
     "TechCabal",
     "NASA News",
-    "TechCabal",
-    "Decrypt"
+    "TechCabal"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -6683,9 +6683,9 @@
       "company": null,
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798826779,
       "feed": "https://decrypt.co/feed",
@@ -6694,7 +6694,30 @@
       "importance": 33,
       "investors": null,
       "legacy_id": "6c031a6c5a5f52262cb544ff686cb119a5b7aa2998227f656ba11d436f4d8034",
+      "public_post": {
+        "digest": "9a9ef5c05d7028c6f40b3a680499a041ded8da599053ae57237f385ec76357a9",
+        "headline": "Satoshi-Era Wallets Keep Waking Up. Here's Who Moved Their Bitcoin in 2026",
+        "headline_link": true,
+        "score": 53,
+        "source": "Decrypt",
+        "summary": "From a record-breaking batch of 2009 mining rewards to a miner who once called Craig Wright a fraud, Bitcoin's oldest coins moved at an unusual pace in 2026."
+      },
       "published": 1798826463,
+      "receipts": {
+        "channel": {
+          "message_id": 1075,
+          "sent_at": 1798826798
+        },
+        "community": {
+          "message_id": 3205,
+          "sent_at": 1798826794
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1588619492404105306,
+          "sent_at": 1798826802
+        }
+      },
       "related": [],
       "source": "Decrypt",
       "stage": null,
