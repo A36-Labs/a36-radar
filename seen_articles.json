@@ -2888,6 +2888,7 @@
     "fe23069b25d4ece92eb774bc60d40ede904ec4028acab4ecb3f933a06715ba9d"
   ],
   "recent_categories": [
+    "AI & Agents",
     "Startups & Funding",
     "Startups & Funding",
     "AI & Agents",
@@ -2904,10 +2905,10 @@
     "Policy & Regulation",
     "Frontier Tech",
     "Startups & Funding",
-    "Startups & Funding",
-    "Frontier Tech"
+    "Startups & Funding"
   ],
   "recent_sources": [
+    "SiliconANGLE",
     "SiliconANGLE",
     "SiliconANGLE",
     "SiliconANGLE",
@@ -2924,8 +2925,7 @@
     "BIS Speeches",
     "NASA News",
     "Disrupt Africa",
-    "Sifted",
-    "SiliconANGLE"
+    "Sifted"
   ],
   "recent_titles": [
     "Guidewire completes US$1.7bn hyperexponential acquisition",
@@ -3804,9 +3804,9 @@
       "company": "River AI",
       "currency": null,
       "delivery": {
-        "channel": "reserved",
-        "community": "reserved",
-        "discord": "reserved"
+        "channel": "sent",
+        "community": "sent",
+        "discord": "sent"
       },
       "discovered": 1798763160,
       "feed": "https://siliconangle.com/feed/",
@@ -3815,7 +3815,30 @@
       "importance": 26,
       "investors": null,
       "legacy_id": "caa796629d8f5f9c9b1b197cd1d0b905c08a8866abf3a9f2babb47b4d3ad7ddf",
+      "public_post": {
+        "digest": "7c5ed5f305d0205052a62396cf62efdbd7c102f87132c4061a23207abe318d7d",
+        "headline": "River AI releases cutting-edge River-1-Base model developed in 60 days",
+        "headline_link": true,
+        "score": 46,
+        "source": "SiliconANGLE",
+        "summary": "The linked coverage focuses on artificial intelligence."
+      },
       "published": 1798763114,
+      "receipts": {
+        "channel": {
+          "message_id": 1068,
+          "sent_at": 1798763182
+        },
+        "community": {
+          "message_id": 3194,
+          "sent_at": 1798763178
+        },
+        "discord": {
+          "channel_id": 1582876216514576395,
+          "message_id": 1588352667242078341,
+          "sent_at": 1798763186
+        }
+      },
       "related": [],
       "source": "SiliconANGLE",
       "stage": null,
